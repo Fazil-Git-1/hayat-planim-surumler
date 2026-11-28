@@ -1173,16 +1173,62 @@ function f3Can(){try{if((typeof ei==="function"&&ei())||(window.matchMedia&&matc
  if(F3.gl==null){try{var c=document.createElement("canvas");F3.gl=!!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){F3.gl=false}}return F3.gl}
 function f3Load(){if(window.THREE)return Promise.resolve(window.THREE);if(F3.p)return F3.p;
  F3.p=new Promise(function(res,rej){var s=document.createElement("script");s.src="vendor/three.min.js";s.async=true;s.onload=function(){window.THREE?res(window.THREE):rej(new Error("THREE yok"))};s.onerror=function(){F3.p=null;rej(new Error("yüklenemedi"))};document.head.appendChild(s)});return F3.p}
+/* Gerçek insan modeli (Quaternius, CC0; www/models/insan.glb): yüklenemezse eski manken kalır (F3.hm=null) */
+function f3Model(){if(F3.hm!==undefined)return Promise.resolve();if(F3.hp)return F3.hp;
+ F3.hp=new Promise(function(res){var fail=function(){F3.hm=null;res()};
+  var s=document.createElement("script");s.src="vendor/gltf.min.js";s.async=true;s.onerror=fail;
+  s.onload=function(){try{new window.GLTFLoader().load("models/insan.glb",function(g){F3.hm=g.scene;res()},undefined,fail)}catch(e){fail()}};document.head.appendChild(s)});return F3.hp}
 function f3Ease(v){return v*v*v*(v*(v*6-15)+10)}
-function f3Pose(F,t){var n=F.length;t=Math.max(0,t||0);if(n<2)return figFrame(F[0]);var seg=1.25,x=(t%(n*seg))/seg,i=Math.floor(x),u=x-i,HOLD=.24,A=F[i],B=F[(i+1)%n];
- if(u<HOLD)return figFrame(A);return figLerp(A,B,f3Ease((u-HOLD)/(1-HOLD)))}
+function f3Pose(F,t){var n=F.length;t=Math.max(0,t||0);var r;if(n<2){r=figFrame(F[0]);r._gr=F[0].gr||["T","T2"];r._ax=F[0].ax||"P";return r}var seg=1.25,x=(t%(n*seg))/seg,i=Math.floor(x),u=x-i,HOLD=.24,A=F[i],B=F[(i+1)%n];
+ if(u<HOLD)r=figFrame(A);else r=figLerp(A,B,f3Ease((u-HOLD)/(1-HOLD)));var C=(u<.5?A:B);r._gr=C.gr||["T","T2"];r._ax=C.ax||"P";return r}
 function f3Scan(){if(!f3Can())return;var els=document.querySelectorAll(".fig3:not([data-f3on])");if(!els.length)return;
- f3Load().then(function(){Array.prototype.forEach.call(document.querySelectorAll(".fig3:not([data-f3on])"),function(el){el.setAttribute("data-f3on","1");try{f3Mount(el)}catch(e){console.warn("3B",e)}})}).catch(function(){})}
+ f3Load().then(f3Model).then(function(){Array.prototype.forEach.call(document.querySelectorAll(".fig3:not([data-f3on])"),function(el){el.setAttribute("data-f3on","1");try{f3Mount(el)}catch(e){console.warn("3B",e)}})}).catch(function(){})}
 function f3Mount(el){var id=el.getAttribute("data-f3"),d=SPD[id];if(!d||!d.f)return;
  // aynı hareketin yeni açılan kopyası varsa eski sahneyi taşı (spor modunda ekran yenilenince titremesin)
  for(var i=0;i<F3.v.length;i++){var o=F3.v[i];if(o.id===id&&!o.el.isConnected){o.el=el;el.appendChild(o.r.domElement);el.classList.add("on");f3Hint(el,o);f3Size(o);return}}
  if(F3.v.length>=3){var old=F3.v.shift();f3Kill(old)}
  var v=f3Build(el,id,d);F3.v.push(v);el.classList.add("on");f3Hint(el,v);if(!F3.raf)F3.raf=requestAnimationFrame(f3Loop)}
+/* Pozu kemiklere uygular: her kemik, ekleminden bir sonraki eklemine yönelir (yalnızca yön; boylar modelin kendisi).
+   Model T duruşunda ve +z'ye bakar; sahne dünyası x'e bakar -> grup y ekseninde 90° döner. */
+function f3Hum(T,gs,K){
+ var root=window.SkelClone(gs),hg=new T.Group(),B={},bq={},lq={},d0={},bp={},order=[],V3=function(x,y,z){return new T.Vector3(x,y,z)};
+ hg.add(root);
+ root.traverse(function(o){o.frustumCulled=false;if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material&&o.material.map)o.material.map.encoding=T.sRGBEncoding}});
+ hg.rotation.y=0;hg.updateMatrixWorld(true);
+ root.traverse(function(o){if(o.isBone){B[o.name]=o;order.push(o.name);bq[o.name]=o.getWorldQuaternion(new T.Quaternion());bp[o.name]=o.getWorldPosition(new T.Vector3());lq[o.name]=o.quaternion.clone()}});
+ var pq={};order.forEach(function(n){var p=B[n].parent;pq[n]=(p&&!p.isBone)?p.getWorldQuaternion(new T.Quaternion()):null});
+ var near=bp.thigh_l.x<0?"l":"r",far=near==="l"?"r":"l";
+ var CH={pelvis:"spine_01",spine_01:"spine_02",spine_02:"spine_03",spine_03:"neck_01",neck_01:"Head"};
+ ["l","r"].forEach(function(s){CH["upperarm_"+s]="lowerarm_"+s;CH["lowerarm_"+s]="hand_"+s;CH["hand_"+s]="middle_01_"+s;CH["thigh_"+s]="calf_"+s;CH["calf_"+s]="foot_"+s;CH["foot_"+s]="ball_"+s});
+ for(var n in CH)d0[n]=bp[CH[n]].clone().sub(bp[n]).normalize();d0.Head=V3(0,1,0);
+ var leg=bp.thigh_l.distanceTo(bp.calf_l)+bp.calf_l.distanceTo(bp.foot_l),sc=(FGL.th+FGL.sh)*K/leg;hg.scale.setScalar(sc);hg.rotation.y=Math.PI/2;
+ var rest={ball:bp.ball_l.y,foot:bp.foot_l.y,hand:.045,calf:.07,spine_03:.14,upperarm:.1,pelvis:.12,Head:.1,lowerarm:.05};
+ var BM={T:"ball",F:"foot",W:"hand",K:"calf",S:"upperarm",P:"pelvis",H:"Head",E:"lowerarm"};
+ var Qw={},tmpq=new T.Quaternion(),tmpv=new T.Vector3();
+ function mdl(p){return V3(-p.z,p.y,p.x)}                 // dünya -> model çerçevesi
+ function dirs(Pt){var D={},dn=function(a,b){return mdl(b).sub(mdl(a)).normalize()};
+  D.pelvis=D.spine_01=dn(Pt.P,Pt.M);D.spine_03=dn(Pt.M,Pt.S);D.spine_02=D.spine_01.clone().add(D.spine_03).normalize();D.neck_01=D.Head=dn(Pt.S,Pt.H);
+  [[near,Pt.K,Pt.F,Pt.T,Pt.E,Pt.W],[far,Pt.K2,Pt.F2,Pt.T2,Pt.E2,Pt.W2]].forEach(function(q){var s=q[0];
+   D["thigh_"+s]=dn(Pt.P,q[1]);D["calf_"+s]=dn(q[1],q[2]);D["foot_"+s]=dn(q[2],q[3]);D["upperarm_"+s]=dn(Pt.S,q[4]);D["lowerarm_"+s]=D["hand_"+s]=dn(q[4],q[5])});return D}
+ function apply(D){order.forEach(function(n){var b=B[n],p=b.parent,par=(p&&p.isBone)?Qw[p.name]:pq[n]||tmpq.identity().clone();
+   if(D[n]){var q=new T.Quaternion().setFromUnitVectors(d0[n],D[n]);Qw[n]=q.multiply(bq[n]);b.quaternion.copy(par.clone().invert().multiply(Qw[n]))}
+   else{b.quaternion.copy(lq[n]);Qw[n]=par.clone().multiply(lq[n])}})}
+ function wp(n){return B[n].getWorldPosition(new T.Vector3())}
+ var H={group:hg,hand:{near:null,far:null},near:near,far:far,scale:sc};
+ H.pose=function(f,V,Fm){
+  var Pt={};["P","M","S","H","K","F","T","E","W"].forEach(function(k){Pt[k]=V(f[k])});["K2","F2","T2","E2","W2"].forEach(function(k){Pt[k]=V(f[k]||f[k.charAt(0)])});
+  apply(dirs(Pt));hg.position.set(0,0,0);hg.updateMatrixWorld(true);
+  // yere/ankraja göre konumla: yere basan noktaların model kemiği ile hedef yükseklik/hiza farkı
+  var gr=f._gr||["T","T2"],dy=0,c=0;
+  gr.forEach(function(k){var key=k.charAt(0),far_=k.length>1,sd=far_?far:near,bn=BM[key];if(!bn)return;
+   var name=(bn==="ball"||bn==="foot"||bn==="hand"||bn==="calf"||bn==="upperarm"||bn==="lowerarm")?bn+"_"+sd:bn;if(bn==="calf")name="calf_"+sd;
+   var rr=(rest[bn]||0)*sc;if(key==="W"&&f["W"])rr=V(f[far_?"W2"||"W":"W"]||f.W).y-.02;dy+=rr-wp(name).y;c++});
+  if(c)dy/=c;
+  var ax=f._ax||"P",ak=ax.charAt(0),an=BM[ak]||"pelvis",aname=(an==="ball"||an==="foot"||an==="hand"||an==="calf"||an==="upperarm"||an==="lowerarm")?an+"_"+near:an;
+  var dx=V(f[ak]).x-wp(aname).x,pz=wp("pelvis").z;
+  hg.position.set(dx,dy,-pz);hg.updateMatrixWorld(true);
+  H.hand.near=wp("hand_"+near);H.hand.far=wp("hand_"+far)};
+ return H}
 function f3Hint(el,v){if(el.querySelector(".f3h"))return;var s=document.createElement("span");s.className="f3h";s.textContent="↻ Sürükle, döndür";el.appendChild(s);setTimeout(function(){s.classList.add("off")},2600)}
 function f3Kill(v){try{v.r.dispose();v.r.forceContextLoss&&v.r.forceContextLoss();v.sc.traverse(function(o){if(o.geometry)o.geometry.dispose()});if(v.r.domElement.parentNode)v.r.domElement.parentNode.removeChild(v.r.domElement)}catch(e){}}
 function f3Size(v){var w=v.el.clientWidth||260,h=v.el.clientHeight||Math.round(w*.8);if(w===v.w&&h===v.h)return;v.w=w;v.h=h;v.r.setSize(w,h,false);v.r.domElement.style.width=w+"px";v.r.domElement.style.height=h+"px";v.cam.aspect=w/h;v.cam.updateProjectionMatrix();v.fit()}
@@ -1218,6 +1264,7 @@ function f3Build(el,id,d){var T=THREE;if(T.ColorManagement)T.ColorManagement.leg
  var side=function(s){var shirt=s>0?mShirt:mShirt2,pant=s>0?mPant:mPant2;return{sh:ball(.24,shirt),ua:cap(.2,L.ua*K*.82,shirt),el:ball(.19,shirt),fa:cap(.17,L.fa*K*.8,mSkin),hand:ball(.17,mSkin,[1,1.15,.9]),
   th:cap(.29,L.th*K*.8,pant),kn:ball(.27,pant),sh2:cap(.23,L.sh*K*.82,pant),an:ball(.2,mShoe),ft:cap(.15,L.ft*K*.95,mShoe,[1,1,1.25]),z:s}};
  var Sn=side(1),Sf=side(-1);
+ var HM=null;try{if(F3.hm&&window.SkelClone){HM=f3Hum(T,F3.hm,K);fig.visible=false;sc.add(HM.group)}}catch(e){console.warn("insan",e);HM=null}
  // donanım
  var EQ=new T.Group();sc.add(EQ);var held=figHeld(d),eqH=[],eqStatic=new T.Group();sc.add(eqStatic);
  function emesh(geo,mat,g){var m=new T.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;(g||EQ).add(m);return m}
@@ -1255,6 +1302,7 @@ function f3Build(el,id,d){var T=THREE;if(T.ColorManagement)T.ColorManagement.leg
    var hp=V(f.P,z*HW),kn=V(kk,z*HW),an=V(ff,z*HW),to=V(tt,z*HW),sh=V(f.S,z*SW),el=V(ee,z*SW),wr=V(ww,z*SW);
    seg(s.th,hp,kn);at(s.kn,kn);seg(s.sh2,kn,an);at(s.an,an);var fm=new T.Vector3().subVectors(to,an).multiplyScalar(.15);seg(s.ft,an.clone().sub(fm),to.clone().add(fm));s.ft.position.y-=.04;
    at(s.sh,sh);seg(s.ua,sh,el);at(s.el,el);seg(s.fa,el,wr);var hd=new T.Vector3().subVectors(wr,el).normalize().multiplyScalar(.12);at(s.hand,wr.clone().add(hd));s.hand.quaternion.copy(s.fa.quaternion);s._w=wr.clone().add(hd)});
+  if(HM){try{HM.pose(f,V);Sn._w=HM.hand.near;Sf._w=HM.hand.far}catch(e){console.warn("poz",e)}}
   eqH.forEach(function(e){if(e.s){var w=(e.s>0?Sn:Sf)._w;e.o.position.copy(w)}else{var a=Sn._w,b=Sf._w;e.o.position.set((a.x+b.x)/2,(a.y+b.y)/2,0)}})}
  // kadraj: tüm kareleri kapsayan kutu
  var box=new T.Box3(),pv=function(p){if(p)box.expandByPoint(V(p))};d.f.forEach(function(p){var f=figFrame(p);["P","K","F","T","S","H","E","W","K2","F2","T2","E2","W2"].forEach(function(k){pv(f[k])})});
@@ -4886,7 +4934,7 @@ function vAyar(){
  h+='<div class="lh" id="sec-uygulama" style="margin-top:26px"><h2>Uygulama</h2></div>'+autoSettingsHtml()+'<div class="card row"><span class="sp">'+Ii("bell")+'Sorun bildir<div class="mute">Bir şey ters gittiyse kısa rapor hazırla; son hatalar eklenir.</div></span><button class="btn ghost sm" data-a="bugrep">Yaz</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'E-ink modu<div class="mute">Siyah-beyaz ve sade; yalnız Bugün, okuma ve çalışma. Yalnız bu cihazda geçerli.</div></span><button class="btn sm'+(ei()?"":" ghost")+'" data-a="einktog">'+(ei()?"Açık":"Kapalı")+'</button></div>'+(ei()?'<div class="card"><b>E-ink ayarları</b><div class="mute" style="margin:4px 0 8px">Yazı boyutu ve iz bırakan ekranı temizleme.</div><div class="chips" style="margin:0 0 10px">'+[["m","Normal"],["l","Büyük"],["xl","Çok büyük"]].map(function(x){return'<button class="chip'+((S.settings.einkFs||"m")===x[0]?" on":"")+'" data-a="einkfs" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="eflash">Ekranı temizle</button><button class="btn ghost sm" data-a="einkauto">'+(S.settings.einkAuto?"✓ ":"")+'Sayfa değişince temizle</button><button class="btn ghost sm" data-a="einktap">'+(S.settings.einkTap===false?"":"✓ ")+'Kenara dokununca sayfa çevir</button></div></div>':'')+'<div class="card row"><span class="sp">'+Ii("compass")+'Kısa tanıtım turu<div class="mute">Bugün, Hüdhüd, Alanlarım ve Planım\'ı 4 adımda göster</div></span><button class="btn ghost sm" data-a="tourgo">Göster</button></div><div class="card row"><span class="sp">'+Ii("gear")+'Yazı boyutu<div class="mute">Okuması zor geliyorsa büyüt</div></span><span style="display:flex;gap:6px">'+[["1","A"],["1.12","A+"],["1.25","A++"]].map(function(x){return'<button class="btn sm'+((S.settings.fs||1)==+x[0]?"":" ghost")+'" data-a="fsz" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</span></div><div class="card row"><span class="sp">'+Ii("bell")+'Titreşim dili<div class="mute">İş bitince, seri olunca ve vakit yaklaşınca ayrı desen.</div></span><button class="btn ghost sm" data-a="haptog">'+(S.settings.hap===false?"Kapalı":"Açık")+'</button></div><div class="card row"><span class="sp">'+Ii("beads")+'Zikir sayacı düğmesi<div class="mute">Sol altta, her sekmede tek dokunuşla zikir sayacı.</div></span><button class="btn ghost sm" data-a="tfabtog">'+(S.settings.tfab===false?"Göster":"Gizle")+'</button></div>';
  h+='<div class="card row"><span class="sp">'+Ii("compass")+'Başlangıç rehberi<div class="mute">İlk kurulum adımlarını yeniden aç.</div></span><button class="btn ghost sm" data-a="onbrestart">Aç</button></div>';
 if(isNative())h+='<div class="card row"><span class="sp">'+Ii("refresh")+'Güncellemeler<div class="mute">Yeni sürüm çıkınca Pano\'da haber verilir.</div></span><button class="btn ghost sm" data-a="updcheck">Denetle</button></div>';
- h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #153'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
+ h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #154'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
  return h}
 /* ---------- Modül: İlim, İrfan ve Medeniyet Külliyatı ---------- */
 var KUR=["Kökler, Peygamberî Strateji ve İrfan Omurgası","Devlet Aklı, Tarih Felsefesi ve İktisat Zihniyeti","Kalbin İnşası, Epistemoloji ve Modernite Eleştirisi","Küresel Makro Tarih ve Büyük Medeniyet Sentezi"];
@@ -6261,7 +6309,7 @@ async function shareBackup(){if(!FS||!SH){toast("Paylaşım bu cihazda kullanıl
 
 
 /* ---------- Uygulama içi güncelleme ---------- */
-var SURUM=parseInt("153",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
+var SURUM=parseInt("154",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
 var DESK=/Electron\//.test(navigator.userAgent),DESKU=null;
 try{if(window.hpDesk){hpDesk.get().then(function(u){DESKU=u;deskUpdPaint()});hpDesk.on(function(u){var was=DESKU&&DESKU.st;DESKU=u;deskUpdPaint();if(u.st==="ready"&&was!=="ready"&&!u.hold)deskCountdown()})}}catch(e){}
 function deskCountdown(){var old=document.getElementById("dkcd");if(old)old.remove();var n=15,d=document.createElement("div");d.id="dkcd";d.className="dkcd";document.body.appendChild(d);
