@@ -1,0 +1,3 @@
+insan.glb: Quaternius "Universal Base Characters" (ücretsiz sürüm), erkek model. Lisans: CC0 1.0 (kamu malı).
+https://quaternius.com/packs/universalbasecharacters.html
+Değişiklik: dokular küçültüldü; kısa kollu tişört ve uzun eşofman parçaları eklendi (tools/model/hazirla.py).
