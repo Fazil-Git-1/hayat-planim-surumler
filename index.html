@@ -25,6 +25,10 @@
 :root{--bg:#f6f2e7;--dot:#d9d1bd;--card:#fffdf7;--ink:#1f2433;--mute:#665f52;--line:#ddd5c2;--acc:#1f2a44;--acc2:#e8e9ef;--gold:#a8875a;--warn:#b4472f;--g:#2e7d4f;--r:#c4502c;--b:#2d6cb5}
 @media(prefers-color-scheme:dark){.card{box-shadow:none}:root{--bg:#101218;--dot:#1c2029;--card:#191c25;--ink:#ece8de;--mute:#9b97a3;--line:#272c38;--acc:#d2bb90;--acc2:#252a36;--gold:#c9b48c;--warn:#e07a62;--g:#5cbf86;--r:#ee8a63;--b:#73a8e8}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body.hc{--ink:#000;--mute:#2a2a2a;--line:#707070;--card:#fff;--bg:#fff;--dot:transparent;--acc:#0a2a66;--acc2:#e3e6ee;--gold:#6e4f00;--g:#0b5d2a;--warn:#8a1c00;background-image:none}
+body.hc .card,body.hc .btn,body.hc .chip,body.hc input,body.hc select,body.hc textarea{border:1.5px solid #000}body.hc .mute,body.hc small{color:#222}
+@media(prefers-color-scheme:dark){body.hc{--ink:#fff;--mute:#e8e8e8;--line:#a8a8a8;--card:#000;--bg:#000;--acc:#ffd966;--acc2:#1a1a1a;--gold:#ffd966;--g:#6fe39b;--warn:#ff9a85}body.hc .card,body.hc .btn,body.hc .chip,body.hc input,body.hc select,body.hc textarea{border-color:#fff}body.hc .mute,body.hc small{color:#e8e8e8}}
 html,body{margin:0;color:var(--ink);font:16px/1.45 Jost,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1.3px);background-size:18px 18px}
 #app{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 14px calc(120px + env(safe-area-inset-bottom))}
@@ -518,7 +522,7 @@ body.chdock #nobet,body.chdock .over{z-index:61}
 @media (min-width:900px){.mgrid2{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
 body.modv #app{border-top:4px solid var(--mc)}body.modv .backbar .btn,body.modv .backbar button{color:var(--mc)}
 body.modv .h1i{background:var(--mc)!important;color:#fff!important}body.modv .chip.on{background:var(--mc)!important;border-color:var(--mc)!important}
-@media (max-width:899px){body.modv .nav{display:none}body.modv #app{padding-bottom:30px}body.modv #tfab{display:none}body.modv .backbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin:0 -16px 8px;padding:8px 16px}}
+@media (max-width:899px){body.modv .nav{display:none}body.modv #app{padding-bottom:30px}body.modv #tfab{display:none}body.modv .backbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin:0 -14px 8px;padding:8px 16px}}
 #sespill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:20;border:0;border-radius:999px;padding:8px 14px;background:var(--mc);color:#fff;font:600 13px Jost,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;align-items:center;gap:8px;cursor:pointer}#sespill i{width:8px;height:8px;border-radius:50%;background:#fff;animation:sesb 1.6s ease-in-out infinite}@keyframes sesb{50%{opacity:.35}}
 @media (min-width:900px){#sespill{left:calc(50% + 105px)}}
 .sx-mods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sx-mods button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--mute);padding:4px 0;border-radius:10px}.sx-mods button:hover{background:var(--acc2);color:var(--ink)}.sx-mods i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center}.sx-mods i svg{width:16px;height:16px;stroke:#fff}.sx-mods span{max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1191,7 +1195,8 @@ function f3Model(){if(F3.hm!==undefined)return Promise.resolve();if(F3.hp)return
   s.onload=function(){try{new window.GLTFLoader().load("models/insan.glb",function(g){F3.hm=g.scene;res()},undefined,fail)}catch(e){fail()}};document.head.appendChild(s)});return F3.hp}
 function f3Ease(v){return v*v*v*(v*(v*6-15)+10)}
 /* ab: önden bakışta yana açılma (derece, dış yöne): {ua:[yakın,uzak] üst kol, fa: önkol, th: uyluk, sh: baldır} */
-function f3AbL(A,B,t){var a=A.ab,b=B.ab;if(!a&&!b)return null;var o={};["ua","fa","th","sh"].forEach(function(k){var x=(a&&a[k])||[0,0],y=(b&&b[k])||[0,0];o[k]=[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t]});return o}
+function f3AbL(A,B,t){var a=A.ab,b=B.ab;if(!a&&!b)return null;var o={};["ua","fa","th","sh","sr"].forEach(function(k){var x=(a&&a[k])||[0,0],y=(b&&b[k])||[0,0];o[k]=[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t]});
+ ["tw","hl","nl","hy"].forEach(function(k){var x=(a&&a[k])||0,y=(b&&b[k])||0;o[k]=x+(y-x)*t});return o}
 function f3Pose(F,t){var n=F.length;t=Math.max(0,t||0);var r;if(n<2){r=figFrame(F[0]);r._gr=F[0].gr||["T","T2"];r._ax=F[0].ax||"P";r._ab=f3AbL(F[0],F[0],0);return r}var seg=1.25,x=(t%(n*seg))/seg,i=Math.floor(x),u=x-i,HOLD=.24,A=F[i],B=F[(i+1)%n],e=0;
  if(u<HOLD)r=figFrame(A);else{e=f3Ease((u-HOLD)/(1-HOLD));r=figLerp(A,B,e)}var C=(u<.5?A:B);r._gr=C.gr||["T","T2"];r._ax=C.ax||"P";r._ab=f3AbL(A,B,e);return r}
 function f3Scan(){if(!f3Can())return;var els=document.querySelectorAll(".fig3:not([data-f3on])");if(!els.length)return;
@@ -1247,37 +1252,72 @@ function f3Hum(T,gs,K){
  var CH={pelvis:"spine_01",spine_01:"spine_02",spine_02:"spine_03",spine_03:"neck_01",neck_01:"Head"};
  ["l","r"].forEach(function(s){CH["upperarm_"+s]="lowerarm_"+s;CH["lowerarm_"+s]="hand_"+s;CH["hand_"+s]="middle_01_"+s;CH["thigh_"+s]="calf_"+s;CH["calf_"+s]="foot_"+s;CH["foot_"+s]="ball_"+s});
  for(var n in CH)d0[n]=bp[CH[n]].clone().sub(bp[n]).normalize();d0.Head=V3(0,1,0);
+ var C0={l:bp.upperarm_l.clone().sub(bp.clavicle_l).normalize(),r:bp.upperarm_r.clone().sub(bp.clavicle_r).normalize()},Lt=bp.spine_03.distanceTo(bp.pelvis)+.15;
+ ["l","r"].forEach(function(s){CH["clavicle_"+s]="upperarm_"+s});for(var n in CH)if(!d0[n])d0[n]=bp[CH[n]].clone().sub(bp[n]).normalize();
  var leg=bp.thigh_l.distanceTo(bp.calf_l)+bp.calf_l.distanceTo(bp.foot_l),sc=(FGL.th+FGL.sh)*K/leg;hg.scale.setScalar(sc);hg.rotation.y=Math.PI/2;
  var rest={ball:bp.ball_l.y,foot:bp.foot_l.y,hand:.045,calf:.07,spine_03:.14,upperarm:.1,pelvis:.12,Head:.1,lowerarm:.05};
  var BM={T:"ball",F:"foot",W:"hand",K:"calf",S:"upperarm",P:"pelvis",H:"Head",E:"lowerarm"};
  var Qw={},tmpq=new T.Quaternion(),tmpv=new T.Vector3();
+ // tutuş: parmak kemiklerinin bükülme ekseni (avuç içi yönüne doğru) ve avuç içi normali
+ var FNG=["index","middle","ring","pinky","thumb"],la={},n0={},CUR={},TWF={},GS=null;
+ ["l","r"].forEach(function(s){var h0=bp["middle_01_"+s].clone().sub(bp["hand_"+s]).normalize(),k=bp["index_01_"+s].clone().sub(bp["pinky_01_"+s]).normalize();n0[s]=h0.clone().cross(k).normalize().multiplyScalar(F3.PS||1);
+  FNG.forEach(function(f){for(var j=1;j<=3;j++){var nm=f+"_0"+j+"_"+s,ch=j<3?f+"_0"+(j+1)+"_"+s:f+"_04_leaf_"+s;if(!B[nm]||!bp[ch])continue;var d=bp[ch].clone().sub(bp[nm]).normalize();var dm=bp["middle_02_"+s].clone().sub(bp["middle_01_"+s]).normalize(),wx=f==="thumb"?dm.cross(n0[s]).normalize().multiplyScalar(F3.TS||1):d.cross(n0[s]).normalize();la[nm]=wx.applyQuaternion(bq[nm].clone().invert())}})});
  function mdl(p){return V3(-p.z,p.y,p.x)}                 // dünya -> model çerçevesi
  function dirs(Pt,ab){var D={},dn=function(a,b){return mdl(b).sub(mdl(a)).normalize()};
   D.pelvis=D.spine_01=dn(Pt.P,Pt.M);D.spine_03=dn(Pt.M,Pt.S);D.spine_02=D.spine_01.clone().add(D.spine_03).normalize();D.neck_01=D.Head=dn(Pt.S,Pt.H);
   [[near,Pt.K,Pt.F,Pt.T,Pt.E,Pt.W],[far,Pt.K2,Pt.F2,Pt.T2,Pt.E2,Pt.W2]].forEach(function(q){var s=q[0];
    D["thigh_"+s]=dn(Pt.P,q[1]);D["calf_"+s]=dn(q[1],q[2]);D["foot_"+s]=dn(q[2],q[3]);D["upperarm_"+s]=dn(Pt.S,q[4]);D["lowerarm_"+s]=D["hand_"+s]=dn(q[4],q[5])});
+  if(ab&&ab.hl){var Lg=leg*sc,aa=Math.asin(Math.max(-.9,Math.min(.9,ab.hl/Lg)))*180/Math.PI;ab.th=[(ab.th?ab.th[0]:0)-aa,(ab.th?ab.th[1]:0)+aa];ab.sh=[(ab.sh?ab.sh[0]:0)-aa,(ab.sh?ab.sh[1]:0)+aa];
+   var lb=Math.asin(Math.max(-.9,Math.min(.9,ab.hl/(Lt*sc))));["pelvis","spine_01","spine_02","spine_03"].forEach(function(n){D[n]=D[n].clone().multiplyScalar(Math.cos(lb)).add(V3(Math.sin(lb),0,0)).normalize()});D.neck_01=D.Head=D.spine_03.clone()}
+  if(ab&&ab.nl){var nb=ab.nl*Math.PI/180;["neck_01","Head"].forEach(function(n){D[n]=D[n].clone().multiplyScalar(Math.cos(nb)).add(V3(-Math.sin(nb),0,0)).normalize()})}
+  if(ab&&ab.sr)[near,far].forEach(function(s){D["clavicle_"+s]=C0[s].clone().add(V3(0,ab.sr[0],ab.sr[1])).normalize()});
+  if(ab&&ab.tw){var qy=new T.Quaternion().setFromAxisAngle(D.spine_03.clone(),ab.tw*Math.PI/180);[near,far].forEach(function(s){["upperarm_","lowerarm_","hand_"].forEach(function(q){D[q+s]=D[q+s].clone().applyQuaternion(qy)})})}
+  D._tw=ab&&ab.tw||0;D._hy=ab&&ab.hy||0;
   if(ab)[near,far].forEach(function(s,i){var o=V3(osg[s],0,0);[["upperarm_","ua"],["lowerarm_","fa"],["hand_","fa"],["thigh_","th"],["calf_","sh"]].forEach(function(q){var a=(ab[q[1]]||[0,0])[i]||0;if(a){var n=q[0]+s,r=a*Math.PI/180;D[n]=D[n].clone().multiplyScalar(Math.cos(r)).add(o.clone().multiplyScalar(Math.sin(r))).normalize()}})});return D}
  function apply(D){order.forEach(function(n){var b=B[n],p=b.parent,par=(p&&p.isBone)?Qw[p.name]:pq[n]||tmpq.identity().clone();
-   if(D[n]){var q=new T.Quaternion().setFromUnitVectors(d0[n],D[n]);Qw[n]=q.multiply(bq[n]);b.quaternion.copy(par.clone().invert().multiply(Qw[n]))}
-   else{b.quaternion.copy(lq[n]);Qw[n]=par.clone().multiply(lq[n])}})}
+   if(D[n]){var q=new T.Quaternion().setFromUnitVectors(d0[n],D[n]);Qw[n]=q.multiply(bq[n]);
+    if(D._tw||D._hy){var fk={spine_01:.2,spine_02:.5,spine_03:.85,neck_01:.9},ang=fk[n]!=null?D._tw*fk[n]:0;if(n==="Head")ang=D._tw*.9+D._hy;if(n==="neck_01")ang+=D._hy*.4;if(ang)Qw[n]=new T.Quaternion().setFromAxisAngle(D[n],ang*Math.PI/180).multiply(Qw[n])}
+    if(TWF[n]){var sd=n.slice(-1),dl=D[n],nc=n0[sd].clone().applyQuaternion(Qw[n].clone().multiply(bq[n].clone().invert())),nd=TWF[n](nc,dl);
+     if(nd){nd=nd.sub(dl.clone().multiplyScalar(nd.dot(dl)));nc=nc.sub(dl.clone().multiplyScalar(nc.dot(dl)));if(nd.lengthSq()>1e-4&&nc.lengthSq()>1e-4){nd.normalize();nc.normalize();Qw[n]=new T.Quaternion().setFromAxisAngle(dl,Math.atan2(nc.clone().cross(nd).dot(dl),nc.dot(nd))).multiply(Qw[n])}}}
+    b.quaternion.copy(par.clone().invert().multiply(Qw[n]))}
+   else{var lqq=lq[n];if(CUR[n]!=null)lqq=lq[n].clone().multiply(new T.Quaternion().setFromAxisAngle(la[n],CUR[n]));b.quaternion.copy(lqq);Qw[n]=par.clone().multiply(lqq)}})}
  function wp(n){return B[n].getWorldPosition(new T.Vector3())}
+ function palm(s){var wr=wp("hand_"+s),mc=wp("middle_01_"+s),dv=mc.clone().sub(wr),Lp=dv.length(),qd=B["hand_"+s].getWorldQuaternion(new T.Quaternion()).multiply(bq["hand_"+s].clone().invert()),nw=n0[s].clone().applyQuaternion(qd).normalize(),cp=GS&&GS.cup;return wr.add(dv.normalize().multiplyScalar(Lp*(cp?.5:.55))).add(nw.multiplyScalar(cp?0:sc*.016))}
  var H={group:hg,hand:{near:null,far:null},near:near,far:far,scale:sc};
+ /* çakışma denetimi (geliştirme aracı): kapsül çiftlerinin birbirine girme derinliği (model birimi) */
+ H.cap=function(){var P=function(n){return wp(n)},R={UA:.045,FA:.036,HD:.03,TH:.085,CF:.055,FT:.04,TO:.15,HE:.1},segs=[];
+  [near,far].forEach(function(s){var q=(near===s?"N":"F");segs.push({n:"UA"+q,k:"UA",a:P("upperarm_"+s),b:P("lowerarm_"+s)},{n:"FA"+q,k:"FA",a:P("lowerarm_"+s),b:P("hand_"+s)},{n:"HD"+q,k:"HD",a:P("hand_"+s),b:P("middle_01_"+s)},{n:"TH"+q,k:"TH",a:P("thigh_"+s),b:P("calf_"+s)},{n:"CF"+q,k:"CF",a:P("calf_"+s),b:P("foot_"+s)},{n:"FT"+q,k:"FT",a:P("foot_"+s),b:P("ball_"+s)})});
+  segs.push({n:"TO1",k:"TO",a:P("pelvis"),b:P("spine_02")},{n:"TO2",k:"TO",a:P("spine_02"),b:P("neck_01")},{n:"HE",k:"HE",a:P("neck_01"),b:P("Head").add(new T.Vector3(0,.18*sc,0))});
+  segs.forEach(function(g){g.r=R[g.k]*sc});return segs};
  H.setMus=function(list){var on={};(list||[]).forEach(function(r){var i=MKR.indexOf(r)+1;if(i)on[i]=1});
   hms.forEach(function(m){var a=m.g.attributes.hl.array,rg=m.reg,i;for(i=0;i<a.length;i++)a[i]=on[rg[i]]?1:0;var c=m.nb.c,L=m.nb.L,t=new Float32Array(a.length),it,j;for(it=0;it<5;it++){for(i=0;i<a.length;i++){var sm=a[i],ct=1;for(j=c[i];j<c[i+1];j++){sm+=a[L[j]];ct++}t[i]=sm/ct}a.set(t)}m.g.attributes.hl.needsUpdate=true});H.on=(list||[]).length>0};
  H.tick=function(t){var k=H.on?.78+.14*Math.sin(t*3.2):0;hst.c.set(k,0,0)};
+ H.gset=function(g){GS=g};
+ var CRL={index:[1.15,1.45,.9],middle:[1.2,1.5,.9],ring:[1.25,1.5,.9],pinky:[1.3,1.5,.9],thumb:[.7,.9,.7]};
+ var Ls=Math.abs(bp.upperarm_l.x),Lu=bp.upperarm_l.distanceTo(bp.lowerarm_l),Lf=bp.lowerarm_l.distanceTo(bp.hand_l);
+ function gripSet(D){CUR={};TWF={};if(!GS||!GS.t)return;
+  if(GS.wt!=null){var sa=Math.max(-.9,Math.min(.5,(GS.wt/sc-Ls)/(Lu+Lf))),ca=Math.sqrt(1-sa*sa);[near,far].forEach(function(s){var o=V3(osg[s],0,0);["upperarm_","lowerarm_","hand_"].forEach(function(q){var nm=q+s;if(D[nm])D[nm]=D[nm].clone().multiplyScalar(ca).add(o.clone().multiplyScalar(sa)).normalize()})})}
+var t=GS.t,ax=GS.ax==="x"?V3(0,0,1):GS.ax==="y"?V3(0,1,0):V3(-1,0,0);
+  [near,far].forEach(function(s,i){FNG.forEach(function(f){for(var j=1;j<=3;j++)CUR[f+"_0"+j+"_"+s]=CRL[f][j-1]*t*(GS.cup?.35:1)});
+   if(GS.cup)return;var sz=i===0?1:-1;
+   TWF["hand_"+s]=function(nc,dl){if(GS.g==="n")return V3(sz,0,0);var c=dl.clone().cross(ax);if(c.lengthSq()<.06)return null;c.normalize();var sg=nc.dot(c)>=0?1:-1;if(GS.g==="u")sg=-sg;return c.multiplyScalar(sg)}})}
  H.pose=function(f,V,Fm){
   var Pt={};["P","M","S","H","K","F","T","E","W"].forEach(function(k){Pt[k]=V(f[k])});["K2","F2","T2","E2","W2"].forEach(function(k){Pt[k]=V(f[k]||f[k.charAt(0)])});
-  apply(dirs(Pt,f._ab));hg.position.set(0,0,0);hg.updateMatrixWorld(true);
+  var DD=dirs(Pt,f._ab);gripSet(DD);
+  // yerde destek: el yere düz basar (parmaklar ileri, avuç aşağı)
+  var gq=f._gr||[];[["W",near],["W2",far]].forEach(function(q){if(gq.indexOf(q[0])>=0&&!(GS&&GS.t)){DD["hand_"+q[1]]=V3(0,0,1);TWF["hand_"+q[1]]=function(){return V3(0,-1,0)}}});
+  apply(DD);hg.position.set(0,0,0);hg.updateMatrixWorld(true);
   // yere/ankraja göre konumla: yere basan noktaların model kemiği ile hedef yükseklik/hiza farkı
   var gr=f._gr||["T","T2"],dy=0,c=0;
   gr.forEach(function(k){var key=k.charAt(0),far_=k.length>1,sd=far_?far:near,bn=BM[key];if(!bn)return;
    var name=(bn==="ball"||bn==="foot"||bn==="hand"||bn==="calf"||bn==="upperarm"||bn==="lowerarm")?bn+"_"+sd:bn;if(bn==="calf")name="calf_"+sd;
-   var rr=(rest[bn]||0)*sc;if(key==="W"&&f["W"])rr=V(f[far_?"W2"||"W":"W"]||f.W).y-.02;dy+=rr-wp(name).y;c++});
+   var rr=(rest[bn]||0)*sc;if(key==="W"&&f["W"])rr=V(f[far_?"W2"||"W":"W"]||f.W).y-.02;dy+=rr-((key==="W"&&GS&&GS.t)?palm(sd).y:wp(name).y);c++});
   if(c)dy/=c;
   var ax=f._ax||"P",ak=ax.charAt(0),an=BM[ak]||"pelvis",aname=(an==="ball"||an==="foot"||an==="hand"||an==="calf"||an==="upperarm"||an==="lowerarm")?an+"_"+near:an;
-  var dx=V(f[ak]).x-wp(aname).x,pz=wp("pelvis").z;
-  hg.position.set(dx,dy,-pz);hg.updateMatrixWorld(true);
-  H.hand.near=wp("hand_"+near);H.hand.far=wp("hand_"+far)};
+  var dx=V(f[ak]).x-((ak==="W"&&GS&&GS.t)?palm(near).x:wp(aname).x),pz=wp("pelvis").z;
+  hg.position.set(dx,dy,-pz+((f._ab&&f._ab.hl)||0));hg.updateMatrixWorld(true);
+  H.hand.near=wp("hand_"+near);H.hand.far=wp("hand_"+far);
+  if(GS&&GS.t){H.hand.near=palm(near);H.hand.far=palm(far)}};
  return H}
 function f3Bar(el,v){if(el.querySelector(".f3v"))return;var b=document.createElement("div");b.className="f3v";
  b.innerHTML=[["Serbest",0],["Yan",1],["Ön",2],["Çapraz",3],["Arka",4]].map(function(x){return'<button type="button" data-v="'+x[1]+'"'+(x[1]===v.view?' class="on"':'')+'>'+x[0]+'</button>'}).join("")+'<button type="button" data-m="1"'+(F3.mus===false?'':' class="on"')+'>Kas</button>';
@@ -1335,6 +1375,8 @@ function f3Build(el,id,d){var T=THREE;if(T.ColorManagement)T.ColorManagement.leg
   g.traverse(function(o){o.castShadow=true});EQ.add(g);return g}
  function plate(){var g=new T.Group(),pl=new T.Mesh(new T.CylinderGeometry(.72,.72,.12,48),mPlate);pl.rotation.z=Math.PI/2;g.add(pl);var rg=new T.Mesh(new T.TorusGeometry(.69,.025,8,48),mPlateR);rg.rotation.y=Math.PI/2;rg.position.x=.065;g.add(rg);
   var hole=new T.Mesh(new T.CylinderGeometry(.14,.14,.14,24),mSteel);hole.rotation.z=Math.PI/2;g.add(hole);g.traverse(function(o){o.castShadow=true});EQ.add(g);return g}
+ var gpd=d.gp||{},GSP=!held?(d.pr==="bar"?{t:1,g:"o",ax:"z"}:d.pr==="chair"?{t:.55,g:"o",ax:"z"}:null):{t:1,g:gpd.g||"o",ax:gpd.ax||(held==="plate"?"y":"z"),cup:held==="db1"||held==="plate",wt:held==="plate"?.62:held==="db1"?.27:null};
+ if(HM)HM.gset(GSP);
  if(held==="db"){eqH.push({o:dumbbell(),s:1},{o:dumbbell(),s:-1})}
  if(held==="db1"){var d1=dumbbell();d1.rotation.x=Math.PI/2;eqH.push({o:d1,s:0})}
  if(held==="bb")eqH.push({o:barbell(),s:0});
@@ -1360,6 +1402,8 @@ function f3Build(el,id,d){var T=THREE;if(T.ColorManagement)T.ColorManagement.leg
    seg(s.th,hp,kn);at(s.kn,kn);seg(s.sh2,kn,an);at(s.an,an);var fm=new T.Vector3().subVectors(to,an).multiplyScalar(.15);seg(s.ft,an.clone().sub(fm),to.clone().add(fm));s.ft.position.y-=.04;
    at(s.sh,sh);seg(s.ua,sh,el);at(s.el,el);seg(s.fa,el,wr);var hd=new T.Vector3().subVectors(wr,el).normalize().multiplyScalar(.12);at(s.hand,wr.clone().add(hd));s.hand.quaternion.copy(s.fa.quaternion);s._w=wr.clone().add(hd)});
   if(HM){try{HM.pose(f,V);Sn._w=HM.hand.near;Sf._w=HM.hand.far}catch(e){console.warn("poz",e)}}
+  if(HM&&GSP&&GSP.ax==="x")eqH.forEach(function(e){if(e.s)e.o.rotation.y=Math.PI/2})
+  if(HM&&held==="plate")eqH.forEach(function(e){var dd=Sn._w.distanceTo(Sf._w);e.o.scale.set(1,Math.max(.5,dd/1.44),Math.max(.5,dd/1.44))})
   eqH.forEach(function(e){if(e.s){var w=(e.s>0?Sn:Sf)._w;e.o.position.copy(w)}else{var a=Sn._w,b=Sf._w;e.o.position.set((a.x+b.x)/2,(a.y+b.y)/2,0)}})}
  // kadraj: tüm kareleri kapsayan kutu
  var box=new T.Box3(),pv=function(p){if(p)box.expandByPoint(V(p))};d.f.forEach(function(p){var f=figFrame(p);["P","K","F","T","S","H","E","W","K2","F2","T2","E2","W2"].forEach(function(k){pv(f[k])})});
@@ -1510,7 +1554,7 @@ var NEWX={
   st:["Dik dur, ayaklar bir arada.","Bir ayağınla geriye büyük bir adım at.","İki dizi bükerek in; arka diz yere yaklaşsın, ön diz ayak ucunu geçmesin.","Ön ayağını iterek başlangıca dön. Diğer bacakla tekrarla."],er:["Ön dizin ayak ucunun çok önüne geçmesi","Gövdeyi öne eğmek"],br:"İnerken al, kalkarken ver.",ez:"Adımı küçült, duvara tutun.",zr:"Dambıl tut."},
  tekkopru:{lv:"Orta",eq:"Yok",m:"Kalça, arka bacak, bel",f:[{a:[52,300,180,0,0],l2:[40,40],ft:0,gr:["S","F"],ax:"P"},{a:[18,285,205,0,0],l2:[12,12],ft:0,gr:["S","F"],ax:"F"}],
   st:["Sırtüstü uzan, bir dizin bükülü ve ayağın yerde; diğer bacağını havada düz tut.","Yerdeki ayağından iterek kalçanı kaldır.","Kalça ve havadaki bacak düz bir çizgi olsun; üstte bir saniye sık.","Yavaşça in. Sonra bacak değiştir."],er:["Belin aşırı kemerlenmesi","Kalçanın yana düşmesi"],br:"Kalkarken ver, inerken al.",ez:"İki ayakla köprü yap.",zr:"Üstte iki saniye bekle."},
- yuksekdiz:{lv:"Orta",eq:"Yok",m:"Ön bacak, kalça bükücüler, kardiyo",f:[{a:[5,275,92,250,300],l2:[270,270],a2:[300,80],gr:["T2"],ax:"P"},{a:[270,270,92,300,80],l2:[5,275],a2:[250,300],gr:["T"],ax:"P"}],
+ yuksekdiz:{lv:"Orta",eq:"Yok",m:"Ön bacak, kalça bükücüler, kardiyo",f:[{a:[5,275,92,250,300],l2:[270,270],a2:[300,30],gr:["T2"],ax:"P"},{a:[270,270,92,300,30],l2:[5,275],a2:[250,300],gr:["T"],ax:"P"}],
   st:["Dik dur, ayaklar kalça genişliğinde.","Yerinde koşar gibi bir dizini kalça hizasına kadar çek.","Kollar dirsekten bükülü, dizle karşılıklı sallansın.","Ayak uçlarında hafif ve hızlı kal."],er:["Gövdeyi geriye yatırmak","Topuklara sert basmak"],br:"Ritmik nefes al.",ez:"Dizi daha az kaldır, yürür gibi yap.",zr:"Tempoyu artır."},
  tersmekik:{lv:"Orta",eq:"Yok",m:"Alt karın",f:[{a:[90,180,0,180,180],gr:["P","S"],ax:"P"},{a:[60,170,-14,180,180],gr:["S"],ax:"S"}],
   st:["Sırtüstü yat; eller yanda, dizler bükülü ve kalça üstünde.","Karnını sıkarak dizlerini göğsüne doğru çek; kalçan yerden hafifçe kalksın.","Kalçayı sallayarak değil karın kasıyla kaldır.","Yavaşça in."],er:["Bacakları sallayarak hız almak","Boynu gererek başı kaldırmak"],br:"Kaldırırken ver, inerken al.",ez:"Aralığı küçült.",zr:"Bacakları düz tutup yap."},
@@ -1525,7 +1569,7 @@ var NEWX={
  dbmekik:{lv:"Orta",eq:"Dambıl",m:"Karın",pr:"db",hold:"db1",f:[{a:[55,245,0,90,90],gr:["P","F","S"],ax:"P"},{a:[55,245,38,85,85],gr:["P","F"],ax:"P"}],
   st:["Sırtüstü yat, dizler bükülü; dambılı iki elinle göğsünde tut.","Boynunu çekmeden karın kasıyla omuzlarını yerden kaldır.","Üstte kısaca sık.","Yavaşça in."],er:["Boynu çekmek","Hızla kalkıp düşmek"],br:"Kalkarken ver, inerken al.",ez:"Dambılsız yap.",zr:"Daha ağır dambıl seç."},
  /* Önceden animasyonu olmayanlar */
- isi_yuru:{lv:"Kolay",eq:"Yok",m:"Bacak, kalça",f:[{a:[335,265,92,250,300],l2:[270,270],a2:[300,80],gr:["T2"],ax:"P"},{a:[270,270,92,300,80],l2:[335,265],a2:[250,300],gr:["T"],ax:"P"}],
+ isi_yuru:{lv:"Kolay",eq:"Yok",m:"Bacak, kalça",f:[{a:[335,265,92,250,300],l2:[270,270],a2:[300,30],gr:["T2"],ax:"P"},{a:[270,270,92,300,30],l2:[335,265],a2:[250,300],gr:["T"],ax:"P"}],
   st:["Yerinde yürümeye başla.","Kollarını yürür gibi salla.","Dizlerini giderek biraz daha yukarı kaldır."],er:["Sırtı öne yuvarlamak"],br:"Normal nefes al."},
  isi_kol:{lv:"Kolay",eq:"Yok",m:"Omuz, kol",f:[{a:[270,270,90,0,0],sp:1,gr:["T"],ax:"F"},{a:[270,270,90,90,90],sp:1,gr:["T"],ax:"F"},{a:[270,270,90,180,180],sp:1,gr:["T"],ax:"F"},{a:[270,270,90,270,270],sp:1,gr:["T"],ax:"F"}],
   st:["Kollar yanlara açık; küçük dairelerle başla.","Daireleri yavaşça büyüt.","Yarıda yön değiştir."],er:["Omuzları kulağa kaldırmak"],br:"Normal nefes al."},
@@ -1535,7 +1579,7 @@ var NEWX={
   st:["Eller belde, ayaklar omuz genişliğinde.","Kalçanla geniş daireler çiz.","Yarıda yön değiştir."],er:["Dizleri kilitlemek"],br:"Normal nefes al."},
  isi_govde:{lv:"Kolay",eq:"Yok",m:"Gövde, bel",f:[{a:[270,270,90,335,350],gr:["T"],ax:"F"},{a:[270,270,90,205,190],gr:["T"],ax:"F"}],
   st:["Ayaklar sabit, kollar rahat.","Gövdeni sağa sola yavaşça çevir.","Kollar hareketle birlikte savrulsun."],er:["Kalçayı çevirmek"],br:"Normal nefes al."},
- isi_diz:{lv:"Kolay",eq:"Yok",m:"Ön bacak, kalça bükücüler",f:[{a:[15,280,92,250,300],l2:[270,270],a2:[300,80],gr:["T2"],ax:"P"},{a:[270,270,92,300,80],l2:[15,280],a2:[250,300],gr:["T"],ax:"P"}],
+ isi_diz:{lv:"Kolay",eq:"Yok",m:"Ön bacak, kalça bükücüler",f:[{a:[15,280,92,250,300],l2:[270,270],a2:[300,30],gr:["T2"],ax:"P"},{a:[270,270,92,300,30],l2:[15,280],a2:[250,300],gr:["T"],ax:"P"}],
   st:["Dizlerini sırayla bele doğru çek.","Sırtın dik kalsın.","Kollar hareketle salınsın."],er:["Gövdeyi geriye yatırmak"],br:"Normal nefes al."},
  esn_gogus:{lv:"Kolay",eq:"Yok",m:"Göğüs, ön omuz",f:[{a:[270,270,90,262,262],gr:["T"],ax:"F"},{a:[270,270,96,212,222],hd:100,gr:["T"],ax:"F"}],
   st:["Ayakta, ellerini arkada kenetle.","Omuzlarını geriye ve aşağı çek.","Göğsünü aç, kenetli kolları hafifçe yukarı kaldır; 30 sn bekle."],er:["Belini çukurlaştırmak","Ağrı eşiğini geçmek"],br:"Yavaş ve derin nefes al."},
@@ -1546,6 +1590,14 @@ Object.keys(NEWX).forEach(function(k){var d=NEWX[k];if(SPD[k])Object.keys(d).for
 /* ===== Önden görünüm verisi (ab: yana açılma, derece) ve yana açılan hareketler ===== */
 SPD.jj.f[1].ab={ua:[40,40],fa:[40,40],th:[22,22],sh:[22,22]};
 SPD.esn_gogus.f[1].ab={ua:[28,28],fa:[28,28]};
+/* bisiklet mekiği: gövde dizine doğru dönsün; boyun: yana eğme ve öne eğme */
+SPD.bisiklet.f[0].ab={tw:30};SPD.bisiklet.f[1].ab={tw:-30};
+SPD.boyun.f=[{a:[270,270,90,270,270],hd:90,gr:["T"],ax:"F"},{a:[270,270,90,270,270],hd:90,gr:["T"],ax:"F",ab:{nl:32}},{a:[270,270,90,270,270],hd:90,gr:["T"],ax:"F"},{a:[270,270,90,270,270],hd:90,gr:["T"],ax:"F",ab:{nl:-32}},{a:[270,270,90,270,270],hd:38,gr:["T"],ax:"F"}];
+/* ısınma: kol çevirme yana koni, omuz çevirme, kalça çevirme (yana kayma), gövde dönüşü */
+SPD.isi_kol.f.forEach(function(f){f.ab={ua:[78,78],fa:[78,78]}});
+(function(){var sr=[[.34,0],[.14,-.34],[-.1,0],[.14,.34]];SPD.isi_omuz.f.forEach(function(f,i){f.a=[270,270,90,270,270];delete f.hd;f.ab={sr:sr[i]}})})();
+(function(){var hl=[0,.45,0,-.45];SPD.isi_kalca.f.forEach(function(f,i){f.a=[270,270,90,270,270];f.ab={hl:hl[i],ua:[42,42],fa:[-48,-48]}})})();
+SPD.isi_govde.f=[{a:[270,270,90,270,270],gr:["T"],ax:"F",ab:{ua:[88,88],fa:[88,88],tw:-62}},{a:[270,270,90,270,270],gr:["T"],ax:"F",ab:{ua:[88,88],fa:[88,88],tw:62}}];
 [["dbyan","Dambıl yana kaldırma","Omuz",3,12,"tekrar","Her elde dambıl; kolları hafif bükük yanlara, omuz hizasına kadar kaldır, kontrollü indir."],
 ["sumo","Sumo çömelme","Bacak",3,12,"tekrar","Ayaklar omuzdan geniş, parmaklar dışa; dizler ayak yönünde açılarak çömel, topuklardan iterek kalk."],
 ["yanbacak","Yana bacak kaldırma","Bacak",3,12,"tekrar","Ayakta, bir elin destekte; bacağı düz tutarak yana kaldır, yavaşça indir; sonra diğer bacak."]].forEach(function(e){SPX.push(e)});
@@ -1556,6 +1608,8 @@ Object.assign(SPD,{
   st:["Ayaklar omuzdan çok geniş, parmak uçları dışa dönük; eller göğüs önünde.","Dizleri ayak yönünde dışa açarak kalçayı aşağı ve hafif geriye vererek çömel.","Göğüs dik, sırt düz; uyluklar yere paralel olana kadar in.","Topuklarından iterek kalk; üstte kalçayı sık."],er:["Dizlerin içe çökmesi","Topukların kalkması","Gövdeyi öne yıkmak"],br:"İnerken al, kalkarken ver.",ez:"Daha az in; sandalyeye ya da duvara tutun.",zr:"Dambıl ya da plaka tut; altta bir saniye bekle."},
  yanbacak:{lv:"Kolay",eq:"Yok",m:"Kalça (yan), dış uyluk",f:[{a:[270,270,90,300,300],l2:[270,270],gr:["T"],ax:"F"},{a:[270,270,90,300,300],l2:[270,270],gr:["T"],ax:"F",ab:{th:[0,38],sh:[0,38]}}],
   st:["Ayakta, bir elin duvarda ya da sandalyede; ayaklar bir arada, vücut dik.","Bir bacağı düz tutarak yana, kalça hizasına kadar kaldır; ayak ucu ileri baksın.","Üstte kısa bekle; gövdeyi yana yatırma.","Yavaşça indir; tekrarları bitirip diğer bacakla yap."],er:["Gövdeyi yana yatırmak","Bacağı sallayarak kaldırmak","Ayak ucunu yukarı çevirmek"],br:"Kaldırırken ver, indirirken al.",ez:"Daha küçük açıyla, destekle yap.",zr:"Bilek ağırlığı ya da direnç lastiği ekle."}});
+/* tutuş: u = avuçlar yukarı (altdan), n = avuçlar içeri (çekiç), o = üstten (varsayılan); ax: donanım ekseni (z yana, x ileri) */
+SPD.hlt_curl.gp={g:"u"};SPD.curl.gp={g:"u"};SPD.hammer.gp={g:"n",ax:"x"};SPD.dbrow.gp={g:"n",ax:"x"};SPD.dblunge.gp={g:"n",ax:"x"};SPD.dbbaldir.gp={g:"n",ax:"x"};SPD.kickback.gp={g:"n",ax:"x"};SPD.dbyan.gp={g:"o",ax:"x"};
 /* Tutuş: plank ve duvar oturuşu hafifçe nefes alır */
 SPD.plank.f=[{a:[186.8,186.8,6.8,270,0],ft:-70,gr:["T","E"],ax:"W"},{a:[186.8,186.8,9,270,0],ft:-70,gr:["T","E"],ax:"W"}];
 SPD.duvar.f=[{a:[0,270,90,0,0],gr:["T"],ax:"P"},{a:[0,270,90,6,0],gr:["T"],ax:"P"}];
@@ -1603,7 +1657,15 @@ function spPrHtml(id){var a=spPrList(id),x=spEx(id),h='<div class="eyebrow" styl
  var last=a.slice(-8),mx=Math.max.apply(null,last.map(function(e){return(e.w||1)*(e.r||1)}))||1,bars=last.map(function(e){var v=(e.w||1)*(e.r||1);return'<i title="'+esc(e.d)+'" style="height:'+Math.max(8,Math.round(v/mx*100))+'%"></i>'}).join("");
  var tip="";if(a.length>=3){var l3=a.slice(-3),same=l3.every(function(e){return e.w===l3[0].w&&e.r===l3[0].r});tip=same?"Son 3 kaydın aynı. Rahat geldiyse "+(l3[0].w?"ağırlığı %5–10 artır":"1–2 tekrar ekle")+".":(l3[2].w*l3[2].r>l3[0].w*l3[0].r?"Güzel, ilerliyorsun. Böyle devam.":"Biraz dinlen; form bozulmuyorsa aynı seviyede kal.")}
  var z=a[a.length-1];return h+'<div class="mute">Son: '+(z.w?z.w+' kg × ':'')+z.r+' tekrar/sn ('+esc(z.d)+')</div><div class="spark">'+bars+'</div>'+(tip?'<div class="mute" style="margin-top:6px">💡 '+esc(tip)+'</div>':'')+'<div class="row" style="margin-top:8px"><button class="btn sm" data-a="sppr" data-v="'+esc(id)+'">+ Kayıt ekle</button></div>'}
-function dlBackup(){try{var b=new Blob([JSON.stringify(S)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="hayat-planim-"+key(today())+".json";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500);toast("Yedek dosyası indirildi")}catch(e){toast("İndirilemedi; 'Metin olarak al'ı dene")}}
+/* T. Yedek hatırlatması: veriler yalnız bu cihazdaysa (otomatik yedek, senkron yok) haftada bir hatırlat */
+function bkpAge(k){return k?Math.round((today()-fromKey(k))/864e5):999}
+function bkpBanner(){try{if(!S.onboarded)return"";var st=S.settings;if(!st.bkFirst){st.bkFirst=key(today());return""}
+ if(bkpAge(st.bkFirst)<7)return"";
+ var fsOk=FS&&st.lastBackup&&bkpAge(st.lastBackup)<=3,dkOk=false;try{dkOk=DESK&&localStorage.getItem("hp.lb")&&bkpAge(localStorage.getItem("hp.lb"))<=3}catch(e){}
+ if(fsOk||dkOk||syncState==="cloud"||ref)return"";
+ if(bkpAge(st.lastExport)<7||bkpAge(st.bkSnz)<7)return"";
+ return'<div class="card banner row"><span class="sp"><b>Yedek zamanı</b><div class="mute">'+(st.lastExport?"Son yedek dosyası "+bkpAge(st.lastExport)+" gün önce.":"Verilerin yalnız bu cihazda.")+' Bir dosya yedeği al (Senkron kurarsan bu uyarı kalkar).</div></span><button class="btn sm" data-a="bkpdl">Yedeği indir</button><button class="x" data-a="bkpsnz" aria-label="Sonra hatırlat" title="Bir hafta sonra">✕</button></div>'}catch(e){return""}}
+function dlBackup(){try{S.settings.lastExport=key(today());save()}catch(e){}try{var b=new Blob([JSON.stringify(S)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="hayat-planim-"+key(today())+".json";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500);toast("Yedek dosyası indirildi")}catch(e){toast("İndirilemedi; 'Metin olarak al'ı dene")}}
 try{if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())&&location.hostname!=="localhost")navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
 /* ===== Ezber kartları, Ramazan modu, takvim ===== */
 var FCI=[0,1,3,7,14,30],FCQ=[];
@@ -3057,6 +3119,14 @@ function mMenu(id){var m=mGet(id);if(!m)return;var D=DM(),pin=D.pins.indexOf(id)
 var MTABS={gunluk:1,ogren:1,gplan:1,ekran:1,toefl:1,spor:1,finans:1,beslenme:1,ev:1,aile:1,not:1,belge:1,zikir:1,kulliyat:1,diksiyon:1,defter:1,masa:1,takip:1};
 var MFROM="";
 function mOpen(id){var m=mGet(id);if(!m)return;if(!MTABS[tab])MFROM=tab;try{m.open()}catch(e){toast("Açılamadı")}}
+/* V. Erişilebilirlik: dokunulan her şey düğme olarak okunsun (rol, odak, Enter/Boşluk), simge düğmelerine ad ver */
+var A11G={"×":"Kapat","✕":"Kapat","⏸":"Duraklat","▶":"Başlat","▲":"Yukarı","▼":"Aşağı","‹":"Geri","›":"İleri","⇄":"Değiştir","ⓘ":"Nasıl yapılır","+":"Ekle","−":"Çıkar","🔊":"Sesli duyuru","🔇":"Sesli duyuru kapalı","⋯":"Daha fazla","✓":"Tamam"};
+function a11yFix(){try{[].forEach.call(document.querySelectorAll("[data-a],[data-close]"),function(el){var tg=el.tagName;
+  if(tg!=="BUTTON"&&tg!=="A"&&tg!=="INPUT"&&tg!=="SELECT"&&tg!=="TEXTAREA"){if(!el.getAttribute("role"))el.setAttribute("role","button");if(!el.hasAttribute("tabindex"))el.setAttribute("tabindex","0")}
+  if(!el.getAttribute("aria-label")){var t=(el.textContent||"").replace(/\s+/g," ").trim();if(t.length<=2&&!el.querySelector("input")){var l=el.getAttribute("title")||A11G[t];if(l)el.setAttribute("aria-label",l)}}});
+ [].forEach.call(document.querySelectorAll("svg:not([aria-hidden]):not([role])"),function(v){v.setAttribute("aria-hidden","true")})}catch(e){}}
+(function(){var t=null,run=function(){clearTimeout(t);t=setTimeout(a11yFix,250)};try{new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run()}catch(e){}
+ document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.getAttribute&&e.target.getAttribute("role")==="button"&&e.target.tagName!=="BUTTON"&&e.target.tagName!=="INPUT"&&e.target.tagName!=="TEXTAREA"){e.preventDefault();e.target.click()}})})();
 /* Uzun basma (telefon) ve sağ tık (PC) ile modül menüsü */
 (function(){var t=null,sx=0,sy=0,fired=false;document.addEventListener("touchstart",function(e){var el=e.target.closest&&e.target.closest("[data-mid]");if(!el)return;fired=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY;clearTimeout(t);t=setTimeout(function(){fired=true;buzz("mid");mMenu(el.getAttribute("data-mid"))},520)},{passive:true});
  document.addEventListener("touchmove",function(e){if(t&&(Math.abs(e.touches[0].clientX-sx)>10||Math.abs(e.touches[0].clientY-sy)>10)){clearTimeout(t);t=null}},{passive:true});
@@ -3064,9 +3134,26 @@ function mOpen(id){var m=mGet(id);if(!m)return;if(!MTABS[tab])MFROM=tab;try{m.op
  document.addEventListener("contextmenu",function(e){var el=e.target.closest&&e.target.closest("[data-mid]");if(!el)return;e.preventDefault();mMenu(el.getAttribute("data-mid"))})})();
 /* Modül açılınca mini uygulama: telefonda alt menü gizlenir, üstte modül renginde şerit; Android geri tuşu modülden çıkar */
 var MHIST=false;
-function modvApply(){var on=!!MTABS[tab]&&!setOpen,m=on?(mGet(tab==="defter"&&defterSec==="kuran"?"kuran":tab==="takip"?TRKV:tab)||{c:"#1f2a44"}):null;document.body.classList.toggle("modv",on);if(on)document.body.style.setProperty("--mc",m.c);
- try{if(on&&!MHIST){history.pushState({hpm:1},"");MHIST=true}else if(!on&&MHIST){MHIST=false;if(history.state&&history.state.hpm)history.back()}if(!on)MFROM=""}catch(e){}}
-window.addEventListener("popstate",function(){if(MHIST){MHIST=false;if(MTABS[tab]){tab=MFROM||PARENT[tab]||"odak";MFROM="";setOpen=false;render();scrollTo(0,0)}}});
+function modvApply(){var on=!!MTABS[tab]&&!setOpen,m=on?(mGet(tab==="defter"&&defterSec==="kuran"?"kuran":tab==="takip"?TRKV:tab)||{c:"#1f2a44"}):null;document.body.classList.toggle("modv",on);if(on)document.body.style.setProperty("--mc",m.c);if(!on)MFROM=""}
+/* Android geri tuşu: uygulamadan çıkmadan önce sırayla açık pencere kapanır, modülden üst ekrana, ana ekrana dönülür; ana ekranda iki kez basınca çıkılır.
+   Tarayıcı geçmişinde hep bir "üst" kayıt tutulur (base → top); geri basılınca base'e düşülür, işlem yapılınca top yeniden konur. */
+function backStep(){
+ var ov=document.querySelectorAll(".over");if(ov.length){ov[ov.length-1].click();return true}
+ if(DVO){toast("Devreden çıkmak için ✕ düğmesine bas");return true}
+ if(SPMO){spmMin();return true}
+ if(WMO||FC){toast("Çıkmak için ✕ düğmesine bas");return true}
+ if(CHO){closeChat();return true}
+ if(setOpen){setOpen=false;render();scrollTo(0,0);return true}
+ if(tab==="spor"&&sporTab&&sporTab!=="bugun"){sporTab="bugun";render();scrollTo(0,0);return true}
+ if(PARENT[tab]){var up=MFROM||PARENT[tab];MFROM="";tab=up;render();scrollTo(0,0);return true}
+ if(tab!=="pano"){tab="pano";render();scrollTo(0,0);return true}
+ return false}
+(function(){try{history.replaceState({hp:"base"},"");history.pushState({hp:"top"},"")}catch(e){}
+ var armT=null,arm=function(){try{if(history.state&&history.state.hp==="base")history.pushState({hp:"top"},"")}catch(e){}};
+ window.addEventListener("popstate",function(e){var st=e.state;if(!st||st.hp!=="base")return;var ok=false;try{ok=backStep()}catch(er){console.warn("geri",er)}
+  if(ok){clearTimeout(armT);arm();return}
+  toast("Çıkmak için bir kez daha geri bas");clearTimeout(armT);armT=setTimeout(arm,2600)});
+ document.addEventListener("click",function(){if(history.state&&history.state.hp==="base"){clearTimeout(armT);arm()}},true)})();
 /* F3: Oturum katmanı — hangi oturum sürüyorsa tek tip hap ve PC'de üstteki saat */
 function sesList(){var o=[];try{if(typeof WM!=="undefined"&&WM)o.push({id:"calisma",ad:"Çalışma",c:"#1f2a44",since:WM.start,a:"work"})}catch(e){}try{if(typeof SPM!=="undefined"&&SPM)o.push({id:"spor",ad:"Antrenman",c:"#2e7d4f",since:SPM.t0||SPM.start||null,a:"spmgo"})}catch(e){}try{if(RDS)o.push({id:"okuma",ad:"Okuma · "+rdTitle(RDS.src),c:"#6b4f2a",since:RDS.at,a:"rdgo"})}catch(e){}try{if(typeof FOC!=="undefined"&&FOC&&FOC.end)o.push({id:"odak",ad:"Kısa odak",c:"#1f2a44",since:null,a:"focus"})}catch(e){}return o}
 function sesPill(){var el=document.getElementById("sespill"),L=sesList().filter(function(x){return x.id==="okuma"});if(!L.length||ei()){if(el)el.remove();return}if(!el){el=document.createElement("button");el.id="sespill";document.body.appendChild(el)}var x=L[0];el.setAttribute("data-a",x.a);el.style.setProperty("--mc",x.c);var m=x.since?Math.floor((Date.now()-x.since)/60000):0;el.innerHTML='<i></i>'+esc(x.ad)+(x.since?' · '+m+' dk':'')}
@@ -3760,9 +3847,17 @@ function taskDateIn(txt){var AY=["ocak","şubat","mart","nisan","mayıs","hazira
  if(mt){d=+mt[2];m=AY.indexOf(mt[3].toLocaleLowerCase("tr"))}else{mt=txt.match(/(^|\s)(\d{1,2})[./](\d{1,2})([./]\d{2,4})?('?(?:da|de|ta|te))?(?=\s|$)/i);if(!mt||!(mt[3].length===2||mt[4]||mt[5])||/^\s*(saat(?!\s*\d)|dk|dakika|kilo|kg|km|lt|litre|tl|lira|sayfa)/i.test(txt.slice(mt.index+mt[0].length)))return null;d=+mt[2];m=+mt[3]-1}
  if(!(d>=1&&d<=31&&m>=0&&m<=11))return null;var t=today(),x=new Date(t.getFullYear(),m,d);if(x<t)x=new Date(t.getFullYear()+1,m,d);
  return{off:Math.round((x-t)/864e5),txt:txt.replace(mt[0]," ")}}
+/* Takma adlar: "ders dediğimde zikir dersini aç" → sonra yalnızca "ders" yazmak yeter */
+function aliasCmd(raw,t){var A=S.alias=S.alias||[],m=t.match(/^(.{1,30}?) (?:dediğimde|dediğim zaman|dediğimi|dersem) (.{3,80})$/);
+ if(m){var a=m[1].trim(),tg=m[2].trim().replace(/ (?:olarak )?anla$/,"");if(a===tg||a.split(" ").length>3)return"";S.alias=A.filter(function(x){return x.a!==a});S.alias.push({a:a,t:tg});save();return"Tamam: “"+a+"” dediğinde “"+tg+"” yapacağım. (Silmek için: “"+a+" takma adını sil”)"}
+ if(/^takma ad(lar)?(ı|ları|larım|larımı)?( göster| neler| listesi| ne)?$/.test(t))return A.length?"Takma adların: "+A.map(function(x){return"“"+x.a+"” → "+x.t}).join("; "):"Henüz takma adın yok. Örnek: “ders dediğimde zikir dersini aç”.";
+ m=t.match(/^(.{1,30}?) takma adını? (?:sil|kaldır)$/);if(m){var n=A.length;S.alias=A.filter(function(x){return x.a!==m[1].trim()});save();return S.alias.length<n?"“"+m[1].trim()+"” takma adını sildim.":"Böyle bir takma ad yok."}
+ var al=A.filter(function(x){return x.a===t})[0];if(al&&al.t!==t){var r=parseCmd(al.t);return r||""}
+ return""}
 function parseCmd(raw){
  var t=nrm(raw),words=t.split(" "),tk=key(today()),L=dayLog(tk);
  if(!t)return"";
+ var alc=aliasCmd(raw,t);if(alc)return alc;
  if(/^(yardım|ne yapabilirsin|neler yapabilirsin|komutlar|nasıl kullanılır)/.test(t))return'Örnekler: "her sabah 7\'de yürüyüş", "hafta içi akşam 9\'da kitap okuyacağım", "kitap okudum", "öğle kıldım", "yarın 10\'da toplantı", "kitap listeme Suç ve Ceza ekle", "sağlık alanına hedef ekle yürüyüş", "alışkanlık ekle erken kalkmak", "33 sübhanallah", "kaza sabah 2 ekle", "haftanın ayeti: …", "niyetim: …", "ne kaldı?"';
  var rdc=rdCmd(raw,t);if(rdc)return rdc;
  var gpc=gpCmd(raw,t);if(gpc)return gpc;
@@ -4873,6 +4968,35 @@ function wrHtml(off){var r=wrReport(off),h='<div class="chips" style="margin-bot
  if(r.weak.length)h+='<div class="card" style="margin-top:10px"><b>Geliştirilecek</b><div class="mute" style="margin-top:4px;line-height:1.5">'+r.weak.map(function(x){return esc(x.t)+" (%"+Math.round(x.sc*100)+")"}).join(", ")+'. Bu hafta biri için küçük bir hedef koymayı dene.</div></div>';
  if(!r.good.length&&!r.weak.length)h+='<div class="mute" style="margin-top:12px;font-size:13px;line-height:1.5">İyi ve zayıf yönleri göstermek için işaretlediğin ve planladığın daha çok şey gerekiyor.</div>';
  return h}
+/* R. Yıllık özet: yıl boyunca işler, alışkanlıklar, namaz, spor, okuma, çalışma, para ve notlar tek sayfada */
+var YRO=0;
+function yrKeys(y){var a=[],d=new Date(y,0,1),t=today();while(d.getFullYear()===y&&d<=t){a.push(key(d));d=addDays(d,1)}return a}
+function yrYears(){var o={},y0=today().getFullYear();o[y0]=1;try{Object.keys(S.log||{}).forEach(function(k){var y=+String(k).slice(0,4);if(y>2000&&y<=y0)o[y]=1})}catch(e){}return Object.keys(o).map(Number).sort(function(a,b){return b-a}).slice(0,4)}
+function yrReport(y){var ks=yrKeys(y),R=[],inY=function(k){return String(k).slice(0,4)===String(y)};if(!ks.length)return{ks:ks,R:R,mon:[]};
+ var tt=0,td=0,mt=[],md=[],i;for(i=0;i<12;i++){mt.push(0);md.push(0)}
+ ks.forEach(function(k){var L=peek(k),m=+k.slice(5,7)-1;(L.big||[]).forEach(function(b){if(b.moved||b.auto)return;tt++;mt[m]++;if(b.done){td++;md[m]++}})});
+ R.push({t:"İşler",main:tt?td+" / "+tt+" tamamlandı":"Bu yıl iş yazmadın",sub:tt?"%"+Math.round(td/tt*100):""});
+ var hh={};ks.forEach(function(k){var L=peek(k);habitsFor(k).forEach(function(h){var o=hh[h.id]=hh[h.id]||{n:h.name,p:0,d:0};o.p++;if(L.h&&L.h[h.id])o.d++})});
+ var hl=Object.keys(hh).map(function(k){return hh[k]}).filter(function(o){return o.p>=14}).sort(function(a,b){return b.d/b.p-a.d/a.p}),hp=0,hd=0;Object.keys(hh).forEach(function(k){hp+=hh[k].p;hd+=hh[k].d});
+ if(hp)R.push({t:"Alışkanlıklar",main:hd+" / "+hp+" işaret",sub:hl.length?"en düzenli: "+hl[0].n+" (%"+Math.round(hl[0].d/hl[0].p*100)+")":""});
+ if(hasLoc()){var np=0,nd=0;ks.forEach(function(k){if(muaf(k))return;np+=5;var pr=prayed(k);nd+=Object.keys(pr).filter(function(i){return pr[i]}).length});if(np)R.push({t:"Namaz",main:nd+" / "+np+" vakit",sub:"%"+Math.round(nd/np*100)})}
+ try{var sd=0,sm=0;Object.keys(SP().log||{}).forEach(function(k){var l=SP().log[k];if(inY(k)&&l&&l.done){sd++;sm+=l.min||0}});if(sd)R.push({t:"Spor",main:sd+" antrenman",sub:sm+" dk"})}catch(e){}
+ var rp=0,H=S.hatim;if(H&&H.log)Object.keys(H.log).forEach(function(k){if(inY(k))rp+=H.log[k]||0});if(rp)R.push({t:"Kur'an",main:rp+" sayfa okudun"});
+ var wm=0;(S.work||[]).forEach(function(x){if(inY(x.d))wm+=x.m});if(wm)R.push({t:"Çalışma",main:wmFmt(wm*60000)});
+ var ex=0,inc=0,by={};FIN().tx.forEach(function(x){if(!inY(x.d))return;if(x.k==="i")inc+=x.a;else{ex+=x.a;by[x.c]=(by[x.c]||0)+x.a}});var tops=Object.keys(by).sort(function(a,b){return by[b]-by[a]}).slice(0,3);
+ if(ex||inc)R.push({t:"Para",main:fm(ex)+" harcama"+(inc?" · "+fm(inc)+" gelir":""),sub:tops.length?"en çok: "+tops.map(function(c){return c+" ("+fm(by[c])+")"}).join(", "):""});
+ var nc=NT().items.filter(function(x){return String(key(new Date(x.at))).slice(0,4)===String(y)}).length;if(nc)R.push({t:"Notlar",main:nc+" not / fikir"});
+ var mon=md.map(function(d,i){return mt[i]?d/mt[i]:null}),best=-1;mon.forEach(function(v,i){if(v!=null&&mt[i]>=5&&(best<0||v>mon[best]))best=i});
+ return{ks:ks,R:R,mon:mon,best:best,days:ks.length}}
+function yrHtml(y){var r=yrReport(y),yrs=yrYears(),h='<div class="chips" style="margin-bottom:10px">'+yrs.map(function(v){return'<button class="chip'+(v===y?" on":"")+'" data-a="yroff" data-v="'+v+'">'+v+'</button>'}).join("")+'</div>';
+ if(!r.R.length)return h+'<div class="mute">Bu yıl için henüz kayıt yok. İşaretledikçe özet dolar.</div>';
+ h+='<div class="mute" style="margin-bottom:8px;font-size:13px">'+r.days+' gün üzerinden</div>';
+ h+=r.R.map(function(x){return'<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="row" style="gap:10px"><b class="sp">'+esc(x.t)+'</b><span style="font-size:14px">'+esc(x.main)+'</span></div>'+(x.sub?'<div class="mute" style="font-size:12.5px;text-align:right">'+esc(x.sub)+'</div>':'')+'</div>'}).join("");
+ if(r.mon.some(function(v){return v!=null})){h+='<div style="margin-top:14px"><b>Aylara göre iş tamamlama</b></div><div style="display:flex;gap:4px;align-items:flex-end;height:70px;margin-top:8px">'+r.mon.map(function(v,i){return'<span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;justify-content:flex-end"><span style="width:100%;border-radius:4px 4px 0 0;background:'+(i===r.best?"var(--acc,#2e7d4f)":"var(--line)")+';height:'+(v==null?2:Math.max(3,Math.round(v*100))*.6)+'px"></span><small class="mute" style="font-size:9.5px">'+GM[i].slice(0,3)+'</small></span>'}).join("")+'</div>';
+  if(r.best>=0)h+='<div class="mute" style="margin-top:8px;font-size:13px">En verimli ayın <b>'+GM[r.best]+'</b> (%'+Math.round(r.mon[r.best]*100)+').</div>'}
+ return h+'<div class="row" style="margin-top:14px;gap:8px"><button class="btn ghost sm" data-a="yrcopy">Metni kopyala</button><button class="btn ghost sm" data-a="yrprint">Yazdır</button></div>'}
+function yrText(y){var r=yrReport(y);if(!r.R.length)return"";return y+" yıllık özetim ("+r.days+" gün)\n"+r.R.map(function(x){return"• "+x.t+": "+x.main+(x.sub?" ("+x.sub+")":"")}).join("\n")+(r.best>=0?"\nEn verimli ay: "+GM[r.best]:"")}
+function yrSheet(y){YRO=y||today().getFullYear();closeAllSheets();sheet(YRO+" yıllık özet",yrHtml(YRO))}
 /* O: Pazar bildiriminde geçen haftaya göre fark */
 function weekPct(mk){var m=fromKey(mk),t=0,d=0;for(var i=0;i<7;i++){var dd=addDays(m,i);if(dd>today())break;var p=dayProg(key(dd));t+=p.t;d+=p.d}return t?Math.round(d/t*100):null}
 function weekDiffTxt(){var a=weekPct(key(monday(today()))),b=weekPct(key(monday(addDays(today(),-7))));if(a==null)return"Bu hafta henüz kayıt yok.";return"Bu hafta %"+a+" tamam"+(b==null?".":a>b?" · geçen haftadan "+(a-b)+" puan iyi.":a<b?" · geçen haftadan "+(b-a)+" puan geride.":" · geçen haftayla aynı.")}
@@ -4931,7 +5055,7 @@ function vPano(){if(ei()&&S.settings.einkGz!==false&&!editing)return vGazete();
   if(pp.length)B.push('<div class="card banner"><b>Önceki günlerden '+pp.length+' iş kaldı</b><div class="mute" style="margin:4px 0 8px">'+pp.slice(0,3).map(function(x){return"• "+esc(x.t)}).join("<br>")+(pp.length>3?"<br>…":"")+'</div><div class="row"><button class="btn sm" data-a="carry">Bugüne taşı</button><button class="btn ghost sm" data-a="carryskip">Bırak</button></div></div>');
   if(nr)B.push('<div class="card banner row"><span class="sp"><b>'+Ii("compass")+'Haftalık gözden geçirme zamanı</b><div class="mute">“Kontrol ve teftiş”: 3 dakika sürer.</div></span><button class="btn sm" data-a="review" data-k="'+nr+'">Başla</button></div>');
   if(new Date().getHours()>=Math.min(19,evh)&&!(S.log[tkc]&&S.log[tkc].closed))B.push('<div class="card close"><span style="flex:none">'+I("moon")+'</span><span class="sp"><b>Günü kapat</b><div class="mute">1 dakika: bugünü değerlendir, yarını hazırla.</div></span><button class="btn sm" data-a="dayclose">Başla</button></div>');
-  B.push(pilotBanner(),gpBanner(),docCard(),famCard(),ramHtml(),calHtml());
+  B.push(bkpBanner(),pilotBanner(),gpBanner(),docCard(),famCard(),ramHtml(),calHtml());
   h+=B.filter(Boolean)[0]||"";
   h+=nowCardHtml();
   h+=heroHtml();
@@ -5082,10 +5206,10 @@ function vAyar(){
  h+='<div class="lh" id="sec-yedek" style="margin-top:26px"><h2>Yedek ve veri</h2></div>';
  h+='<div class="card"><b>Yedek</b><div class="mute" id="syncinfo" style="margin:4px 0 6px">'+esc(syncText())+'</div>'+(FS?'<div class="mute" id="bkinfo" style="margin-bottom:10px">'+esc(backupText())+'</div><div class="row" style="margin-bottom:8px"><button class="btn sp" data-a="bnow">Şimdi yedekle</button><button class="btn ghost sp" data-a="bshare">Yedeği paylaş</button></div>':'')+'<div class="mute" style="margin:6px 0">Geri yükleme ve elle yedek:</div><div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn ghost sm" data-a="bfile">Dosyadan yükle</button><button class="btn ghost sm" data-a="bdl">Dosya olarak indir</button><button class="btn ghost sm" data-a="export">Metin olarak al</button><button class="btn ghost sm" data-a="import">Metinden yükle</button></div><input type="file" id="bfin" accept=".json,application/json,text/plain" hidden></div>'+syCardHtml();
  h+='<div class="lh" id="sec-moduller" style="margin-top:26px"><h2>Modüller</h2></div>'+klModCard();
- h+='<div class="lh" id="sec-uygulama" style="margin-top:26px"><h2>Uygulama</h2></div>'+autoSettingsHtml()+'<div class="card row"><span class="sp">'+Ii("bell")+'Sorun bildir<div class="mute">Bir şey ters gittiyse kısa rapor hazırla; son hatalar eklenir.</div></span><button class="btn ghost sm" data-a="bugrep">Yaz</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'E-ink modu<div class="mute">Siyah-beyaz ve sade; yalnız Bugün, okuma ve çalışma. Yalnız bu cihazda geçerli.</div></span><button class="btn sm'+(ei()?"":" ghost")+'" data-a="einktog">'+(ei()?"Açık":"Kapalı")+'</button></div>'+(ei()?'<div class="card"><b>E-ink ayarları</b><div class="mute" style="margin:4px 0 8px">Yazı boyutu ve iz bırakan ekranı temizleme.</div><div class="chips" style="margin:0 0 10px">'+[["m","Normal"],["l","Büyük"],["xl","Çok büyük"]].map(function(x){return'<button class="chip'+((S.settings.einkFs||"m")===x[0]?" on":"")+'" data-a="einkfs" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="eflash">Ekranı temizle</button><button class="btn ghost sm" data-a="einkauto">'+(S.settings.einkAuto?"✓ ":"")+'Sayfa değişince temizle</button><button class="btn ghost sm" data-a="einktap">'+(S.settings.einkTap===false?"":"✓ ")+'Kenara dokununca sayfa çevir</button></div></div>':'')+'<div class="card row"><span class="sp">'+Ii("compass")+'Kısa tanıtım turu<div class="mute">Bugün, Hüdhüd, Alanlarım ve Planım\'ı 4 adımda göster</div></span><button class="btn ghost sm" data-a="tourgo">Göster</button></div><div class="card row"><span class="sp">'+Ii("gear")+'Yazı boyutu<div class="mute">Okuması zor geliyorsa büyüt</div></span><span style="display:flex;gap:6px">'+[["1","A"],["1.12","A+"],["1.25","A++"]].map(function(x){return'<button class="btn sm'+((S.settings.fs||1)==+x[0]?"":" ghost")+'" data-a="fsz" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</span></div><div class="card row"><span class="sp">'+Ii("bell")+'Titreşim dili<div class="mute">İş bitince, seri olunca ve vakit yaklaşınca ayrı desen.</div></span><button class="btn ghost sm" data-a="haptog">'+(S.settings.hap===false?"Kapalı":"Açık")+'</button></div><div class="card row"><span class="sp">'+Ii("beads")+'Zikir sayacı düğmesi<div class="mute">Sol altta, her sekmede tek dokunuşla zikir sayacı.</div></span><button class="btn ghost sm" data-a="tfabtog">'+(S.settings.tfab===false?"Göster":"Gizle")+'</button></div>';
+ h+='<div class="lh" id="sec-uygulama" style="margin-top:26px"><h2>Uygulama</h2></div>'+autoSettingsHtml()+'<div class="card row"><span class="sp">'+Ii("bell")+'Sorun bildir<div class="mute">Bir şey ters gittiyse kısa rapor hazırla; son hatalar eklenir.</div></span><button class="btn ghost sm" data-a="bugrep">Yaz</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'Yüksek kontrast<div class="mute">Daha koyu yazı, belirgin çerçeveler (görmesi zor olanlar için)</div></span><button class="btn sm'+(S.settings.hc?"":" ghost")+'" data-a="hcon">'+(S.settings.hc?"Açık":"Kapalı")+'</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'E-ink modu<div class="mute">Siyah-beyaz ve sade; yalnız Bugün, okuma ve çalışma. Yalnız bu cihazda geçerli.</div></span><button class="btn sm'+(ei()?"":" ghost")+'" data-a="einktog">'+(ei()?"Açık":"Kapalı")+'</button></div>'+(ei()?'<div class="card"><b>E-ink ayarları</b><div class="mute" style="margin:4px 0 8px">Yazı boyutu ve iz bırakan ekranı temizleme.</div><div class="chips" style="margin:0 0 10px">'+[["m","Normal"],["l","Büyük"],["xl","Çok büyük"]].map(function(x){return'<button class="chip'+((S.settings.einkFs||"m")===x[0]?" on":"")+'" data-a="einkfs" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="eflash">Ekranı temizle</button><button class="btn ghost sm" data-a="einkauto">'+(S.settings.einkAuto?"✓ ":"")+'Sayfa değişince temizle</button><button class="btn ghost sm" data-a="einktap">'+(S.settings.einkTap===false?"":"✓ ")+'Kenara dokununca sayfa çevir</button></div></div>':'')+'<div class="card row"><span class="sp">'+Ii("compass")+'Kısa tanıtım turu<div class="mute">Bugün, Hüdhüd, Alanlarım ve Planım\'ı 4 adımda göster</div></span><button class="btn ghost sm" data-a="tourgo">Göster</button></div><div class="card row"><span class="sp">'+Ii("gear")+'Yazı boyutu<div class="mute">Okuması zor geliyorsa büyüt</div></span><span style="display:flex;gap:6px">'+[["1","A"],["1.12","A+"],["1.25","A++"],["1.4","A+++"]].map(function(x){return'<button class="btn sm'+((S.settings.fs||1)==+x[0]?"":" ghost")+'" data-a="fsz" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</span></div><div class="card row"><span class="sp">'+Ii("bell")+'Titreşim dili<div class="mute">İş bitince, seri olunca ve vakit yaklaşınca ayrı desen.</div></span><button class="btn ghost sm" data-a="haptog">'+(S.settings.hap===false?"Kapalı":"Açık")+'</button></div><div class="card row"><span class="sp">'+Ii("beads")+'Zikir sayacı düğmesi<div class="mute">Sol altta, her sekmede tek dokunuşla zikir sayacı.</div></span><button class="btn ghost sm" data-a="tfabtog">'+(S.settings.tfab===false?"Göster":"Gizle")+'</button></div>';
  h+='<div class="card row"><span class="sp">'+Ii("compass")+'Başlangıç rehberi<div class="mute">İlk kurulum adımlarını yeniden aç.</div></span><button class="btn ghost sm" data-a="onbrestart">Aç</button></div>';
 if(isNative())h+='<div class="card row"><span class="sp">'+Ii("refresh")+'Güncellemeler<div class="mute">Yeni sürüm çıkınca Pano\'da haber verilir.</div></span><button class="btn ghost sm" data-a="updcheck">Denetle</button></div>';
- h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #156'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
+ h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #157'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
  return h}
 /* ---------- Modül: İlim, İrfan ve Medeniyet Külliyatı ---------- */
 var KUR=["Kökler, Peygamberî Strateji ve İrfan Omurgası","Devlet Aklı, Tarih Felsefesi ve İktisat Zihniyeti","Kalbin İnşası, Epistemoloji ve Modernite Eleştirisi","Küresel Makro Tarih ve Büyük Medeniyet Sentezi"];
@@ -5455,6 +5579,7 @@ function vBen2(){var h='<div class="hd"><div><div class="eyebrow">Yıllık plan 
  h+=planCard();
  var nr=needReview(),mr=new Date().getDate()<=5;
  h+='<div class="lh"><h2>Raporlar</h2></div><div class="card"><div class="row lnkrow" data-a="wrep"><span class="sp">'+Ii("chart")+' Haftalık rapor'+(nr?' <span class="badge">gözden geçirme zamanı</span>':'')+'<div class="mute rs">Rakamlarla bu hafta ve kendine üç soru</div></span><span class="mute">›</span></div>'+
+  '<div class="row lnkrow" data-a="yrep"><span class="sp">'+Ii("chart")+' Yıllık özet<div class="mute rs">Yıl boyunca işler, alışkanlıklar, namaz, spor ve para tek sayfada</div></span><span class="mute">›</span></div>'+
   '<div class="row lnkrow" data-a="gomasa"><span class="sp">'+Ii("cal")+' Planlama masası<div class="mute rs">Haftayı kur: yarım kalanlar, belki listesi, '+esc(mName())+'\'ün önerileri</div></span><span class="mute">›</span></div><div class="row lnkrow" data-a="benay"><span class="sp">'+Ii("moon")+' Aylık değerlendirme'+(mr?' <span class="badge">zamanı</span>':'')+'<div class="mute rs">Ayın genel resmi</div></span><span class="mute">›</span></div></div>';
  h+='<div class="lh"><h2>Gelişimim</h2></div><div class="card"><div class="row lnkrow" data-a="sdopen"><span class="sp">'+Ii("defter")+' Belki / bir gün'+(SD().length?' <span class="mute">('+SD().length+')</span>':'')+'<div class="mute rs">Tarihi olmayan işler; Bugün\'e düşmez</div></span><span class="mute">›</span></div><div class="row lnkrow" data-a="insights"><span class="sp">'+Ii("target")+' İçgörüler</span><span class="mute">›</span></div><div class="row lnkrow" data-a="fc"><span class="sp">'+Ii("kulliyat")+' Ezber kartları'+(fcDue().length?' <span class="badge">'+fcDue().length+' tekrar</span>':'')+'</span><span class="mute">›</span></div><div class="row lnkrow" data-a="hl"><span class="sp">'+Ii("flame")+' Sağlık: su, uyku, ölçüler</span><span class="mute">›</span></div><div class="row lnkrow" data-a="thxlist"><span class="sp">'+Ii("edit")+' Şükür defteri</span><span class="mute">›</span></div></div>';
  var tk0=key(today()),L0=peek(tk0),hd0=S.habits.filter(function(x){return L0.h[x.id]}).length;
@@ -5832,6 +5957,10 @@ document.addEventListener("click",function(e){
  case"besmenu":(function(){var i=+v,m=BES().menu[i]||{};ask(BESD[i],[{label:"Kahvaltı",value:m.k||""},{label:"Öğle",value:m.o||""},{label:"Akşam",value:m.a||""}],function(r){BES().menu[i]={k:(r[0]||"").trim(),o:(r[1]||"").trim(),a:(r[2]||"").trim()};save();render()},{label:"Kaydet"})})();return;
  case"shopkeep":return;
  case"wrep":wrSheet(0);return;
+ case"yrep":yrSheet(0);return;
+ case"yroff":yrSheet(+v);return;
+ case"yrcopy":(function(){var t=yrText(YRO);try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Kopyalandı")},function(){toast("Kopyalanamadı")});return}}catch(e){}toast("Kopyalanamadı")})();return;
+ case"yrprint":try{window.print()}catch(e){}return;
  case"wroff":wrSheet(+v||0);return;
  case"billnew":billDlg("");return;
  case"billedit":billDlg(v);return;
@@ -6012,6 +6141,7 @@ document.addEventListener("click",function(e){
  case"hlup":(function(){var H=HL(),k=key(today()),L=H.log[k]=H.log[k]||{};L.up=L.up===+v?0:+v;save();hlSheet()})();return;
  case"hlolc":ask("Ölçü ekle",[{label:"Kilo (kg)",type:"number"},{label:"Bel (cm)",type:"number"}],function(r){var a=parseFloat((r[0]||"").replace(",",".")),b=parseFloat((r[1]||"").replace(",","."));if(!(a>0)&&!(b>0))return;HL().olc.push({d:key(today()),kilo:a>0?a:0,bel:b>0?b:0});save();hlSheet()},{label:"Kaydet"});return;
  case"thxlist":(function(){var o=[],i;for(i=0;i<90;i++){var d=addDays(today(),-i),L=S.log[key(d)];if(L&&L.thx)o.push('<div class="row" style="padding:6px 0"><span class="mute" style="width:64px;flex:none">'+d.getDate()+" "+GM[d.getMonth()].slice(0,3)+'</span><span class="sp">'+esc(L.thx)+'</span></div>')}sheet("Şükür defteri",o.length?o.join(""):'<div class="mute">Henüz kayıt yok. Günü kapatırken "Bugünün güzel şeyi"ni yazarsan burada birikir.</div>')})();return;
+ case"hcon":S.settings.hc=!S.settings.hc;save();document.body.classList.toggle("hc",!!S.settings.hc);render();return;
  case"fsz":S.settings.fs=+v||1;save();document.body.style.zoom=S.settings.fs===1?"":S.settings.fs;render();return;
  case"insights":sheet("İçgörüler",insHtml());return;
  case"morndone":S.settings.mornSeen=key(today());save();render();return;
@@ -6090,6 +6220,8 @@ document.addEventListener("click",function(e){
  case"spchend":(function(){var c=spCh();if(!c)return;mut(function(){SP().ch=null});toastUndo("Meydan okuma bırakıldı",function(){mut(function(){SP().ch=c})})})();return;
  case"spstretch":closeAllSheets();spStretchGo();return;
  case"dvopen":closeAllSheets();DV?dvOpen():dvList();return;
+ case"bkpdl":dlBackup();render();return;
+ case"bkpsnz":S.settings.bkSnz=key(today());save();render();toast("Bir hafta sonra hatırlatırım");return;
  case"spdeload":mut(function(){SP().deload=key(today())});toast("Bu hafta hafif: ağırlıkları ~%20 azalt");return;
  case"sypair":syPairSheet();return;
  case"sypairin":syPairIn();return;
@@ -6220,7 +6352,7 @@ function checkOverlay(){if(!NB)return;
   if(mMode()==="everywhere"&&!r.granted&&!S.settings.overlayWanted){setMode("app");save();render();return}
   syncOverlay()}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)checkOverlay()});document.addEventListener("input",function(e){if(e.target&&e.target.id==="spq"){spQ=e.target.value;spFilterRows()}});
-document.addEventListener("visibilitychange",function(){if(!document.hidden)calRefresh()});try{if(S.settings.fs&&S.settings.fs!==1)document.body.style.zoom=S.settings.fs}catch(e){}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)calRefresh()});try{if(S.settings.fs&&S.settings.fs!==1)document.body.style.zoom=S.settings.fs;document.body.classList.toggle("hc",!!S.settings.hc)}catch(e){}
 (function(){var t=null;window.addEventListener("scroll",function(){document.body.classList.add("scrolling");clearTimeout(t);t=setTimeout(function(){document.body.classList.remove("scrolling")},350)},{passive:true})})();setTimeout(calRefresh,2500);setInterval(prayerFlowTick,20000);setTimeout(prayerFlowTick,3000);setInterval(calRefresh,600000);
 
 /* ---------- Maskot: Hüdhüd ---------- */
@@ -6461,7 +6593,7 @@ async function shareBackup(){if(!FS||!SH){toast("Paylaşım bu cihazda kullanıl
 
 
 /* ---------- Uygulama içi güncelleme ---------- */
-var SURUM=parseInt("156",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
+var SURUM=parseInt("157",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
 var DESK=/Electron\//.test(navigator.userAgent),DESKU=null;
 try{if(window.hpDesk){hpDesk.get().then(function(u){DESKU=u;deskUpdPaint()});hpDesk.on(function(u){var was=DESKU&&DESKU.st;DESKU=u;deskUpdPaint();if(u.st==="ready"&&was!=="ready"&&!u.hold)deskCountdown()})}}catch(e){}
 function deskCountdown(){var old=document.getElementById("dkcd");if(old)old.remove();var n=15,d=document.createElement("div");d.id="dkcd";d.className="dkcd";document.body.appendChild(d);
