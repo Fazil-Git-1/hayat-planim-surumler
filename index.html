@@ -1197,8 +1197,8 @@ function f3Ease(v){return v*v*v*(v*(v*6-15)+10)}
 /* ab: önden bakışta yana açılma (derece, dış yöne): {ua:[yakın,uzak] üst kol, fa: önkol, th: uyluk, sh: baldır} */
 function f3AbL(A,B,t){var a=A.ab,b=B.ab;if(!a&&!b)return null;var o={};["ua","fa","th","sh","sr"].forEach(function(k){var x=(a&&a[k])||[0,0],y=(b&&b[k])||[0,0];o[k]=[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t]});
  ["tw","hl","nl","hy"].forEach(function(k){var x=(a&&a[k])||0,y=(b&&b[k])||0;o[k]=x+(y-x)*t});return o}
-function f3Pose(F,t){var n=F.length;t=Math.max(0,t||0);var r;if(n<2){r=figFrame(F[0]);r._gr=F[0].gr||["T","T2"];r._ax=F[0].ax||"P";r._ab=f3AbL(F[0],F[0],0);return r}var seg=1.25,x=(t%(n*seg))/seg,i=Math.floor(x),u=x-i,HOLD=.24,A=F[i],B=F[(i+1)%n],e=0;
- if(u<HOLD)r=figFrame(A);else{e=f3Ease((u-HOLD)/(1-HOLD));r=figLerp(A,B,e)}var C=(u<.5?A:B);r._gr=C.gr||["T","T2"];r._ax=C.ax||"P";r._ab=f3AbL(A,B,e);return r}
+function f3Pose(F,t){var n=F.length;t=Math.max(0,t||0);var r;if(n<2){r=figFrame(F[0]);r._gr=F[0].gr||["T","T2"];r._ax=F[0].ax||"P";r._ab=f3AbL(F[0],F[0],0);r._fn=F[0].ft==null;return r}var seg=1.25,x=(t%(n*seg))/seg,i=Math.floor(x),u=x-i,HOLD=.24,A=F[i],B=F[(i+1)%n],e=0;
+ if(u<HOLD)r=figFrame(A);else{e=f3Ease((u-HOLD)/(1-HOLD));r=figLerp(A,B,e)}var C=(u<.5?A:B);r._gr=C.gr||["T","T2"];r._ax=C.ax||"P";r._ab=f3AbL(A,B,e);r._fn=C.ft==null;return r}
 function f3Scan(){if(!f3Can())return;var els=document.querySelectorAll(".fig3:not([data-f3on])");if(!els.length)return;
  f3Load().then(f3Model).then(function(){Array.prototype.forEach.call(document.querySelectorAll(".fig3:not([data-f3on])"),function(el){el.setAttribute("data-f3on","1");try{f3Mount(el)}catch(e){console.warn("3B",e)}})}).catch(function(){})}
 function f3Mount(el){var id=el.getAttribute("data-f3"),d=SPD[id];if(!d||!d.f)return;
@@ -1295,7 +1295,7 @@ function f3Hum(T,gs,K){
  H.gset=function(g){GS=g};
  var CRL={index:[1.15,1.45,.9],middle:[1.2,1.5,.9],ring:[1.25,1.5,.9],pinky:[1.3,1.5,.9],thumb:[.7,.9,.7]};
  var Ls=Math.abs(bp.upperarm_l.x),Lu=bp.upperarm_l.distanceTo(bp.lowerarm_l),Lf=bp.lowerarm_l.distanceTo(bp.hand_l);
- function gripSet(D){CUR={};TWF={};if(!GS||!GS.t)return;
+ function gripSet(D){CUR={};TWF={};if(!GS||!GS.t){[near,far].forEach(function(s){FNG.forEach(function(f){for(var j=1;j<=3;j++)CUR[f+"_0"+j+"_"+s]=CRL[f][j-1]*(f==="thumb"?.12:.3)})});return}
   if(GS.wt!=null){var sa=Math.max(-.9,Math.min(.5,(GS.wt/sc-Ls)/(Lu+Lf))),ca=Math.sqrt(1-sa*sa);[near,far].forEach(function(s){var o=V3(osg[s],0,0);["upperarm_","lowerarm_","hand_"].forEach(function(q){var nm=q+s;if(D[nm])D[nm]=D[nm].clone().multiplyScalar(ca).add(o.clone().multiplyScalar(sa)).normalize()})})}
 var t=GS.t,ax=GS.ax==="x"?V3(0,0,1):GS.ax==="y"?V3(0,1,0):V3(-1,0,0);
   [near,far].forEach(function(s,i){FNG.forEach(function(f){for(var j=1;j<=3;j++)CUR[f+"_0"+j+"_"+s]=CRL[f][j-1]*t*(GS.cup?.35:1)});
@@ -1305,7 +1305,9 @@ var t=GS.t,ax=GS.ax==="x"?V3(0,0,1):GS.ax==="y"?V3(0,1,0):V3(-1,0,0);
   var Pt={};["P","M","S","H","K","F","T","E","W"].forEach(function(k){Pt[k]=V(f[k])});["K2","F2","T2","E2","W2"].forEach(function(k){Pt[k]=V(f[k]||f[k.charAt(0)])});
   var DD=dirs(Pt,f._ab);gripSet(DD);
   // yerde destek: el yere düz basar (parmaklar ileri, avuç aşağı)
-  var gq=f._gr||[];[["W",near],["W2",far]].forEach(function(q){if(gq.indexOf(q[0])>=0&&!(GS&&GS.t)){DD["hand_"+q[1]]=V3(0,0,1);TWF["hand_"+q[1]]=function(){return V3(0,-1,0)}}});
+  // ayak: yerde değilse topuk-parmak ucu, baldıra göre doğal (90°) durur; diz yerdeyse ayak sırtı yerde (parmaklar baldır yönünde)
+  if(f._fn){var gz=f._gr||[];[[near,"T","K"],[far,"T2","K2"]].forEach(function(q){if(gz.indexOf(q[1])>=0)return;var sh=DD["calf_"+q[0]];if(!sh)return;DD["foot_"+q[0]]=gz.indexOf(q[2])>=0?sh.clone():V3(0,sh.z,-sh.y).normalize()})}
+  var gq=f._gr||[];[["W",near],["W2",far]].forEach(function(q){if(gq.indexOf(q[0])>=0&&!(GS&&GS.t)){DD["hand_"+q[1]]=V3(0,0,1);TWF["hand_"+q[1]]=function(){return V3(0,-1,0)};FNG.forEach(function(ff){for(var j=1;j<=3;j++)delete CUR[ff+"_0"+j+"_"+q[1]]})}});
   apply(DD);hg.position.set(0,0,0);hg.updateMatrixWorld(true);
   // yere/ankraja göre konumla: yere basan noktaların model kemiği ile hedef yükseklik/hiza farkı
   var gr=f._gr||["T","T2"],dy=0,c=0;
@@ -1538,7 +1540,7 @@ SPD.superman.f=[{a:[0,0,180,180,180],ft:0,gr:["P","S"],ax:"P"},{a:[12,12,172,162
 ["dbkopru","Dambıllı kalça köprüsü","Bacak",3,12,"tekrar","Dambılı kalçanın üstünde tut; kalçayı yukarı kaldır, üstte bir saniye sık."],
 ["dbmekik","Dambıllı mekik","Karın",3,12,"tekrar","Dambılı göğsünde tut; boynunu çekmeden karın kasıyla kalk."]].forEach(function(e){SPX.push(e)});
 var NEWX={
- dagtirm:{lv:"Orta",eq:"Yok",m:"Karın, omuz, kalça, kardiyo",f:[{a:[305,175,18,270,270],l2:[198,198],ft:-70,gr:["T2","W"],ax:"W"},{a:[198,198,18,270,270],l2:[305,175],ft:-70,gr:["T","W"],ax:"W"}],
+ dagtirm:{lv:"Orta",eq:"Yok",m:"Karın, omuz, kalça, kardiyo",f:[{a:[342,198,18,270,270],l2:[198,198],ft:-70,gr:["T2","W"],ax:"W"},{a:[198,198,18,270,270],l2:[342,198],ft:-70,gr:["T","W"],ax:"W"}],
   st:["Şınav pozisyonu al: eller omuz altında, vücut baştan topuğa düz.","Bir dizini hızla göğsüne doğru çek.","Dizi geri uzatırken diğerini çek; koşar gibi sırayla değiştir.","Kalçanı yukarı kaldırma, omuzlar elinin üstünde kalsın."],er:["Kalçanın yukarı kalkması","Omuzların ellerin gerisine kayması"],br:"Düzenli, kesintisiz nefes al.",ez:"Yavaş tempoda, dizi daha az çekerek yap.",zr:"Tempoyu artır."},
  sicrasquat:{lv:"Orta",eq:"Yok",m:"Ön ve arka bacak, kalça, baldır",f:[{a:[345,248,62,250,260],gr:["T"],ax:"F"},{a:[270,270,90,100,100],gr:["T"],ax:"F",up:14}],
   st:["Ayaklar omuz genişliğinde; çömel, kollarını geriye al.","Kollarını savurarak patlayıcı biçimde yukarı zıpla.","Ayak uçlarına yumuşak in, hemen dizlerini bükerek çömelmeye geç.","Dizler içe çökmesin."],er:["Sert ve dizler kilitli inmek","Dizlerin içe çökmesi"],br:"Zıplarken ver, inerken al.",ez:"Zıplamadan, sadece parmak ucuna yüksel.",zr:"Daha yüksek zıpla."},
@@ -5209,7 +5211,7 @@ function vAyar(){
  h+='<div class="lh" id="sec-uygulama" style="margin-top:26px"><h2>Uygulama</h2></div>'+autoSettingsHtml()+'<div class="card row"><span class="sp">'+Ii("bell")+'Sorun bildir<div class="mute">Bir şey ters gittiyse kısa rapor hazırla; son hatalar eklenir.</div></span><button class="btn ghost sm" data-a="bugrep">Yaz</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'Yüksek kontrast<div class="mute">Daha koyu yazı, belirgin çerçeveler (görmesi zor olanlar için)</div></span><button class="btn sm'+(S.settings.hc?"":" ghost")+'" data-a="hcon">'+(S.settings.hc?"Açık":"Kapalı")+'</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'E-ink modu<div class="mute">Siyah-beyaz ve sade; yalnız Bugün, okuma ve çalışma. Yalnız bu cihazda geçerli.</div></span><button class="btn sm'+(ei()?"":" ghost")+'" data-a="einktog">'+(ei()?"Açık":"Kapalı")+'</button></div>'+(ei()?'<div class="card"><b>E-ink ayarları</b><div class="mute" style="margin:4px 0 8px">Yazı boyutu ve iz bırakan ekranı temizleme.</div><div class="chips" style="margin:0 0 10px">'+[["m","Normal"],["l","Büyük"],["xl","Çok büyük"]].map(function(x){return'<button class="chip'+((S.settings.einkFs||"m")===x[0]?" on":"")+'" data-a="einkfs" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="eflash">Ekranı temizle</button><button class="btn ghost sm" data-a="einkauto">'+(S.settings.einkAuto?"✓ ":"")+'Sayfa değişince temizle</button><button class="btn ghost sm" data-a="einktap">'+(S.settings.einkTap===false?"":"✓ ")+'Kenara dokununca sayfa çevir</button></div></div>':'')+'<div class="card row"><span class="sp">'+Ii("compass")+'Kısa tanıtım turu<div class="mute">Bugün, Hüdhüd, Alanlarım ve Planım\'ı 4 adımda göster</div></span><button class="btn ghost sm" data-a="tourgo">Göster</button></div><div class="card row"><span class="sp">'+Ii("gear")+'Yazı boyutu<div class="mute">Okuması zor geliyorsa büyüt</div></span><span style="display:flex;gap:6px">'+[["1","A"],["1.12","A+"],["1.25","A++"],["1.4","A+++"]].map(function(x){return'<button class="btn sm'+((S.settings.fs||1)==+x[0]?"":" ghost")+'" data-a="fsz" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</span></div><div class="card row"><span class="sp">'+Ii("bell")+'Titreşim dili<div class="mute">İş bitince, seri olunca ve vakit yaklaşınca ayrı desen.</div></span><button class="btn ghost sm" data-a="haptog">'+(S.settings.hap===false?"Kapalı":"Açık")+'</button></div><div class="card row"><span class="sp">'+Ii("beads")+'Zikir sayacı düğmesi<div class="mute">Sol altta, her sekmede tek dokunuşla zikir sayacı.</div></span><button class="btn ghost sm" data-a="tfabtog">'+(S.settings.tfab===false?"Göster":"Gizle")+'</button></div>';
  h+='<div class="card row"><span class="sp">'+Ii("compass")+'Başlangıç rehberi<div class="mute">İlk kurulum adımlarını yeniden aç.</div></span><button class="btn ghost sm" data-a="onbrestart">Aç</button></div>';
 if(isNative())h+='<div class="card row"><span class="sp">'+Ii("refresh")+'Güncellemeler<div class="mute">Yeni sürüm çıkınca Pano\'da haber verilir.</div></span><button class="btn ghost sm" data-a="updcheck">Denetle</button></div>';
- h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #157'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
+ h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #158'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
  return h}
 /* ---------- Modül: İlim, İrfan ve Medeniyet Külliyatı ---------- */
 var KUR=["Kökler, Peygamberî Strateji ve İrfan Omurgası","Devlet Aklı, Tarih Felsefesi ve İktisat Zihniyeti","Kalbin İnşası, Epistemoloji ve Modernite Eleştirisi","Küresel Makro Tarih ve Büyük Medeniyet Sentezi"];
@@ -6593,7 +6595,7 @@ async function shareBackup(){if(!FS||!SH){toast("Paylaşım bu cihazda kullanıl
 
 
 /* ---------- Uygulama içi güncelleme ---------- */
-var SURUM=parseInt("157",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
+var SURUM=parseInt("158",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
 var DESK=/Electron\//.test(navigator.userAgent),DESKU=null;
 try{if(window.hpDesk){hpDesk.get().then(function(u){DESKU=u;deskUpdPaint()});hpDesk.on(function(u){var was=DESKU&&DESKU.st;DESKU=u;deskUpdPaint();if(u.st==="ready"&&was!=="ready"&&!u.hold)deskCountdown()})}}catch(e){}
 function deskCountdown(){var old=document.getElementById("dkcd");if(old)old.remove();var n=15,d=document.createElement("div");d.id="dkcd";d.className="dkcd";document.body.appendChild(d);
