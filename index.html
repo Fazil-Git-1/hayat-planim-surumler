@@ -193,6 +193,43 @@ body.chatonly .ch-sheet .ch-body{flex:1;overflow-y:auto}
 #dvo .dvbt{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:8px}#dvo .dvbt .btn{min-width:110px}#dvo .btn.ghost{background:rgba(255,255,255,.12);color:#efe7d4;border:1px solid rgba(255,255,255,.3)}#dvo .btn{background:#efe7d4;color:#121826}#dvo .btn.ghost{background:rgba(255,255,255,.12);color:#efe7d4}
 #dvo .f3v button{background:#1b2232;color:#c9c3b5;border-color:#2a3142}#dvo .f3v button.on{background:#c9c3b5;color:#1b2232}#dvo .f3h{background:#1b2232;color:#c9c3b5;border-color:#2a3142}
 .dvf{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mute);margin:6px 0}.dvf input{font:inherit;font-size:16px;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);width:100%}.dvgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+/* Rutin kartı (Sabah / Akşam) */
+.rtc{background:var(--card);border:1px solid var(--line);border-radius:var(--rk,18px);padding:14px 14px 8px;margin:0 0 12px;position:relative;overflow:hidden}
+.rtc.win{box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 55%,transparent),0 10px 36px color-mix(in srgb,var(--g) 28%,transparent);transition:box-shadow .5s}
+.rttabs{display:flex;gap:4px;background:color-mix(in srgb,var(--line) 40%,transparent);padding:3px;border-radius:12px;margin-bottom:10px}
+.rttabs button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;font-size:14px;padding:7px 4px;border-radius:9px;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.rttabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}.rttabs small{color:var(--mute);font-weight:500;margin-left:3px}
+.rth{display:flex;align-items:flex-start;gap:10px;position:relative}.rtt{flex:1;min-width:0}.rtt h2{margin:0;font-size:20px;font-weight:700;color:var(--ink);transition:color .35s;text-transform:none;letter-spacing:0}.rtr,.rtr *{text-decoration:none!important}.rtt small{color:var(--mute);font-size:12.5px}
+.rtc.all .rtt h2{color:var(--g);animation:rtpop .55s cubic-bezier(.2,1.4,.4,1)}
+.rts{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700;white-space:nowrap}.rts svg{width:17px;height:17px;transition:color .35s,transform .4s}.rts i{font-style:normal;font-weight:500;font-size:11.5px;color:var(--mute)}
+.rts.hot{color:#e07a2e}.rts.hot svg{animation:rtflame .7s cubic-bezier(.2,1.5,.4,1)}.rts.up b{display:inline-block;animation:rtnum .55s cubic-bezier(.2,1.2,.4,1)}
+.rtw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0 6px;text-align:center}.rtd1 span{display:block;font-size:11px;color:var(--mute);font-weight:600}.rtd1 span.td{color:var(--ink)}
+.rpie{width:100%;max-width:38px;display:block;margin:4px auto 0}.rw{fill:transparent;stroke:var(--line);stroke-width:1;transition:fill .3s}.rw.on{fill:var(--g)}.rw.nw{transform-origin:20px 20px;animation:rtwedge .55s cubic-bezier(.2,1.3,.4,1)}
+.rfull.ranim{animation:rtpop .55s cubic-bezier(.2,1.4,.4,1)}.rchk{stroke-dasharray:30;stroke-dashoffset:0}.ranim .rchk{stroke-dashoffset:30;animation:rtdraw .5s .15s ease forwards}
+.rtr{display:flex;align-items:center;gap:12px;padding:9px 2px;background:var(--card);position:relative}
+.rti{width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--g) 14%,transparent);display:grid;place-items:center;flex:none;font-size:15px}
+.rtx{flex:1;min-width:0}.rtx b{display:block;font-weight:600;font-size:15px;transition:color .3s,opacity .3s}.rtx i{display:block;font-style:normal;color:var(--mute);font-size:12.5px}
+.rtr.done .rtx b,.rtr.done .rtx i,.rtr.skip .rtx b,.rtr.skip .rtx i{color:var(--mute);opacity:.75}.rtr.skip .rti{filter:grayscale(1);opacity:.6}
+.rck{width:27px;height:27px;border-radius:50%;border:1.8px solid var(--line);background:none;flex:none;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .25s,border-color .25s,transform .15s;position:relative}
+.rck:active{transform:scale(.84)}.rck svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s .08s}
+.rck.sk{color:var(--mute);border-style:dashed;cursor:default}
+.rtr.done .rck{background:var(--g);border-color:var(--g)}.rtr.done .rck svg{stroke-dashoffset:0}
+.rtr.fresh .rck svg,.rtr.tickfx .rck svg{animation:rtdraw2 .35s .1s ease both}
+.rtr.fresh .rck:after,.rtr.tickfx .rck:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--g);opacity:0;animation:rtring .6s ease-out}
+.rtr.fresh .rtx b{animation:rtfade .5s ease}
+.rtdn{font-size:12.5px;color:var(--mute);font-weight:600;margin:6px 2px 0}
+.rtf{display:flex;gap:14px;justify-content:flex-end;padding:4px 2px 4px;border-top:1px dashed var(--line);margin-top:6px}.rtf .lnk{font-size:12.5px}
+.rspk{position:absolute;left:44px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--g);opacity:0;animation:rtspark .9s ease-out forwards;pointer-events:none}.rspk:nth-child(3n){background:#e07a2e}.rspk:nth-child(3n+1){background:var(--gold,#a8875a)}
+@keyframes rtpop{0%{transform:scale(.7);opacity:.2}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes rtflame{0%{transform:scale(.5) rotate(-12deg)}60%{transform:scale(1.35) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes rtnum{0%{transform:translateY(80%);opacity:0}100%{transform:none;opacity:1}}
+@keyframes rtwedge{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes rtdraw{to{stroke-dashoffset:0}}
+@keyframes rtdraw2{0%{stroke-dashoffset:20}100%{stroke-dashoffset:0}}
+@keyframes rtring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes rtfade{0%{opacity:.3}100%{opacity:1}}
+@keyframes rtspark{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
+body.eink .rtc *,body.eink .rtc{animation:none!important;transition:none!important}body.eink .rtc{border-color:#000}
 #spmpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;background:#121826;color:#efe7d4;border:0;border-radius:22px;padding:9px 16px;font-size:14px;font-variant-numeric:tabular-nums;box-shadow:0 6px 18px rgba(18,24,38,.35);white-space:nowrap}#spmpill.off{opacity:.7}#spmpill[hidden]{display:none}
 #wmpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;background:#121826;color:#efe7d4;border-radius:22px;padding:9px 16px;font-size:14px;font-variant-numeric:tabular-nums;box-shadow:0 6px 18px rgba(18,24,38,.35);white-space:nowrap}#wmpill.off{background:#4a5163}#wmpill[hidden]{display:none}body.tbopen .over,body.tbopen .toast{z-index:46}.wm-ses b{font-size:30px;font-weight:500;font-variant-numeric:tabular-nums}.wm-ses span{opacity:.6}.wm-bar{width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}.wm-bar i{display:block;height:100%;background:#d2bb90}
 .wm-next{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.wm-next span{font-size:13px;padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.07);font-variant-numeric:tabular-nums}
@@ -3279,6 +3316,65 @@ function celeb(id,k){try{var L=dayLog(k);if(!L.h[id]||k!==key(today()))return;va
 function hfreq(h){if(h.days&&h.days.length)return h.days.length;var f=parseInt(h.freq,10);return f>0&&f<7?f:7}
 function hOn(h,k){return!(h.days&&h.days.length)||h.days.indexOf(fromKey(k).getDay())>=0}
 function habitsFor(k){if(frozen(k))return[];return S.habits.filter(function(h){return hOn(h,k)})}
+/* ===== Rutinler (Sabah / Akşam): alışkanlıklar rutine bağlanır; kart Bugün'de, satırlar "Tamamlanan"a süzülür, hafta şeridi dilim dilim dolar ===== */
+var RTD={s:{ad:"Sabah rutini",kisa:"Sabah"},a:{ad:"Akşam rutini",kisa:"Akşam"}},RTTAB="",RTBUSY=0,RTJ="",RTPREV={},RTNW=-1,RTUP="";
+function rtOn(){return!S.settings.rtOff&&S.habits.some(function(h){return h.rt})}
+function rtHas(r){return S.habits.some(function(h){return h.rt===r})}
+function rtHabs(r,k){return habitsFor(k).filter(function(h){return h.rt===r}).sort(function(a,b){return(a.time||"99")<(b.time||"99")?-1:(a.time||"99")>(b.time||"99")?1:0})}
+function rtSk(k,id){var l=S.log[k];return!!(l&&l.rk&&l.rk[id])}
+function rtDay(r,k){var hs=rtHabs(r,k),n=0,d=0,s=0,L=peek(k);hs.forEach(function(h){if(rtSk(k,h.id))s++;else{n++;if(L.h[h.id])d++}});return{t:hs.length,n:n,d:d,s:s,full:n>0&&d===n}}
+function rtStreak(r){var n=0,d=today(),g=0,td=rtDay(r,key(d));if(td.full)n++;d=addDays(d,-1);
+ while(g++<400){var k=key(d);if(frozen(k)){d=addDays(d,-1);continue}var x=rtDay(r,k);if(!x.t||x.n===0){d=addDays(d,-1);continue}if(x.full)n++;else break;d=addDays(d,-1)}return n}
+function rtIcon(n){n=nluFold(n||"");return/(^| )su( |$)|^su/.test(n)?"💧":/namaz|vakit|sabah namazi/.test(n)?"🕌":/kuran|okuma|kitap/.test(n)?"📖":/spor|yuruyus|egzersiz|esneme|hareket/.test(n)?"🏃":/zikir|tesbih|dua/.test(n)?"📿":/uyku|yatak|gece/.test(n)?"🌙":/telefon|ekran/.test(n)?"📵":/plan|gorev|is\b/.test(n)?"🗓":"•"}
+function rtLeft(k){var HV=vzHabAll();return habitsFor(k).filter(function(h){return!HV[h.id]&&!(rtOn()&&h.rt)}).length}
+function rtTab(){var tk=key(today());var both=rtHas("s")&&rtHas("a");if(!both)return rtHas("s")?"s":"a";if(RTTAB&&rtHas(RTTAB))return RTTAB;
+ var pref=new Date().getHours()<15?"s":"a",other=pref==="s"?"a":"s",p=rtDay(pref,tk),o=rtDay(other,tk);return(p.t&&(p.n===0||p.full)&&o.t&&!o.full&&o.n>0)?other:pref}
+function rtPie(n,k,full,nw,today_){var r=17,c=20,h='<svg class="rpie'+(full?" rfull"+(today_&&RTUP?" ranim":""):"")+'" viewBox="0 0 40 40" aria-hidden="true">';
+ if(full)return h+'<circle cx="20" cy="20" r="18" fill="var(--g)"/><path class="rchk" d="M11.5 20.5l5.5 5.5L28.5 14.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ h+='<circle cx="20" cy="20" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="2"/>';
+ if(n>0&&today_)for(var i=0;i<n;i++){var a0=-Math.PI/2+i*2*Math.PI/n,a1=-Math.PI/2+(i+1)*2*Math.PI/n,x0=c+r*Math.cos(a0),y0=c+r*Math.sin(a0),x1=c+r*Math.cos(a1),y1=c+r*Math.sin(a1);
+  h+='<path class="rw'+(i<k?" on":"")+(i===nw?" nw":"")+'" d="M20 20L'+x0.toFixed(2)+' '+y0.toFixed(2)+'A'+r+' '+r+' 0 '+(n===1?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+'Z"/>'}
+ else if(n>0&&k>0){h+='<circle cx="20" cy="20" r="'+r+'" fill="none" stroke="var(--g)" stroke-width="2" stroke-dasharray="'+(107*k/n).toFixed(1)+' 200" transform="rotate(-90 20 20)"/>'}
+ return h+'</svg>'}
+function rtRow(h,k,state){var on=state==="d",sk=state==="s",st=streak(h.id);
+ return'<div class="rtr'+(on?" done":"")+(sk?" skip":"")+(RTJ===h.id?" fresh":"")+'" data-id="'+h.id+'"><span class="rti">'+rtIcon(h.name)+'</span><span class="rtx"><b>'+esc(h.name)+'</b><i>'+(sk?"Bugün atlandı":(h.time?h.time+" · ":"")+(st>1?st+" gün üst üste":rutinTxt(h)))+'</i></span>'
+  +(sk?'<span class="rck sk" aria-label="Atlandı">–</span>':'<button class="rck" data-a="rttog" data-id="'+h.id+'" aria-label="'+(on?"İşareti kaldır":"Tamam")+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></button>')+'</div>'}
+function rutinCardHtml(){try{if(!S.onboarded||!rtOn())return"";var d0=today(),tk=key(d0),r=rtTab(),both=rtHas("s")&&rtHas("a"),hs=rtHabs(r,tk),x=rtDay(r,tk),L=peek(tk),all=x.full,
+  act=[],dn=[],sk=[];hs.forEach(function(h){if(rtSk(tk,h.id))sk.push(h);else if(L.h[h.id])dn.push(h);else act.push(h)});
+  var seri=rtStreak(r),mon=monday(d0),wk="",WN=["Pt","Sa","Ça","Pe","Cu","Ct","Pz"],i;
+  for(i=0;i<7;i++){var d=addDays(mon,i),k=key(d),isT=k===tk,fut=d>d0,dd=fut?null:rtDay(r,k);
+   wk+='<div class="rtd1"><span class="'+(isT?"td":"")+'">'+WN[i]+'</span>'+(fut||!dd.t?'<svg class="rpie" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--line)" stroke-width="2"'+(fut?'':' stroke-dasharray="3 3"')+'/></svg>':rtPie(dd.n,dd.d,dd.full,isT?RTNW:-1,isT))+'</div>'}
+  var sub=WD[d0.getDay()]+", "+d0.getDate()+" "+GM[d0.getMonth()]+" · "+x.d+" / "+x.n+" tamam"+(x.s?" · "+x.s+" atlandı":"");
+  var h='<div class="rtc'+(all?" all":"")+'" id="rtc" data-r="'+r+'">'
+   +(both?'<div class="rttabs">'+["s","a"].map(function(q){var xx=rtDay(q,tk);return'<button data-a="rttab" data-v="'+q+'" class="'+(q===r?"on":"")+'">'+RTD[q].kisa+(xx.t?' <small>'+xx.d+'/'+xx.n+'</small>':'')+'</button>'}).join("")+'</div>':'')
+   +'<div class="rth"><div class="rtt"><h2>'+(all?"Hepsi tamam":esc(both?"Bugün":RTD[r].ad))+'</h2><small>'+sub+'</small></div>'
+   +'<div class="rts'+(RTUP===r?" up":"")+(all?" hot":"")+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="'+(all?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.6 1.5-3.5C9.5 10 11 8 12 3z"/></svg><b>'+seri+'</b><i>gün seri</i></div></div>'
+   +'<div class="rtw">'+wk+'</div>'
+   +(hs.length?'<div class="rta">'+act.map(function(q){return rtRow(q,tk,"a")}).join("")+'</div>'+((dn.length+sk.length)?'<div class="rtdn">Tamamlanan ('+dn.length+')</div><div class="rtn">'+dn.map(function(q){return rtRow(q,tk,"d")}).join("")+sk.map(function(q){return rtRow(q,tk,"s")}).join("")+'</div>':''):'<div class="mute" style="padding:10px 4px">Bugün bu rutinde adım yok.</div>')
+   +'<div class="rtf"><button class="lnk" data-a="rtsk">Bugün atla</button><button class="lnk" data-a="rtedit">Düzenle</button></div></div>';
+  return h}catch(e){console.warn("rutin",e);return""}}
+function rtSnap(){var o={};[].forEach.call(document.querySelectorAll("#rtc .rtr"),function(r){o[r.dataset.id]=r.getBoundingClientRect().top});return o}
+function rtReduced(){try{return ei()||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}catch(e){return false}}
+function rtFlip(old){if(rtReduced())return;[].forEach.call(document.querySelectorAll("#rtc .rtr"),function(r){var o=old[r.dataset.id];if(o==null||!r.animate)return;var dy=o-r.getBoundingClientRect().top;if(Math.abs(dy)>1)r.animate([{transform:"translateY("+dy+"px)"},{transform:"none"}],{duration:430,easing:"cubic-bezier(.2,.7,.2,1)"})})}
+function rtWin(){var c=document.getElementById("rtc");if(!c||rtReduced())return;c.classList.add("win");var t=c.querySelector(".rtt h2");if(!t)return;var n=10;for(var i=0;i<n;i++){var s=document.createElement("span");s.className="rspk";var a=i/n*2*Math.PI,r=34+Math.random()*26;s.style.setProperty("--dx",Math.cos(a)*r+"px");s.style.setProperty("--dy",Math.sin(a)*r*.7+"px");s.style.animationDelay=(i%3)*40+"ms";c.querySelector(".rth").appendChild(s);setTimeout(function(q){q.remove()},1200,s)}setTimeout(function(){c.classList.remove("win")},1600)}
+function rtToggle(id){if(RTBUSY)return;var tk=key(today()),h=S.habits.filter(function(x){return x.id===id})[0];if(!h)return;RTBUSY=1;var r=h.rt||RTTAB||"s",was=rtDay(r,tk),fx=toggleFx(tk),on=!peek(tk).h[id];
+ var row=document.querySelector('#rtc .rtr[data-id="'+id+'"]');dayLog(tk).h[id]=on;save();
+ if(row&&!rtReduced()){row.classList.toggle("done",on);row.classList.add("tickfx")}
+ RTJ=on?id:"";var after=rtDay(r,tk);RTNW=on?after.d-1:-1;if(after.full&&!was.full)RTUP=r;
+ var fxd=function(){fx();celeb(id,tk)};
+ setTimeout(function(){var old=rtSnap();render();rtFlip(old);RTBUSY=0;RTNW=-1;RTUP="";RTJ="";fxd();if(after.full&&!was.full){setTimeout(rtWin,60);buzz("streak")}else if(on)buzz()},rtReduced()?0:300)}
+function rtEdit(){closeAllSheets();var body='<div class="mute" style="margin-bottom:8px">Her alışkanlığı bir rutine bağla. Rutindekiler Bugün ekranında tek kartta, süzülen satırlarla görünür.</div><div id="rtlist"></div><div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn ghost sm" data-rtx="sug">Önerileri uygula</button><button class="btn sm" data-close>Bitti</button></div>';
+ sheet("Rutinlerim",body,function(o){var box=o.querySelector("#rtlist");
+  function paint(){box.innerHTML=S.habits.length?S.habits.map(function(h){return'<div class="row" style="padding:7px 0;gap:8px;flex-wrap:wrap"><span class="sp"><b>'+esc(h.name)+'</b><div class="mute" style="font-size:12px">'+(h.time?h.time+" · ":"")+esc(rutinTxt(h))+'</div></span><span class="chips">'+[["s","Sabah"],["a","Akşam"],["","Yok"]].map(function(q){return'<button class="chip'+((h.rt||"")===q[0]?" on":"")+'" data-rtx="set" data-id="'+h.id+'" data-v="'+q[0]+'">'+q[1]+'</button>'}).join("")+'</span></div>'}).join(""):'<div class="mute">Önce Defter › Alışkanlıklar bölümünden alışkanlık ekle ya da Hüdhüd\'e söyle.</div>'}
+  paint();
+  o.addEventListener("click",function(e){var b=e.target.closest("[data-rtx]");if(!b)return;var a=b.getAttribute("data-rtx");
+   if(a==="set"){var h=S.habits.filter(function(x){return x.id===b.getAttribute("data-id")})[0];if(h){var v=b.getAttribute("data-v");if(v)h.rt=v;else delete h.rt;save();paint();render()}}
+   else if(a==="sug"){var n=0;S.habits.forEach(function(h){if(h.rt)return;var t=h.time?+h.time.slice(0,2):-1,nm=nluFold(h.name);var r=/sabah|kahvalti|fajr/.test(nm)?"s":/aksam|yatsi|gece|uyku|yatmadan/.test(nm)?"a":(t>=0&&t<12?"s":(t>=18?"a":""));if(r){h.rt=r;n++}});save();paint();render();toast(n?n+" alışkanlık rutine eklendi":"Öneri çıkmadı; elle seç")}})})}
+function rtSkipSheet(){closeAllSheets();var tk=key(today()),r=rtTab(),hs=rtHabs(r,tk).filter(function(h){return!peek(tk).h[h.id]});
+ if(!hs.length){toast("Atlanacak adım yok");return}
+ sheet("Bugün atla",'<div class="mute" style="margin-bottom:8px">Atladığın adım bugün seriyi bozmaz.</div><div id="rtsl"></div><div class="row" style="margin-top:10px"><button class="btn sm" data-close>Bitti</button></div>',function(o){var box=o.querySelector("#rtsl");
+  function paint(){box.innerHTML=hs.map(function(h){var on=rtSk(tk,h.id);return'<div class="row" style="padding:7px 0;gap:8px"><span class="sp"><b>'+esc(h.name)+'</b></span><button class="chip'+(on?" on":"")+'" data-rts="'+h.id+'">'+(on?"Atlandı":"Atla")+'</button></div>'}).join("")}
+  paint();o.addEventListener("click",function(e){var b=e.target.closest("[data-rts]");if(!b)return;var L=dayLog(tk);L.rk=L.rk||{};var id=b.getAttribute("data-rts");if(L.rk[id])delete L.rk[id];else L.rk[id]=1;save();paint();render()})})}
 var GUNK=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
 function rutinTxt(h){return(h.days&&h.days.length?(h.days.join()==="1,2,3,4,5"?"hafta içi":h.days.join()==="0,6"?"hafta sonu":h.days.slice().sort(function(a,b){return((a+6)%7)-((b+6)%7)}).map(function(d){return GUNK[d]}).join(", ")):hfreq(h)<7?"haftada "+hfreq(h)+" gün":"her gün")+(h.time?" · "+h.time:"")}
 function weekCount(id,k){var d=fromKey(k),m=monday(d),n=0;for(var x=m;x<=d;x=addDays(x,1))if(peek(key(x)).h[id])n++;return n}
@@ -3317,7 +3413,7 @@ var W={
   return(c.t?"":'<div class="mute">Bugün olmazsa olmaz işler neler?</div>')+taskList(k)+(wl?'<div class="mute" style="margin-top:8px" data-a="gohafta">'+Ii("cal")+'Bu hafta '+wl+' haftalık aksiyon bekliyor ›</div>':'')}},
  aliskanlik:{t:"Bugünün alışkanlıkları",d:"Kazanmak istediğin alışkanlıkları bugün için işaretle, seri sayacı.",r:function(){
   var k=key(today()),L=peek(k);if(!S.habits.length)return'<div class="mute">Defter › Alışkanlıklar bölümünden ekle.</div>';
-  var HV=vzHabAll(),HF=habitsFor(k).filter(function(h){return!HV[h.id]});if(!HF.length)return'<div class="mute">'+(Object.keys(HV).length?"Diğer alışkanlıklar vazifelerin içinde.":"Bugün için rutin yok.")+'</div>';
+  var HV=vzHabAll(),HF=habitsFor(k).filter(function(h){return!HV[h.id]&&!(rtOn()&&h.rt)});if(!HF.length)return'<div class="mute">'+(Object.keys(HV).length?"Diğer alışkanlıklar vazifelerin içinde.":"Bugün için rutin yok.")+'</div>';
   return HF.slice().sort(function(a,b){return(a.time||"99")<(b.time||"99")?-1:1}).map(function(x){var on=!!L.h[x.id],f=hfreq(x);return'<div class="row" style="padding:5px 0" data-a="habtog" data-id="'+x.id+'" data-k="'+k+'"><span class="chk'+(on?" on":"")+'">'+(on?"✓":"")+'</span><span class="sp'+(on?" done":"")+'">'+(x.time?'<span class="mute" style="font-variant-numeric:tabular-nums;margin-right:6px">'+x.time+'</span>':'')+esc(x.name)+'</span><span class="mute">'+(f<7&&!(x.days&&x.days.length)?"bu hafta "+weekCount(x.id,k)+"/"+f:Ii("flame")+streak(x.id))+'</span></div>'}).join("")}},
  gunun:{t:"Günün ayeti ve hadisi",d:"Her gün bir ayet ve bir hadis, kaynağıyla.",r:function(){var di=dayIndex(),a=AYAT[di%AYAT.length],hd=HADISLER[di%HADISLER.length];
   return'<div class="gun"><div class="eyebrow">Ayet</div><div class="gq">“'+esc(a[0])+'”</div><div class="mute">— '+esc(a[1])+'</div><div class="eyebrow" style="margin-top:12px">Hadis</div><div class="gq">“'+esc(hd[0])+'”</div><div class="mute">— '+esc(hd[1])+'</div></div>'}},
@@ -3739,7 +3835,7 @@ function heroHtml(){
  var C=2*Math.PI*33,off=C*(1-pr.p),full=pr.t&&pr.p>=1;
  var line=!pr.t?"Bugün için bir iş ya da alışkanlık ekle.":full?"Bugünün hepsi tamam. Eline sağlık!":heroLeft(k,open);
  return'<section class="card hero'+(full?" full":"")+'"><div class="htop"><div class="ring"><svg viewBox="0 0 76 76"><circle class="bg" cx="38" cy="38" r="33"/><circle class="fg" cx="38" cy="38" r="33" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><b>'+(pr.t?pr.d+"/"+pr.t:"–")+'</b></div><div class="sp"><div class="big2">'+esc(greet()+hi())+'</div><div class="mute" style="font-size:14px;margin-top:2px">'+line+'</div>'+(vkStrip()?'':nx?'<div class="nx">'+esc(nx.name)+' <b>'+hhmm(nx.at)+'</b> <span class="mute">· '+(nx.mins<60?nx.mins+" dk":Math.floor(nx.mins/60)+" sa "+(nx.mins%60)+" dk")+' kaldı</span></div>':'')+'</div></div>'+vkStrip()+
- '<div class="hbody"><div class="ihd"><span class="eyebrow">İşler</span>'+(innerWidth>=900&&!ei()&&hasLoc()?'<button class="lnk ifv" data-a="govakit" style="margin-left:auto;margin-right:12px">Vakit sütunları</button>':'')+(ei()?'':'<button class="lnk ifv" data-a="fvtog" aria-pressed="'+!!S.settings.focusView+'">'+(S.settings.focusView?"Tümünü göster":"Odak görünümü")+'</button>')+'</div>'+W.isler.r()+(S.habits.length?'<div class="eyebrow" style="margin-top:14px">Alışkanlıklar</div>'+W.aliskanlik.r():'')+'</div>'+
+ '<div class="hbody"><div class="ihd"><span class="eyebrow">İşler</span>'+(innerWidth>=900&&!ei()&&hasLoc()?'<button class="lnk ifv" data-a="govakit" style="margin-left:auto;margin-right:12px">Vakit sütunları</button>':'')+(ei()?'':'<button class="lnk ifv" data-a="fvtog" aria-pressed="'+!!S.settings.focusView+'">'+(S.settings.focusView?"Tümünü göster":"Odak görünümü")+'</button>')+'</div>'+W.isler.r()+(S.habits.length&&!(rtOn()&&!rtLeft(key(today())))?'<div class="eyebrow" style="margin-top:14px;display:flex;align-items:center">Alışkanlıklar'+(rtOn()?'':'<button class="lnk" data-a="rtedit" style="margin-left:auto;text-transform:none;letter-spacing:0">Sabah/akşam rutini kur</button>')+'</div>'+W.aliskanlik.r():'')+'</div>'+
  '</section>'}
 var CHAT=[];setTimeout(function(){try{CHAT=clToday().slice(-1);render()}catch(e){}},0);
 var STOPW=["okuma","okumak","yapmak","etmek","kılmak","gitmek","için","her","gün","bir","ile","dakika","bugün","yarın","sonra"];
@@ -3850,6 +3946,19 @@ function taskDateIn(txt){var AY=["ocak","şubat","mart","nisan","mayıs","hazira
  if(!(d>=1&&d<=31&&m>=0&&m<=11))return null;var t=today(),x=new Date(t.getFullYear(),m,d);if(x<t)x=new Date(t.getFullYear()+1,m,d);
  return{off:Math.round((x-t)/864e5),txt:txt.replace(mt[0]," ")}}
 /* Takma adlar: "ders dediğimde zikir dersini aç" → sonra yalnızca "ders" yazmak yeter */
+function rtCmd(raw,t){var m,tk=key(today());
+ if(!/rutin/.test(t))return"";
+ if(m=t.match(/^(sabah|akşam) rutin(?:i|im|ime|imi|e)?(?: nasıl| ne durumda| göster| aç| durumu| ne kadar)?$/)){var r=m[1]==="sabah"?"s":"a";
+  if(!rtHas(r))return RTD[r].kisa+" rutinin henüz yok. Örnek: “su içmeyi "+m[1]+" rutinime ekle”.";
+  RTTAB=r;setOpen=false;tab="pano";render();scrollTo(0,0);var x=rtDay(r,tk),left=rtHabs(r,tk).filter(function(h){return!peek(tk).h[h.id]&&!rtSk(tk,h.id)}).map(function(h){return h.name});
+  return RTD[r].ad+": "+x.d+" / "+x.n+" tamam"+(left.length?". Kalan: "+left.join(", ")+".":". Hepsi tamam, seri "+rtStreak(r)+" gün.")}
+ if(m=t.match(/^(.+?) (sabah|akşam) rutin\S*? ?(?:ekle|koy|al|yap)$/)||t.match(/^(sabah|akşam) rutin\S*? (.+?) ?(?:ekle|koy)$/)){
+  var rr=/(sabah|akşam)/.exec(m[0])[1]==="sabah"?"s":"a",nm=(m[1]==="sabah"||m[1]==="akşam")?m[2]:m[1];nm=nm.replace(/\s+/g," ").trim();if(!nm)return"";
+  var hb=nluHabit(nm);if(!hb){nm=nm.charAt(0).toLocaleUpperCase("tr")+nm.slice(1);hb={id:uid(),name:nm,durum:"",freq:7};S.habits.push(hb)}
+  hb.rt=rr;save();render();return"“"+hb.name+"” "+RTD[rr].kisa.toLowerCase()+" rutinine eklendi."}
+ if(m=t.match(/^(.+?) rutin(?:imden|den|inden)? (?:çıkar|sil|kaldır)$/)){var h2=nluHabit(m[1]);if(h2&&h2.rt){delete h2.rt;save();render();return"“"+h2.name+"” rutinden çıkarıldı (alışkanlık duruyor)."}return""}
+ if(/^rutin(?:lerimi|lerim|ler)? (?:kur|düzenle|ayarla)$/.test(t)){setTimeout(rtEdit,200);return"Rutinlerini düzenleyebilirsin."}
+ return""}
 function aliasCmd(raw,t){var A=S.alias=S.alias||[],m=t.match(/^(.{1,30}?) (?:dediğimde|dediğim zaman|dediğimi|dersem) (.{3,80})$/);
  if(m){var a=m[1].trim(),tg=m[2].trim().replace(/ (?:olarak )?anla$/,"");if(a===tg||a.split(" ").length>3)return"";S.alias=A.filter(function(x){return x.a!==a});S.alias.push({a:a,t:tg});save();return"Tamam: “"+a+"” dediğinde “"+tg+"” yapacağım. (Silmek için: “"+a+" takma adını sil”)"}
  if(/^takma ad(lar)?(ı|ları|larım|larımı)?( göster| neler| listesi| ne)?$/.test(t))return A.length?"Takma adların: "+A.map(function(x){return"“"+x.a+"” → "+x.t}).join("; "):"Henüz takma adın yok. Örnek: “ders dediğimde zikir dersini aç”.";
@@ -3860,6 +3969,7 @@ function parseCmd(raw){
  var t=nrm(raw),words=t.split(" "),tk=key(today()),L=dayLog(tk);
  if(!t)return"";
  var alc=aliasCmd(raw,t);if(alc)return alc;
+ var rtc=rtCmd(raw,t);if(rtc)return rtc;
  if(/^(yardım|ne yapabilirsin|neler yapabilirsin|komutlar|nasıl kullanılır)/.test(t))return'Örnekler: "her sabah 7\'de yürüyüş", "hafta içi akşam 9\'da kitap okuyacağım", "kitap okudum", "öğle kıldım", "yarın 10\'da toplantı", "kitap listeme Suç ve Ceza ekle", "sağlık alanına hedef ekle yürüyüş", "alışkanlık ekle erken kalkmak", "33 sübhanallah", "kaza sabah 2 ekle", "haftanın ayeti: …", "niyetim: …", "ne kaldı?"';
  var rdc=rdCmd(raw,t);if(rdc)return rdc;
  var gpc=gpCmd(raw,t);if(gpc)return gpc;
@@ -5059,7 +5169,7 @@ function vPano(){if(ei()&&S.settings.einkGz!==false&&!editing)return vGazete();
   if(new Date().getHours()>=Math.min(19,evh)&&!(S.log[tkc]&&S.log[tkc].closed))B.push('<div class="card close"><span style="flex:none">'+I("moon")+'</span><span class="sp"><b>Günü kapat</b><div class="mute">1 dakika: bugünü değerlendir, yarını hazırla.</div></span><button class="btn sm" data-a="dayclose">Başla</button></div>');
   B.push(bkpBanner(),pilotBanner(),gpBanner(),docCard(),famCard(),ramHtml(),calHtml());
   h+=B.filter(Boolean)[0]||"";
-  h+=nowCardHtml();
+  h+=nowCardHtml();h+=rutinCardHtml();
   h+=heroHtml();
   if(!ei()){h+=journeyHtml();
   h+=planCardHtml()}}
@@ -5211,7 +5321,7 @@ function vAyar(){
  h+='<div class="lh" id="sec-uygulama" style="margin-top:26px"><h2>Uygulama</h2></div>'+autoSettingsHtml()+'<div class="card row"><span class="sp">'+Ii("bell")+'Sorun bildir<div class="mute">Bir şey ters gittiyse kısa rapor hazırla; son hatalar eklenir.</div></span><button class="btn ghost sm" data-a="bugrep">Yaz</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'Yüksek kontrast<div class="mute">Daha koyu yazı, belirgin çerçeveler (görmesi zor olanlar için)</div></span><button class="btn sm'+(S.settings.hc?"":" ghost")+'" data-a="hcon">'+(S.settings.hc?"Açık":"Kapalı")+'</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'E-ink modu<div class="mute">Siyah-beyaz ve sade; yalnız Bugün, okuma ve çalışma. Yalnız bu cihazda geçerli.</div></span><button class="btn sm'+(ei()?"":" ghost")+'" data-a="einktog">'+(ei()?"Açık":"Kapalı")+'</button></div>'+(ei()?'<div class="card"><b>E-ink ayarları</b><div class="mute" style="margin:4px 0 8px">Yazı boyutu ve iz bırakan ekranı temizleme.</div><div class="chips" style="margin:0 0 10px">'+[["m","Normal"],["l","Büyük"],["xl","Çok büyük"]].map(function(x){return'<button class="chip'+((S.settings.einkFs||"m")===x[0]?" on":"")+'" data-a="einkfs" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="eflash">Ekranı temizle</button><button class="btn ghost sm" data-a="einkauto">'+(S.settings.einkAuto?"✓ ":"")+'Sayfa değişince temizle</button><button class="btn ghost sm" data-a="einktap">'+(S.settings.einkTap===false?"":"✓ ")+'Kenara dokununca sayfa çevir</button></div></div>':'')+'<div class="card row"><span class="sp">'+Ii("compass")+'Kısa tanıtım turu<div class="mute">Bugün, Hüdhüd, Alanlarım ve Planım\'ı 4 adımda göster</div></span><button class="btn ghost sm" data-a="tourgo">Göster</button></div><div class="card row"><span class="sp">'+Ii("gear")+'Yazı boyutu<div class="mute">Okuması zor geliyorsa büyüt</div></span><span style="display:flex;gap:6px">'+[["1","A"],["1.12","A+"],["1.25","A++"],["1.4","A+++"]].map(function(x){return'<button class="btn sm'+((S.settings.fs||1)==+x[0]?"":" ghost")+'" data-a="fsz" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</span></div><div class="card row"><span class="sp">'+Ii("bell")+'Titreşim dili<div class="mute">İş bitince, seri olunca ve vakit yaklaşınca ayrı desen.</div></span><button class="btn ghost sm" data-a="haptog">'+(S.settings.hap===false?"Kapalı":"Açık")+'</button></div><div class="card row"><span class="sp">'+Ii("beads")+'Zikir sayacı düğmesi<div class="mute">Sol altta, her sekmede tek dokunuşla zikir sayacı.</div></span><button class="btn ghost sm" data-a="tfabtog">'+(S.settings.tfab===false?"Göster":"Gizle")+'</button></div>';
  h+='<div class="card row"><span class="sp">'+Ii("compass")+'Başlangıç rehberi<div class="mute">İlk kurulum adımlarını yeniden aç.</div></span><button class="btn ghost sm" data-a="onbrestart">Aç</button></div>';
 if(isNative())h+='<div class="card row"><span class="sp">'+Ii("refresh")+'Güncellemeler<div class="mute">Yeni sürüm çıkınca Pano\'da haber verilir.</div></span><button class="btn ghost sm" data-a="updcheck">Denetle</button></div>';
- h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #158'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
+ h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #159'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
  return h}
 /* ---------- Modül: İlim, İrfan ve Medeniyet Külliyatı ---------- */
 var KUR=["Kökler, Peygamberî Strateji ve İrfan Omurgası","Devlet Aklı, Tarih Felsefesi ve İktisat Zihniyeti","Kalbin İnşası, Epistemoloji ve Modernite Eleştirisi","Küresel Makro Tarih ve Büyük Medeniyet Sentezi"];
@@ -6079,6 +6189,10 @@ document.addEventListener("click",function(e){
  case"tstar":(function(){var b=dayLog(k).big[i];if(!b)return;if(!b.imp&&dayLog(k).big.filter(function(x){return x.imp&&!x.done&&!x.moved}).length>=3){toast("En fazla 3 önemli iş seç: asıl odağın bunlar");return}mut(function(){b.imp=!b.imp});if(b.imp)buzz()})();return;
  case"ttog":TICKED=k+"|"+i;setTimeout(function(){if(TICKED===k+"|"+i){TICKED="";if(!document.querySelector(".over,.cmdk-over"))render()}},650);var fx1=toggleFx(k);mut(function(){var b=dayLog(k).big[i];b.done=!b.done;autoBack(k,b)});fx1();return;
  case"tdel":buzz("warn");(function(){var L0=dayLog(k),bd=L0.big[i],ai=bd&&bd.auto,had=ai&&(S.autoSkip||{})[k+"|"+ai];mut(function(){if(bd&&bd.auto)(S.autoSkip=S.autoSkip||{})[k+"|"+bd.auto]=1;dayLog(k).big.splice(i,1)});if(bd)toastUndo("İş silindi",function(){mut(function(){var L1=dayLog(k);L1.big.splice(Math.min(i,L1.big.length),0,bd);if(ai&&!had&&S.autoSkip)delete S.autoSkip[k+"|"+ai]})})})();return;
+ case"rttog":rtToggle(id);return;
+ case"rttab":RTTAB=v;render();return;
+ case"rtedit":rtEdit();return;
+ case"rtsk":rtSkipSheet();return;
  case"habtog":var fx2=toggleFx(k);mut(function(){var L=dayLog(k);L.h[id]=!L.h[id]});fx2();celeb(id,k);return;
  case"ptog":var wasAll=NV.every(function(n){return prayed(k)[n[0]]});mut(function(){var L=dayLog(k);L.p[i]=!L.p[i]});if(!wasAll&&NV.every(function(n){return prayed(k)[n[0]]})){buzz("ok");say("Beş vakit tamam"+hi()+", Allah kabul etsin.",true)}else buzz();return;
  case"kaza":mut(function(){S.kaza=S.kaza||{};S.kaza[v]=Math.max(0,(S.kaza[v]||0)+i)});buzz();return;
@@ -6595,7 +6709,7 @@ async function shareBackup(){if(!FS||!SH){toast("Paylaşım bu cihazda kullanıl
 
 
 /* ---------- Uygulama içi güncelleme ---------- */
-var SURUM=parseInt("158",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
+var SURUM=parseInt("159",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
 var DESK=/Electron\//.test(navigator.userAgent),DESKU=null;
 try{if(window.hpDesk){hpDesk.get().then(function(u){DESKU=u;deskUpdPaint()});hpDesk.on(function(u){var was=DESKU&&DESKU.st;DESKU=u;deskUpdPaint();if(u.st==="ready"&&was!=="ready"&&!u.hold)deskCountdown()})}}catch(e){}
 function deskCountdown(){var old=document.getElementById("dkcd");if(old)old.remove();var n=15,d=document.createElement("div");d.id="dkcd";d.className="dkcd";document.body.appendChild(d);
