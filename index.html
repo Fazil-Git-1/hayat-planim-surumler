@@ -1069,6 +1069,27 @@ body.lnout:not(.eink) .lnh{transition:transform .22s ease-in,opacity .22s;transf
 .lndt{font-size:16px;color:var(--mute);margin-top:8px}
 .lnvk{margin-top:14px;display:inline-flex;align-items:center;white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;min-height:36px}
 .lnvk.gh{color:var(--mute)}
+.lnh.cs-s .lnclk{font-size:48px}.lnh.cs-l .lnclk{font-size:88px}
+.lnh.vt{background:linear-gradient(180deg,color-mix(in srgb,var(--lnt) 22%,transparent),transparent 55%)}
+.lnh.wp{background:linear-gradient(color-mix(in srgb,var(--bg) var(--lnwd,55%),transparent),color-mix(in srgb,var(--bg) var(--lnwd,55%),transparent)),var(--lnwp) center/cover no-repeat;background-attachment:fixed}
+.lnh.wp.vt{background:linear-gradient(180deg,color-mix(in srgb,var(--lnt) 22%,transparent),transparent 55%),linear-gradient(color-mix(in srgb,var(--bg) var(--lnwd,55%),transparent),color-mix(in srgb,var(--bg) var(--lnwd,55%),transparent)),var(--lnwp) center/cover no-repeat}
+.lnh.wp .lnvk,.lnh.wp .lnodk{background:color-mix(in srgb,var(--card) 82%,transparent)}
+.lnvk.due{border-color:var(--lnt,var(--acc))}.lnvk.due:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lnt,var(--acc));margin-right:8px;flex:none}
+.lnser{display:flex;gap:4px;margin-top:18px;max-width:420px}
+.lnsg{position:relative;flex:1 1 0;min-width:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lnsg b{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,var(--sc) 30%,var(--line))}
+.lnsg.sun span{color:var(--mute)}.lnsg.sun b{background:color-mix(in srgb,var(--sc) 18%,var(--line))!important;opacity:1!important}.lnsg.past b,.lnsg.dn b{background:var(--sc)}.lnsg.past:not(.dn) b{opacity:.45}.lnsg.cur b{background:color-mix(in srgb,var(--sc) 70%,var(--line))}
+.lnnow{position:absolute;top:-4px;width:3px;height:16px;margin-left:-1px;background:var(--ink);border-radius:2px}
+.lnsg span{display:block;font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lnsg.cur span{font-weight:600}.lnsg.dn span:after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sc);margin-left:3px;vertical-align:middle}
+.lnsg small{display:block;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lnvk[data-pi]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lnsat{all:unset;display:block;font-size:20px;line-height:1.45;margin:4px 0 14px;cursor:pointer;color:var(--ink)}.lnsat b{font-weight:600;color:var(--lnt,var(--acc))}
+.lnh.m-sat .lnfav .lnic{display:none}.lnh.m-sat .lnfav .lnrow{min-height:44px}
+.lnodk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:6px}
+.lnodk small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--lnt,var(--acc))}
+.lnodk>b{display:block;font-size:20px;font-weight:600;margin:6px 0 4px}.lnodk>span{font-size:14px}
+.lnodb{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.lnodb .btn{display:inline-flex;flex-direction:row;align-items:center;gap:6px}.lnodn{font-size:14px;margin-top:12px}
+.lnodst{display:flex;gap:18px;padding:6px 4px 2px;font-size:14px;color:var(--mute)}.lnodst b{color:var(--ink);font-size:16px;margin-right:4px}
 .lnsec{all:unset;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:6px 4px;min-height:32px;cursor:pointer}
 .lnsec span{text-transform:none;letter-spacing:0;font-size:14px;color:var(--acc)}
 .lnstep{display:flex;align-items:center;gap:10px;font-size:16px;min-height:44px;color:var(--ink)}.lnstep.mute{color:var(--mute)}
@@ -6449,7 +6470,7 @@ function vAyar(){
  h+='<div class="lh" id="sec-uygulama" style="margin-top:26px"><h2>Uygulama</h2></div>'+autoSettingsHtml()+'<div class="card row"><span class="sp">'+Ii("bell")+'Sorun bildir<div class="mute">Bir şey ters gittiyse kısa rapor hazırla; son hatalar eklenir.</div></span><button class="btn ghost sm" data-a="bugrep">Yaz</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'Yüksek kontrast<div class="mute">Daha koyu yazı, belirgin çerçeveler (görmesi zor olanlar için)</div></span><button class="btn sm'+(S.settings.hc?"":" ghost")+'" data-a="hcon">'+(S.settings.hc?"Açık":"Kapalı")+'</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'E-ink modu<div class="mute">Siyah-beyaz ve sade; yalnız Bugün, okuma ve çalışma. Yalnız bu cihazda geçerli.</div></span><button class="btn sm'+(ei()?"":" ghost")+'" data-a="einktog">'+(ei()?"Açık":"Kapalı")+'</button></div>'+(ei()?'<div class="card"><b>E-ink ayarları</b><div class="mute" style="margin:4px 0 8px">Yazı boyutu ve iz bırakan ekranı temizleme.</div><div class="chips" style="margin:0 0 10px">'+[["m","Normal"],["l","Büyük"],["xl","Çok büyük"]].map(function(x){return'<button class="chip'+((S.settings.einkFs||"m")===x[0]?" on":"")+'" data-a="einkfs" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="eflash">Ekranı temizle</button><button class="btn ghost sm" data-a="einkauto">'+(S.settings.einkAuto?"✓ ":"")+'Sayfa değişince temizle</button><button class="btn ghost sm" data-a="einktap">'+(S.settings.einkTap===false?"":"✓ ")+'Kenara dokununca sayfa çevir</button></div></div>':'')+'<div class="card row"><span class="sp">'+Ii("compass")+'Kısa tanıtım turu<div class="mute">Bugün, Hüdhüd, Alanlarım ve Planım\'ı 4 adımda göster</div></span><button class="btn ghost sm" data-a="tourgo">Göster</button></div><div class="card row"><span class="sp">'+Ii("gear")+'Yazı boyutu<div class="mute">Okuması zor geliyorsa büyüt</div></span><span style="display:flex;gap:6px">'+[["1","A"],["1.12","A+"],["1.25","A++"],["1.4","A+++"]].map(function(x){return'<button class="btn sm'+((S.settings.fs||1)==+x[0]?"":" ghost")+'" data-a="fsz" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</span></div><div class="card row"><span class="sp">'+Ii("bell")+'Titreşim dili<div class="mute">İş bitince, seri olunca ve vakit yaklaşınca ayrı desen.</div></span><button class="btn ghost sm" data-a="haptog">'+(S.settings.hap===false?"Kapalı":"Açık")+'</button></div><div class="card row"><span class="sp">'+Ii("beads")+'Zikir sayacı düğmesi<div class="mute">Sol altta, her sekmede tek dokunuşla zikir sayacı.</div></span><button class="btn ghost sm" data-a="tfabtog">'+(S.settings.tfab===false?"Göster":"Gizle")+'</button></div>';
  h+='<div class="card row"><span class="sp">'+Ii("compass")+'Başlangıç rehberi<div class="mute">İlk kurulum adımlarını yeniden aç.</div></span><button class="btn ghost sm" data-a="onbrestart">Aç</button></div>';
 if(isNative()&&!DESK)h+='<div class="card"><div class="row"><span class="sp">'+Ii("refresh")+'Otomatik güncelle<div class="mute">'+(updAutoOn()?"Yeni sürüm arka planda iner, uygulamadan çıkınca kurulur. İlk seferde Android bir kez onay ister; sonrakiler sorulmadan kurulur (Android 12+). Verilerin silinmez.":"Kapalı: yeni sürüm çıkınca Bugün'de haber verilir.")+'</div></span><button class="tog'+(updAutoOn()?" on":"")+'" data-a="updauto" aria-label="Otomatik güncelle"></button></div><div class="row" style="margin-top:8px;gap:8px"><span class="sp mute" style="font-size:12px">Şu an #'+SURUM+(updState?' · '+esc(updState):'')+'</span><button class="btn ghost sm" data-a="updcheck">Denetle</button></div></div>';
- h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #182'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
+ h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #183'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
  return h}
 /* ---------- Modül: İlim, İrfan ve Medeniyet Külliyatı ---------- */
 var KUR=["Kökler, Peygamberî Strateji ve İrfan Omurgası","Devlet Aklı, Tarih Felsefesi ve İktisat Zihniyeti","Kalbin İnşası, Epistemoloji ve Modernite Eleştirisi","Küresel Makro Tarih ve Büyük Medeniyet Sentezi"];
@@ -7106,21 +7127,53 @@ function lnDur(mm){return mm>=60?Math.floor(mm/60)+" sa"+(mm%60?" "+mm%60+" dk":
 /* Gece ekranı: şarjdayken, yatsıdan (konum yoksa 22:00'den) sabah 04:00'e kadar; dokununca 10 dk normal ekran */
 function lnNight(){var C=LNC();if(!C.night||!LNPLUG||Date.now()-LNWAKE<600000)return false;var nm=nowMin(),st=22*60;
  try{if(hasLoc()){var tl=tlItems(key(today())).filter(function(x){return x.v&&x.j===5})[0];if(tl)st=tl.m}}catch(e){}return nm>=st||nm<240}
+/* L6 vakit ritmi (#183): dört ana ekran modeli (C.md: hud | ser vakit şeridi | sat tek satır | odk odak kartı), vakte göre renk (C.vt), vakit hapına/şeride uzun bas = kıldım,
+   saat boyu (C.cs s|m|l), duvar kâğıdı (localStorage "hp.lnwp", küçültülmüş JPEG; karartma C.wpd 1–3). */
+var LNMDS=[["hud","Hüdhüd planı"],["ser","Vakit şeridi"],["sat","Tek satır"],["odk","Odak kartı"]],LNOS=0;
+function lnMd(){var m=LNC().md;return LNMDS.some(function(x){return x[0]===m})?m:"hud"}
+function lnVkInfo(){if(!hasLoc())return null;var k=key(today());if(muaf(k))return{muaf:1};var V=vkNow();if(!V)return null;var j=V.seg.j,pi=VKI[j],n=Date.now(),pt=prayerTimes(today(),S.settings.lat,S.settings.lng),inn=n>=V.seg.s.getTime()&&!(j===0&&n>=pt[1].getTime());
+ return{j:j,ad:V.seg.ad,pi:pi,done:prayDone(pi),segs:V.segs,pt:pt,in:inn,seg:V.seg}}
+function lnAcc(j){return KDC[VKI[j]]||"var(--acc)"}
+function lnWp(){try{return localStorage.getItem("hp.lnwp")||""}catch(e){return""}}
+function lnHeadStyle(){var C=LNC(),st="",vi=C.vt!==false?lnVkInfo():null;if(vi&&vi.j!=null)st+="--lnt:"+lnAcc(vi.j)+";";var wp=lnWp();if(wp)st+="--lnwp:url("+wp+");--lnwd:"+[0,35,55,75][C.wpd||2]+"%;";return st}
+function lnPrayMark(pi){var k=key(today());if(muaf(k))return;if(prayDone(pi)){toast("Zaten işaretli");return}var u=undoSnap([k]);buzz("ok");mut(function(){dayLog(k).p[pi]=true});var nm=(NV.filter(function(v){return v[0]===pi})[0]||[0,"Namaz"])[1];toastUndo(nm+" kılındı olarak işaretlendi",u)}
+function lnStrip(vi){if(!vi||!vi.segs)return"";var sg=vi.segs,pt=vi.pt,n=Date.now(),L=prayed(key(today()));
+ var R=[{ad:"Sabah",pi:0,c:KDC[0],a:pt[0],b:pt[1]},{ad:"Güneş",pi:-1,c:KDC[1],a:pt[1],b:pt[2]}].concat(sg.slice(1).map(function(x){return{ad:x.ad,pi:VKI[x.j],c:lnAcc(x.j),a:x.s,b:x.e}}));
+ R[R.length-1].b=new Date(Math.min(R[R.length-1].b.getTime(),R[R.length-1].a.getTime()+150*60000));var t0=R[0].a.getTime(),t1=R[R.length-1].b.getTime();
+ return'<div class="lnser" role="list">'+R.map(function(x){var a=x.a.getTime(),b=x.b.getTime(),w=Math.max(6,(b-a)/(t1-t0)*100),dn=x.pi>=0&&!!L[x.pi],cur=n>=a&&n<b,past=n>=b,sun=x.pi<0;
+  var now=cur?'<i class="lnnow" style="left:'+((n-a)/(b-a)*100).toFixed(1)+'%"></i>':'';
+  return'<div class="lnsg'+(sun?" sun":"")+(cur?" cur":"")+(past?" past":"")+(dn?" dn":"")+'" role="listitem" aria-label="'+esc(x.ad+" "+hhmm(x.a)+(dn?" · kılındı":""))+'"'+(sun?'':' data-pi="'+x.pi+'" data-st="'+a+'"')+' style="--sc:'+x.c+'"><b></b>'+now+'<span>'+esc(x.ad)+'</span><small>'+hhmm(x.a)+'</small></div>'}).join("")+'</div>'}
+function lnVkLine(vi,nx,mm){if(!vi||vi.muaf||vi.j==null||!vi.in)return nx?esc(nx.ad+" "+hhmm(nx.at)+" · "+lnDur(mm)):"";return esc(vi.ad+(vi.done?" kılındı":" vakti · kılınmadı"))+(nx?' · '+esc(nx.suf+" "+lnDur(mm)):"")}
+function lnStepsHud(sts){return'<button class="lnsec" data-a="lnfull">Şimdi · Hüdhüd planı<span>Tümü ›</span></button>'+(sts.length?sts.map(function(q,j){var s=q[0];return'<div class="lnstep'+(j===0?" cur":"")+'"><button class="lndot" data-a="hudone" data-v="'+q[1]+'" aria-label="'+esc(s.t)+' · bitti"><i></i></button><span class="sp">'+esc(hm2(s.m)+" "+s.t)+'</span>'+(s.k==="t"&&lnTaskApp(s.i)?'<button class="lnsta" data-a="lnta" data-v="'+s.i+'" aria-label="'+esc(lnNm(lnTaskApp(s.i)))+' aç">'+(LNC().ic==="n"?I("ext"):lnIc(lnTaskApp(s.i)))+'</button>':'')+'</div>'}).join(""):'<div class="lnstep mute">Plan boş · alttaki kutuya yazıp ekle</div>')}
+function lnSatSent(vi,sts){var p=[];if(vi&&vi.j!=null&&vi.in&&!vi.muaf)p.push(vi.done?esc(vi.ad)+" kılındı.":esc(vi.ad)+" vakti girdi.");
+ if(sts.length){p.push("Sıradaki: <b>"+esc(sts[0][0].t)+"</b>"+(sts[1]?", sonra <b>"+esc(sts[1][0].t)+"</b>":"")+".")}else p.push("Plan boş.");return p.join(" ")}
+function lnOdk(S0,k){var st=S0.st.filter(function(s){return!(s.k==="p")});if(!st.length)return'<div class="lnodk e"><small>Şimdi</small><b>Plan boş</b><span class="mute">Alttaki kutuya yaz, ekleyelim</span></div>';
+ var o=LNOS%st.length,s=st[o],ix=S0.st.indexOf(s),nx=st[(o+1)%st.length],ap=s.k==="t"?lnTaskApp(s.i):null;
+ var L=peek(k),big=(L.big||[]),bd=big.filter(function(b){return b.done}).length,pd=NV.filter(function(v){return prayDone(v[0])}).length;
+ return'<div class="lnodk"><small>Şimdi</small><b>'+esc(s.t)+'</b><span class="mute">'+esc(hm2(s.m))+(ap?' · '+esc(lnNm(ap))+' bağlı':'')+'</span><div class="lnodb"><button class="btn" data-a="hudone" data-v="'+ix+'">'+I("check")+' Bitti</button>'+(ap?'<button class="btn ghost" data-a="lnta" data-v="'+s.i+'">'+esc(lnNm(ap))+' aç</button>':'')+(st.length>1?'<button class="btn ghost" data-a="lnos">Sonra</button>':'')+'</div>'+(st.length>1?'<div class="lnodn mute">Sıradaki: '+esc(nx.t)+'</div>':'')+'</div>'+
+  '<div class="lnodst"><span><b>'+bd+'/'+big.length+'</b> İş</span>'+(hasLoc()&&!muaf(k)?'<span><b>'+pd+'/5</b> Namaz</span>':'')+'</div>'}
+function lnLpInit(){var el=document.getElementById("lnh");if(!el)return;el.querySelectorAll(".lnvk[data-pi],.lnsg[data-pi]").forEach(function(b){if(b._lp)return;b._lp=1;var t=null,x0=0,y0=0;
+ b.addEventListener("touchstart",function(e){var p=e.touches[0];x0=p.clientX;y0=p.clientY;clearTimeout(t);t=setTimeout(function(){t=null;b._done=1;var st=+b.getAttribute("data-st")||0;if(st&&Date.now()<st){toast("Bu vakit daha girmedi");return}lnPrayMark(+b.getAttribute("data-pi"))},520)},{passive:true});
+ b.addEventListener("touchmove",function(e){var p=e.touches[0];if(Math.abs(p.clientX-x0)>10||Math.abs(p.clientY-y0)>10){clearTimeout(t);t=null}},{passive:true});
+ b.addEventListener("touchend",function(e){clearTimeout(t);if(b._done){b._done=0;if(e.cancelable)e.preventDefault()}},{passive:false});
+ b.addEventListener("contextmenu",function(e){e.preventDefault();var st=+b.getAttribute("data-st")||0;if(st&&Date.now()<st){toast("Bu vakit daha girmedi");return}lnPrayMark(+b.getAttribute("data-pi"))})})}
+function lnWpPick(){var f=document.createElement("input");f.type="file";f.accept="image/*";f.onchange=function(){var fl=f.files&&f.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var W=Math.min(1080,im.width),H=Math.round(im.height*W/im.width),c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(im,0,0,W,H);var q=.82,u=c.toDataURL("image/jpeg",q);while(u.length>1400000&&q>.4){q-=.12;u=c.toDataURL("image/jpeg",q)}
+  try{localStorage.setItem("hp.lnwp",u);toast("Duvar kâğıdı ayarlandı")}catch(e){toast("Resim çok büyük, başka birini dene")}render()};im.onerror=function(){toast("Resim açılamadı")};im.src=r.result};r.readAsDataURL(fl)};f.click()}
 function vLaunch(){if(lnNight())return vLaunchNight();
- var C=LNC(),d=new Date(),k=key(today()),nx=hasLoc()&&!muaf(k)?vkNext():null,mm=nx?Math.max(0,Math.floor(nx.ms/60000)):0;
- var h='<div class="lnh'+(LNFL&&document.getElementById("lnpop")?" fl":"")+'" id="lnh"><div class="lntop"><div class="lnclk" id="lnclk">'+hhmm(d)+'</div><div class="lndt">'+esc(WD[d.getDay()]+", "+d.getDate()+" "+GM[d.getMonth()]+" · "+hstr(today()))+'</div>';
- h+=nx?'<button class="lnvk" data-a="lnvk">'+esc(nx.ad+" "+hhmm(nx.at)+" · "+lnDur(mm))+'</button>':!hasLoc()?'<button class="lnvk gh" data-a="lnvk">Vakit için şehir seç</button>':'';
- h+='</div><div class="sp"></div>';
+ var C=LNC(),md=lnMd(),d=new Date(),k=key(today()),nx=hasLoc()&&!muaf(k)?vkNext():null,mm=nx?Math.max(0,Math.floor(nx.ms/60000)):0,vi=lnVkInfo(),vin=vi&&vi.j!=null&&vi.in&&!vi.muaf;
+ var vkb=nx||vin?'<button class="lnvk'+(vin&&!vi.done?" due":"")+'" data-a="lnvk"'+(vin?' data-pi="'+vi.pi+'" aria-label="'+esc(vi.ad)+' · uzun bas: kıldım"':'')+'>'+lnVkLine(vi,nx,mm)+'</button>':!hasLoc()?'<button class="lnvk gh" data-a="lnvk">Vakit için şehir seç</button>':'';
+ var wp=lnWp(),h='<div class="lnh m-'+md+' cs-'+(C.cs||"m")+(C.vt!==false&&vi&&vi.j!=null?" vt":"")+(wp?" wp":"")+(LNFL&&document.getElementById("lnpop")?" fl":"")+'" id="lnh" style="'+lnHeadStyle()+'">';
  var S0=huSteps(k),sts=[];S0.st.forEach(function(s,ix){if(sts.length>=2)return;if(s.k==="p"&&nx&&s.pi!=null)return;sts.push([s,ix])});
- h+='<button class="lnsec" data-a="lnfull">Şimdi · Hüdhüd planı<span>Tümü ›</span></button>';
- h+=sts.length?sts.map(function(q,j){var s=q[0];return'<div class="lnstep'+(j===0?" cur":"")+'"><button class="lndot" data-a="hudone" data-v="'+q[1]+'" aria-label="'+esc(s.t)+' · bitti"><i></i></button><span class="sp">'+esc(hm2(s.m)+" "+s.t)+'</span>'+(s.k==="t"&&lnTaskApp(s.i)?'<button class="lnsta" data-a="lnta" data-v="'+s.i+'" aria-label="'+esc(lnNm(lnTaskApp(s.i)))+' aç">'+(LNC().ic==="n"?I("ext"):lnIc(lnTaskApp(s.i)))+'</button>':'')+'</div>'}).join(""):'<div class="lnstep mute">Plan boş · alttaki kutuya yazıp ekle</div>';
+ if(md==="sat")h+='<div class="lntop"><div class="lnclk" id="lnclk">'+hhmm(d)+'</div><div class="lndt">'+esc(WD[d.getDay()]+", "+d.getDate()+" "+GM[d.getMonth()])+'</div>'+vkb+'</div><div class="sp"></div><button class="lnsat" data-a="lnfull">'+lnSatSent(vi,sts)+'</button>';
+ else{h+='<div class="lntop"><div class="lnclk" id="lnclk">'+hhmm(d)+'</div><div class="lndt">'+esc(WD[d.getDay()]+", "+d.getDate()+" "+GM[d.getMonth()]+" · "+hstr(today()))+'</div>'+(md==="ser"&&vi&&vi.segs?lnStrip(vi):'')+vkb+'</div><div class="sp"></div>';
+  h+=md==="odk"?lnOdk(S0,k):lnStepsHud(sts)}
  var cz=lnCalm(),czn=0;
  h+='<div class="lnline"></div>'+lnMedHtml()+'<div class="lnfav">';var rows=[];
  Object.keys(C.link).forEach(function(mid){if(mGet(mid)&&rows.length<7)rows.push(lnModRow(mid))});
  C.pins.forEach(function(kk){var a=lnApp(kk);if(a&&!C.hid[a.k]&&rows.length<7){if(cz&&lnDis(a)){czn++;return}rows.push(lnRow(a,{home:1}))}});if(cz)rows.unshift(lnCalmLine(cz,czn));
  if(!rows.length)rows.push('<button class="lnrow add" data-a="lnpick"><span class="lnic dash">'+I("plus")+'</span><span class="sp"><b>Sık kullandıklarını seç</b><small>Ana ekranda en çok 7 uygulama</small></span></button>');
  h+=rows.join("")+'</div><div class="lnbar"><button class="lnq" data-a="lndr" data-v="q">'+I("search")+'<span>Ara, ekle ya da sor</span></button><button class="lnmic" data-a="lnmic" aria-label="'+esc(mName())+'\'e söyle">'+I("mic")+'</button></div><div class="lnlane" id="lnlane" aria-hidden="true">'+lnLetters().map(function(L){return'<span>'+L+'</span>'}).join("")+'</div></div>';
- setTimeout(lnHomeInit,0);setTimeout(lnNotifLoad,30);return h}
+ setTimeout(lnHomeInit,0);setTimeout(lnLpInit,0);setTimeout(lnNotifLoad,30);return h}
 function vLaunchNight(){var d=new Date(),tm=addDays(today(),1),it=[],sh=((d.getMinutes()%5)-2)*3;try{it=tlItems(key(tm)).filter(function(x){return!(x.v&&x.j===1)}).slice(0,4)}catch(e){}
  return'<div class="lnh lnn" id="lnh" data-a="lnwake" style="transform:translate('+sh+'px,'+(-sh)+'px)"><div class="lnclk" id="lnclk">'+hhmm(d)+'</div><div class="lndt">Şarjda · iyi geceler</div>'+
   (it.length?'<div class="lnnc"><small>YARIN · '+esc(WD[tm.getDay()].toLocaleUpperCase("tr"))+'</small>'+it.map(function(x){return'<div>'+esc(hm2(x.m)+" "+x.t+(x.v?" namazı":""))+'</div>'}).join("")+'</div>':'')+
@@ -7479,6 +7532,10 @@ function lnCardHtml(){if(!lnOk())return"";var C=LNC(),hs=LNHS||{};try{SECV.basla
   h+=row(3,"Sık kullandıkların","Ana ekranda başparmağının altında duracak en çok 7 uygulama",'<button class="btn sm ghost" data-a="lnpick">'+C.pins.length+' / 7</button>');
   h+=row(4,"Kullanım erişimi","Kalan ekran süresi ve bağlı uygulamada geçen dakika için (isteğe bağlı)",'<button class="btn sm ghost" data-a="slperm" data-v="usage">İzin</button>');
   h+='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><span class="sp mute" style="font-size:14px">Simgeler</span><button class="chip'+(C.ic==="m"?" on":"")+'" data-a="lnic" data-v="m">Tek renk</button><button class="chip'+(C.ic==="c"?" on":"")+'" data-a="lnic" data-v="c">Renkli</button><button class="chip'+(C.ic==="n"?" on":"")+'" data-a="lnic" data-v="n">Simgesiz</button></div>';
+  h+='<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><span class="sp mute" style="font-size:14px;flex-basis:100%">Ana ekran modeli</span>'+LNMDS.map(function(x){return'<button class="chip'+(lnMd()===x[0]?" on":"")+'" data-a="lnmd" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
+  h+='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><span class="sp mute" style="font-size:14px">Saat</span>'+[["s","Küçük"],["m","Orta"],["l","Büyük"]].map(function(x){return'<button class="chip'+((C.cs||"m")===x[0]?" on":"")+'" data-a="lncs" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
+  h+='<div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Vakte göre renk <small>(sabah, öğle… zemin tonu değişir)</small></span><button class="tog'+(C.vt!==false?" on":"")+'" data-a="lnvt" aria-label="Vakte göre renk"></button></div>';
+  var hw=!!lnWp();h+='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><span class="sp mute" style="font-size:14px">Duvar kâğıdı</span><button class="btn sm ghost" data-a="lnwp">'+(hw?"Değiştir":"Resim seç")+'</button>'+(hw?'<button class="btn sm ghost" data-a="lnwp" data-v="x">Kaldır</button>':'')+'</div>'+(hw?'<div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><span class="sp mute" style="font-size:14px">Karartma</span>'+[[1,"Hafif"],[2,"Orta"],[3,"Koyu"]].map(function(x){return'<button class="chip'+((C.wpd||2)===x[0]?" on":"")+'" data-a="lnwd" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>':'');
   if(lnNotifOk())h+='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><span class="sp"><b style="font-size:14px">Bildirimler ve müzik</b><div class="mute" style="font-size:12px">'+(LNN.perm?"Erişim açık · noktalar, son bildirimler ve çalan müzik ana ekranda":"Bildirim noktası, son bildirimler ve çalan müzik için bir kerelik izin")+'</div></span>'+(LNN.perm?'':'<button class="btn sm" data-a="lnnp">İzin ver</button>')+'</div>'+
    '<div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Bildirim noktası ve önizleme</span><button class="tog'+(C.nd!==false?" on":"")+'" data-a="lnnd" aria-label="Bildirim noktası"></button></div><div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Çalan müzik satırı</span><button class="tog'+(C.med!==false?" on":"")+'" data-a="lnmed" aria-label="Müzik satırı"></button></div>';
   var dn=lnApps().filter(lnDis).length;h+='<div class="row" style="gap:8px;margin-top:10px"><span class="sp"><b style="font-size:14px">Sakin ana ekran</b><div class="mute" style="font-size:12px">Dikkat dağıtan '+dn+' uygulama (uzun bas › işaretle) bu anlarda ana ekrandan çekilir, açmadan önce sorulur</div></span></div><div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Vakit girince (ilk 20 dk, kılana dek)</span><button class="tog'+(C.cm.vk!==false?" on":"")+'" data-a="lncmv" aria-label="Vakit girince sakin"></button></div><div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Odak, çalışma, okuma oturumunda</span><button class="tog'+(C.cm.ses!==false?" on":"")+'" data-a="lncms" aria-label="Oturumda sakin"></button></div>';
@@ -7503,6 +7560,12 @@ function lnAct(a,v){var C=LNC();
  if(a==="lnmed"){C.med=C.med===false;C._save();render();return}
  if(a==="lnhpm"){C.hpm=C.hpm===false;C._save();render();return}
  if(a==="lnic"){C.ic=v==="c"||v==="n"?v:"m";C._save();render();return}
+ if(a==="lnmd"){C.md=v;LNOS=0;C._save();render();return}
+ if(a==="lncs"){C.cs=v;C._save();render();return}
+ if(a==="lnvt"){C.vt=C.vt===false;C._save();render();return}
+ if(a==="lnwp"){if(v==="x"){try{localStorage.removeItem("hp.lnwp")}catch(e){}render()}else lnWpPick();return}
+ if(a==="lnwd"){C.wpd=+v||2;C._save();render();return}
+ if(a==="lnos"){LNOS++;render();return}
  if(a==="lnnight"){C.night=!C.night;C._save();render();return}
  if(a==="lnunhide"){delete C.hid[v];C._save();render();return}
  if(a==="lnopen"){if(LNLPF&&Date.now()-LNLPF<900){LNLPF=0;return}lnOpen(v);return}
@@ -7527,7 +7590,7 @@ function lnAct(a,v){var C=LNC();
  if(a==="lnpsgo"){lnPsGo(v);return}
  if(a==="lnwake"){LNWAKE=Date.now();render();return}
  if(a==="lnclose"){LNWAKE=Date.now();try{closeDay()}catch(e){}return}}
-var LNACTS=["lncx","lnta","lncmv","lncms","lnmc","lnmo2","lnnp","lnnd","lnmed","lnhpm","lnset","lnon","lnhome","lnbat","lnpick","lnic","lnnight","lnunhide","lnopen","lnmod","lnmo","lntab","lndr","lnmic","lnfull","lnvk","lnadd","lnask","lnpkgo","lncalc","lntkf","lncona","lncall","lnsms","lnsys","lnweb","lnpsno","lnpsgo","lnwake","lnclose"],LNVIS=0;
+var LNACTS=["lnmd","lncs","lnvt","lnwp","lnwd","lnos","lncx","lnta","lncmv","lncms","lnmc","lnmo2","lnnp","lnnd","lnmed","lnhpm","lnset","lnon","lnhome","lnbat","lnpick","lnic","lnnight","lnunhide","lnopen","lnmod","lnmo","lntab","lndr","lnmic","lnfull","lnvk","lnadd","lnask","lnpkgo","lncalc","lntkf","lncona","lncall","lnsms","lnsys","lnweb","lnpsno","lnpsgo","lnwake","lnclose"],LNVIS=0;
 document.addEventListener("visibilitychange",function(){LNVIS=Date.now()});
 /* Ana ekran tuşu uygulama arkadayken basıldıysa yalnız ana ekrana dön (aramayı açma) */
 function lnHomeReset(){if(!lnOn())return;lnPopClose();lnPsClose();lnDrClose();try{closeAllSheets()}catch(e){}if(CHO&&!CHATONLY)closeChat();setOpen=false;LNFULL=false;tab="pano";render();window.scrollTo(0,0)}
@@ -8378,7 +8441,7 @@ async function shareBackup(){if(!FS||!SH){toast("Paylaşım bu cihazda kullanıl
 
 
 /* ---------- Uygulama içi güncelleme ---------- */
-var SURUM=parseInt("182",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
+var SURUM=parseInt("183",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
 var DESK=/Electron\//.test(navigator.userAgent),DESKU=null;
 try{if(window.hpDesk){hpDesk.get().then(function(u){DESKU=u;deskUpdPaint()});hpDesk.on(function(u){var was=DESKU&&DESKU.st;DESKU=u;deskUpdPaint();if(u.st==="ready"&&was!=="ready"&&!u.hold)deskCountdown()})}}catch(e){}
 function deskCountdown(){var old=document.getElementById("dkcd");if(old)old.remove();var n=15,d=document.createElement("div");d.id="dkcd";d.className="dkcd";document.body.appendChild(d);
