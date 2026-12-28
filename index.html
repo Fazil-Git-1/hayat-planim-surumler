@@ -1031,6 +1031,9 @@ body.lnm *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important
 button.tog:empty{position:relative;width:50px;height:30px;min-height:0!important;padding:0;margin:7px 0;border-radius:15px;background:color-mix(in srgb,var(--mute) 35%,var(--card));border:0;flex:none;cursor:pointer;transition:background .2s}
 button.tog:empty:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .22s var(--spr,ease)}
 button.tog.on:empty{background:var(--acc)}button.tog.on:empty:after{transform:translateX(20px)}
+.lncalm{display:flex;align-items:center;gap:10px;padding:10px 4px;font-size:14px;color:var(--mute)}.lncalm svg.i{width:18px;height:18px;flex:none}.lncalm button{all:unset;color:var(--acc);font-weight:600;font-size:14px;padding:8px 4px;cursor:pointer}
+.lnrow.lncd{opacity:.42}.lnrow.lncd:after{content:"sonra";font-size:12px;color:var(--mute);margin-left:auto;padding-left:8px}
+.lnsta{all:unset;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;cursor:pointer;flex:none}.lnsta .lnic{width:30px;height:30px}.lnsta .lnic img{width:30px;height:30px}.lnsta:active{transform:scale(.92)}
 .lnnew{font-style:normal;font-size:12px;font-weight:600;color:var(--acc);margin-left:8px;vertical-align:2px}
 .lnscs{display:flex;flex-direction:column;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}.lnscs img,.lnswb img{width:24px;height:24px;border-radius:6px;flex:none}
 .lnsch{font-size:12px;margin:0 0 8px}.lnmi.on{color:var(--acc)}.lnmi.on svg.i:last-child{margin-left:auto}
@@ -1403,8 +1406,8 @@ function modOpen(k,i){var b=dayLog(k).big[i];if(!b)return;var id=modOf(b);if(!id
  else if(id==="finans"){finTab="ozet";go("finans")}else if(id==="beslenme"){besTab="bugun";go("beslenme")}else if(id==="ev"){if(b.auto==="bes:shop"||/alışveriş/i.test(b.t))evTab="alis";go("ev")}else if(id==="diksiyon"){dkTab="bugun";go("diksiyon")}else if(id==="toefl"){TFTAB="bugun";go("toefl")}
  else if(id==="tesbih"){zkTab="vazife";if(!ZV().length&&!S.zvSeeded)zkSeedCoson();go("zikir")}else if(id==="kuran")go("odak");else if(id==="kulliyat"){klSec="ay";openBook=null;openKv=null;go("kulliyat")}}
 function taskEdit(k,i){var b=dayLog(k).big[i];if(!b)return;var cur=modOf(b);
- ask(b.t,[{label:"Saat (boş bırakırsan saatsiz olur)",type:"time",value:b.tm||""},{label:"Süre (dakika)",type:"number",value:b.dur||""},{label:"Vakit (saat yerine)",type:"select",opts:["Gün içinde"].concat(VKL),value:b.vk>=0?VKL[b.vk]:"Gün içinde"},{label:"Modül",type:"select",opts:modOpts(false),value:cur?MODS[cur].ico+" "+MODS[cur].n:"Yok"}],
-  function(r){mut(function(){if(r[0])b.tm=r[0];else delete b.tm;var d=parseInt(r[1],10);if(d>0)b.dur=d;else delete b.dur;var vj=VKL.indexOf(r[2]);if(vj>=0&&!r[0])b.vk=vj;else delete b.vk;b.mod=modPick(r[3])||""})},{label:"Kaydet"})}
+ ask(b.t,[{label:"Saat (boş bırakırsan saatsiz olur)",type:"time",value:b.tm||""},{label:"Süre (dakika)",type:"number",value:b.dur||""},{label:"Vakit (saat yerine)",type:"select",opts:["Gün içinde"].concat(VKL),value:b.vk>=0?VKL[b.vk]:"Gün içinde"},{label:"Modül",type:"select",opts:modOpts(false),value:cur?MODS[cur].ico+" "+MODS[cur].n:"Yok"}].concat(lnOn()&&lnApps().length?[{label:"Uygulama (başlatıcıda yanında çıkar)",type:"select",opts:["Yok"].concat(lnApps().map(lnNm)),value:b.app&&lnApp(b.app)?lnNm(lnApp(b.app)):"Yok"}]:[]),
+  function(r){mut(function(){if(r[4]!=null){var ap=lnApps().filter(function(x){return lnNm(x)===r[4]})[0];if(ap)b.app=ap.k;else delete b.app}if(r[0])b.tm=r[0];else delete b.tm;var d=parseInt(r[1],10);if(d>0)b.dur=d;else delete b.dur;var vj=VKL.indexOf(r[2]);if(vj>=0&&!r[0])b.vk=vj;else delete b.vk;b.mod=modPick(r[3])||""})},{label:"Kaydet"})}
 function taskDayOpts(k0){var GN=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"],t=today(),o=[];for(var i=0;i<8;i++){var d=addDays(t,i);o.push({k:key(d),l:i===0?"Bugün":i===1?"Yarın":GN[d.getDay()]+" ("+d.getDate()+"."+(d.getMonth()+1)+")"})}if(k0&&!o.some(function(x){return x.k===k0})){var d0=fromKey(k0);o.unshift({k:k0,l:d0.getDate()+"."+(d0.getMonth()+1)+"."+d0.getFullYear()})}o.push({k:"",l:"Başka tarih…"});o.push({k:"~",l:"Belki / bir gün (tarihsiz)"});return o}
 function taskNewDlg(k,tm0,dur0){var DO=taskDayOpts(k),cur=DO.filter(function(x){return x.k===k})[0];
  ask("Yeni iş",[{label:"Ne yapacaksın?",ph:"Örn. raporu bitir 14:00"},{label:"Hangi gün?",type:"select",opts:DO.map(function(x){return x.l}),value:cur?cur.l:"Bugün"},{label:"Ne zaman?",type:"select",opts:["Gün içinde"].concat(VKL,["Belirli saatte"]),value:tm0?"Belirli saatte":"Gün içinde"},{label:"Saat (o saatte bildirim gelir)",type:"time",value:tm0||"",showIf:[2,"Belirli saatte"]},{label:"Süre (dakika, isteğe bağlı)",type:"number",value:dur0||""},{label:"Modül",type:"select",opts:modOpts(true),value:"Otomatik"}],
@@ -6444,7 +6447,7 @@ function vAyar(){
  h+='<div class="lh" id="sec-uygulama" style="margin-top:26px"><h2>Uygulama</h2></div>'+autoSettingsHtml()+'<div class="card row"><span class="sp">'+Ii("bell")+'Sorun bildir<div class="mute">Bir şey ters gittiyse kısa rapor hazırla; son hatalar eklenir.</div></span><button class="btn ghost sm" data-a="bugrep">Yaz</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'Yüksek kontrast<div class="mute">Daha koyu yazı, belirgin çerçeveler (görmesi zor olanlar için)</div></span><button class="btn sm'+(S.settings.hc?"":" ghost")+'" data-a="hcon">'+(S.settings.hc?"Açık":"Kapalı")+'</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'E-ink modu<div class="mute">Siyah-beyaz ve sade; yalnız Bugün, okuma ve çalışma. Yalnız bu cihazda geçerli.</div></span><button class="btn sm'+(ei()?"":" ghost")+'" data-a="einktog">'+(ei()?"Açık":"Kapalı")+'</button></div>'+(ei()?'<div class="card"><b>E-ink ayarları</b><div class="mute" style="margin:4px 0 8px">Yazı boyutu ve iz bırakan ekranı temizleme.</div><div class="chips" style="margin:0 0 10px">'+[["m","Normal"],["l","Büyük"],["xl","Çok büyük"]].map(function(x){return'<button class="chip'+((S.settings.einkFs||"m")===x[0]?" on":"")+'" data-a="einkfs" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="eflash">Ekranı temizle</button><button class="btn ghost sm" data-a="einkauto">'+(S.settings.einkAuto?"✓ ":"")+'Sayfa değişince temizle</button><button class="btn ghost sm" data-a="einktap">'+(S.settings.einkTap===false?"":"✓ ")+'Kenara dokununca sayfa çevir</button></div></div>':'')+'<div class="card row"><span class="sp">'+Ii("compass")+'Kısa tanıtım turu<div class="mute">Bugün, Hüdhüd, Alanlarım ve Planım\'ı 4 adımda göster</div></span><button class="btn ghost sm" data-a="tourgo">Göster</button></div><div class="card row"><span class="sp">'+Ii("gear")+'Yazı boyutu<div class="mute">Okuması zor geliyorsa büyüt</div></span><span style="display:flex;gap:6px">'+[["1","A"],["1.12","A+"],["1.25","A++"],["1.4","A+++"]].map(function(x){return'<button class="btn sm'+((S.settings.fs||1)==+x[0]?"":" ghost")+'" data-a="fsz" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</span></div><div class="card row"><span class="sp">'+Ii("bell")+'Titreşim dili<div class="mute">İş bitince, seri olunca ve vakit yaklaşınca ayrı desen.</div></span><button class="btn ghost sm" data-a="haptog">'+(S.settings.hap===false?"Kapalı":"Açık")+'</button></div><div class="card row"><span class="sp">'+Ii("beads")+'Zikir sayacı düğmesi<div class="mute">Sol altta, her sekmede tek dokunuşla zikir sayacı.</div></span><button class="btn ghost sm" data-a="tfabtog">'+(S.settings.tfab===false?"Göster":"Gizle")+'</button></div>';
  h+='<div class="card row"><span class="sp">'+Ii("compass")+'Başlangıç rehberi<div class="mute">İlk kurulum adımlarını yeniden aç.</div></span><button class="btn ghost sm" data-a="onbrestart">Aç</button></div>';
 if(isNative()&&!DESK)h+='<div class="card"><div class="row"><span class="sp">'+Ii("refresh")+'Otomatik güncelle<div class="mute">'+(updAutoOn()?"Yeni sürüm arka planda iner, uygulamadan çıkınca kurulur. İlk seferde Android bir kez onay ister; sonrakiler sorulmadan kurulur (Android 12+). Verilerin silinmez.":"Kapalı: yeni sürüm çıkınca Bugün'de haber verilir.")+'</div></span><button class="tog'+(updAutoOn()?" on":"")+'" data-a="updauto" aria-label="Otomatik güncelle"></button></div><div class="row" style="margin-top:8px;gap:8px"><span class="sp mute" style="font-size:12px">Şu an #'+SURUM+(updState?' · '+esc(updState):'')+'</span><button class="btn ghost sm" data-a="updcheck">Denetle</button></div></div>';
- h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #180'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
+ h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #181'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
  return h}
 /* ---------- Modül: İlim, İrfan ve Medeniyet Külliyatı ---------- */
 var KUR=["Kökler, Peygamberî Strateji ve İrfan Omurgası","Devlet Aklı, Tarih Felsefesi ve İktisat Zihniyeti","Kalbin İnşası, Epistemoloji ve Modernite Eleştirisi","Küresel Makro Tarih ve Büyük Medeniyet Sentezi"];
@@ -7072,7 +7075,7 @@ function chipFade(){document.querySelectorAll("#app .chips").forEach(function(c)
    Uygulama anahtarı k = paket|sınıf. Liste LNA (NB.apps → localStorage "hp.lnApps"; simge dosya yolları Cap.convertFileSrc ile). ===== */
 var LNA=null,LNAT=0,LNCC=null,LNFULL=false,LNDR=null,LNQ="",LNOPEN=null,LNLPF=0,LNPLUG=false,LNWAKE=0,LNMIN=-1,LNHS=null,LNHST=0,LNPST=null,LNSLT=0;
 function LNC(){if(LNCC)return LNCC;var o;try{o=JSON.parse(localStorage.getItem("hp.ln")||"{}")||{}}catch(e){o={}}
- o.pins=Array.isArray(o.pins)?o.pins:[];o.hid=o.hid||{};o.ren=o.ren||{};o.pause=o.pause||{};o.link=o.link||{};o.seen=o.seen||{};o.byp=o.byp||{};o.sw=o.sw||{};o.nw=o.nw||{};if(!o.ic)o.ic="m";if(o.night==null)o.night=true;
+ o.pins=Array.isArray(o.pins)?o.pins:[];o.hid=o.hid||{};o.ren=o.ren||{};o.pause=o.pause||{};o.link=o.link||{};o.seen=o.seen||{};o.byp=o.byp||{};o.sw=o.sw||{};o.nw=o.nw||{};o.dis=o.dis||{};o.cm=o.cm||{};if(!o.ic)o.ic="m";if(o.night==null)o.night=true;
  Object.defineProperty(o,"_save",{enumerable:false,value:function(){try{localStorage.setItem("hp.ln",JSON.stringify(o))}catch(e){}}});LNCC=o;return o}
 function lnOk(){return!!(NB&&NB.apps)||!!window.__LNT}
 function lnOn(){return!!LNC().on&&lnOk()&&innerWidth<900&&!ei()}
@@ -7092,7 +7095,7 @@ function lnLim(a){var r=SL().apps.filter(function(x){return x.pkg===a.p})[0];if(
 function lnSlRef(){var n=Date.now();if(n-LNSLT<60000)return;LNSLT=n;try{slRefresh()}catch(e){}}
 function lnRow(a,o){o=o||{};var lm=lnLim(a),sub=o.sub!=null?o.sub:lm&&lm.used!=null?(lm.over?"Bugünlük süre doldu · dokununca sor":lm.left+" dk kaldı"):"",nc=lnNCount(a.p);
  if(!sub&&o.home&&nc){var nl=lnNLast(a.p);if(nl)sub=(nl.t?nl.t+": ":"")+nl.x}
- return'<button class="lnrow'+(lm&&lm.over?" lnx":"")+(LNC().ic==="n"?" ni":"")+'" data-a="lnopen" data-v="'+esc(a.k)+'" data-lnk="'+esc(a.k)+'">'+lnIc(a)+'<span class="sp"><b>'+esc(lnNm(a))+(LNC().nw[a.k]?'<em class="lnnew">Yeni</em>':'')+'</b>'+(sub?'<small'+(lm&&!lm.over&&lm.left!=null&&lm.left<=10?' class="warn"':o.home&&nc?' class="nprev"':'')+'>'+esc(sub)+'</small>':'')+'</span>'+(nc?'<i class="lnnd" aria-label="'+nc+' bildirim">'+(nc>1?nc:"")+'</i>':'')+(lm&&lm.over?I("lock"):"")+'</button>'}
+ return'<button class="lnrow'+(lm&&lm.over?" lnx":"")+(LNC().ic==="n"?" ni":"")+(!o.home&&lnDis(a)&&lnCalm()?" lncd":"")+'" data-a="lnopen" data-v="'+esc(a.k)+'" data-lnk="'+esc(a.k)+'">'+lnIc(a)+'<span class="sp"><b>'+esc(lnNm(a))+(LNC().nw[a.k]?'<em class="lnnew">Yeni</em>':'')+'</b>'+(sub?'<small'+(lm&&!lm.over&&lm.left!=null&&lm.left<=10?' class="warn"':o.home&&nc?' class="nprev"':'')+'>'+esc(sub)+'</small>':'')+'</span>'+(nc?'<i class="lnnd" aria-label="'+nc+' bildirim">'+(nc>1?nc:"")+'</i>':'')+(lm&&lm.over?I("lock"):"")+'</button>'}
 function lnModMin(mid){var L=S.log[key(today())];return L&&L.lnm&&L.lnm[mid]||0}
 function lnModRow(mid){var m=mGet(mid),L=LNC().link[mid];if(!m||!L)return"";var a=lnApp(L.k),b=null;try{b=m.bugun?m.bugun(key(today())):null}catch(e){}
  var sub=b?String(b.txt||"").replace(/<[^>]+>/g,""):"",mm=lnModMin(mid);if(L.mode==="min")sub=(sub?sub+" · ":"")+"uygulamada "+mm+" dk";
@@ -7108,10 +7111,11 @@ function vLaunch(){if(lnNight())return vLaunchNight();
  h+='</div><div class="sp"></div>';
  var S0=huSteps(k),sts=[];S0.st.forEach(function(s,ix){if(sts.length>=2)return;if(s.k==="p"&&nx&&s.pi!=null)return;sts.push([s,ix])});
  h+='<button class="lnsec" data-a="lnfull">Şimdi · Hüdhüd planı<span>Tümü ›</span></button>';
- h+=sts.length?sts.map(function(q,j){var s=q[0];return'<div class="lnstep'+(j===0?" cur":"")+'"><button class="lndot" data-a="hudone" data-v="'+q[1]+'" aria-label="'+esc(s.t)+' · bitti"><i></i></button><span class="sp">'+esc(hm2(s.m)+" "+s.t)+'</span></div>'}).join(""):'<div class="lnstep mute">Plan boş · alttaki kutuya yazıp ekle</div>';
+ h+=sts.length?sts.map(function(q,j){var s=q[0];return'<div class="lnstep'+(j===0?" cur":"")+'"><button class="lndot" data-a="hudone" data-v="'+q[1]+'" aria-label="'+esc(s.t)+' · bitti"><i></i></button><span class="sp">'+esc(hm2(s.m)+" "+s.t)+'</span>'+(s.k==="t"&&lnTaskApp(s.i)?'<button class="lnsta" data-a="lnta" data-v="'+s.i+'" aria-label="'+esc(lnNm(lnTaskApp(s.i)))+' aç">'+(LNC().ic==="n"?I("ext"):lnIc(lnTaskApp(s.i)))+'</button>':'')+'</div>'}).join(""):'<div class="lnstep mute">Plan boş · alttaki kutuya yazıp ekle</div>';
+ var cz=lnCalm(),czn=0;
  h+='<div class="lnline"></div>'+lnMedHtml()+'<div class="lnfav">';var rows=[];
  Object.keys(C.link).forEach(function(mid){if(mGet(mid)&&rows.length<7)rows.push(lnModRow(mid))});
- C.pins.forEach(function(kk){var a=lnApp(kk);if(a&&!C.hid[a.k]&&rows.length<7)rows.push(lnRow(a,{home:1}))});
+ C.pins.forEach(function(kk){var a=lnApp(kk);if(a&&!C.hid[a.k]&&rows.length<7){if(cz&&lnDis(a)){czn++;return}rows.push(lnRow(a,{home:1}))}});if(cz)rows.unshift(lnCalmLine(cz,czn));
  if(!rows.length)rows.push('<button class="lnrow add" data-a="lnpick"><span class="lnic dash">'+I("plus")+'</span><span class="sp"><b>Sık kullandıklarını seç</b><small>Ana ekranda en çok 7 uygulama</small></span></button>');
  h+=rows.join("")+'</div><div class="lnbar"><button class="lnq" data-a="lndr" data-v="q">'+I("search")+'<span>Ara, ekle ya da sor</span></button><button class="lnmic" data-a="lnmic" aria-label="'+esc(mName())+'\'e söyle">'+I("mic")+'</button></div><div class="lnlane" id="lnlane" aria-hidden="true">'+lnLetters().map(function(L){return'<span>'+L+'</span>'}).join("")+'</div></div>';
  setTimeout(lnHomeInit,0);setTimeout(lnNotifLoad,30);return h}
@@ -7288,6 +7292,22 @@ function lnAdd(q){var ok=false;try{ok=qaQuick(q)}catch(e){}if(ok===false){try{va
  document.addEventListener("pointermove",function(e){if(t&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)){clearTimeout(t);t=null}},true);
  ["pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,function(){if(t){clearTimeout(t);t=null}},true)});
  document.addEventListener("contextmenu",function(e){if(e.target.closest&&e.target.closest("[data-lnk]"))e.preventDefault()})})();
+/* L4 (#181): sakin ana ekran — vakit girince (ilk 20 dk, namaz kılınana dek) ve oturum (odak, çalışma…) sürerken dikkat dağıtan uygulamalar geri çekilir */
+var LNDISRX=/instagram|musically|tiktok|youtube|twitter|facebook\.katana|facebook\.lite|netflix|reddit|snapchat|pinterest|twitch|9gag|threads|primevideo|disney|bereal|tumblr|kwai|likee/i,LNCALMX=0;
+function lnDis(a){if(!a)return false;var d=LNC().dis[a.p];if(d===1)return true;if(d===0)return false;return LNDISRX.test(a.p)}
+function lnCalm(){var C=LNC(),cm=C.cm,n=Date.now();if(LNCALMX&&n<LNCALMX)return null;var r=null;
+ if(cm.vk!==false&&hasLoc()&&!muaf(key(today()))){try{var pt=prayerTimes(today(),S.settings.lat,S.settings.lng);NV.some(function(v){var t=pt[v[0]].getTime();if(n>=t&&n<t+20*60000&&!prayDone(v[0])){r={w:"vk",t:v[1]+" vakti girdi",u:t+20*60000};return true}})}catch(e){}}
+ if(!r&&cm.ses!==false){try{var R=sesRun().filter(function(x){return x.id!=="tesbih"});if(R.length)r={w:"ses",t:R[0].ad+" sürüyor",u:0}}catch(e){}}
+ return r}
+function lnCalmLine(cz,n){var left=cz.u?Math.max(1,Math.ceil((cz.u-Date.now())/60000)):0;return'<div class="lncalm">'+I("moon")+'<span class="sp">'+esc(cz.t)+(n?' · '+n+' uygulama '+(left?left+' dk sonra':'oturum bitince')+' döner':'')+'</span><button data-a="lncx">Göster</button></div>'}
+/* İşe uygulama bağlama: b.app = "paket|sınıf"; ana ekrandaki adımda simgeye dokununca açılır, dönünce "bitti mi?" sorulur */
+function lnTaskApp(i){var b=(peek(key(today())).big||[])[i];return b&&b.app?lnApp(b.app):null}
+function lnTaskGo(i){var a=lnTaskApp(i);if(!a)return;var C=LNC(),cz=lnCalm();if(cz&&lnDis(a)){lnPause(a,null,"t:"+i,cz.t);return}lnGo(a,"t:"+i)}
+function lnTaskBack(i,mn){var k=key(today()),b=(dayLog(k).big||[])[i];if(!b||b.done)return;
+ sheet("Bitti mi?",'<div class="mute" style="margin-bottom:12px">'+esc(b.t)+' · '+mn+' dk uygulamadaydın.</div><button class="btn wide" data-q="ok">Bitti</button><button class="btn ghost wide" data-q="no" style="margin-top:8px">Sonra devam</button>',function(o){o.addEventListener("click",function(e){var q=e.target.closest("[data-q]");if(!q)return;o.remove();if(q.getAttribute("data-q")==="ok"){var un=undoSnap([k]);mut(function(){b.done=true});buzz("ok");toastUndo("Tamamlandı: "+b.t,un)}})})}
+function lnLinkTask(a){var k=key(today()),L=peek(k).big||[],ix=[];L.forEach(function(b,i){if(!b.done)ix.push(i)});
+ if(!ix.length){toast("Bugün açık iş yok");return}
+ sheet("Hangi işe bağlansın?",'<div class="mute" style="font-size:14px;margin-bottom:8px">Ana ekranda o işin yanında '+esc(lnNm(a))+' simgesi çıkar; dokununca açılır, dönünce "bitti mi?" sorulur.</div><div class="lnmenu">'+ix.map(function(i){var b=L[i],on=b.app===a.k;return'<button class="lnmi'+(on?" on":"")+'" data-ti="'+i+'">'+I("check")+'<span>'+esc((b.tm?b.tm+" ":"")+b.t)+'</span></button>'}).join("")+'</div>',function(o){o.addEventListener("click",function(e){var q=e.target.closest("[data-ti]");if(!q)return;var i=+q.getAttribute("data-ti");o.remove();mut(function(){var b=dayLog(k).big[i];if(b.app===a.k)delete b.app;else b.app=a.k});var b2=dayLog(k).big[i];toast(b2.app?b2.t+" → "+lnNm(a)+" bağlandı":"Bağlantı kaldırıldı")})})}
 /* L3 (#180): uygulamanın kendi kısayolları, sık kullanılanda sağa kaydırma eylemi */
 var LNSC={};
 function lnScGet(a,cb){if(!NB||!NB.appShortcuts){cb(null);return}var c=LNSC[a.p];if(c&&Date.now()-c.t<60000){cb(c.r);return}
@@ -7317,9 +7337,11 @@ function lnPickApp(title,cb){var C=LNC(),A=lnApps().filter(function(x){return!C.
 function lnMenu(k){var a=lnApp(k);if(!a)return;var C=LNC(),pin=C.pins.indexOf(a.k)>=0,lm=lnLim(a),pz=!!C.pause[a.p];
  var nc=lnNCount(a.p),it=(nc?[["ntf","Bildirimler ("+nc+")","vol"]]:[]).concat([["pin",pin?"Ana ekrandan kaldır":"Ana ekrana sabitle","pin"],["lim",lm?"Süre sınırı: günde "+lm.min+" dk":"Süre sınırı koy","clock"],["pause",pz?"Açmadan önce duraklama: açık":"Açmadan önce duraklat","moon"],["ren","Yeniden adlandır","edit"]]);
  if(pin){var sw=C.sw[a.k];it.splice(nc?2:1,0,["sw","Sağa kaydırınca: "+(sw?sw.l:"yok"),"next"])}
+ it.push(["task","Bir işe bağla","check"]);it.push(["dis",lnDis(a)?"Dikkat dağıtır: evet (vakitte ve oturumda çekilir)":"Dikkat dağıtır olarak işaretle","moon"]);
  if(NB&&NB.appInfo)it.push(["info","Uygulama bilgisi","gear"]);it.push(["hid","Gizle","hide"]);
  sheet(lnNm(a),'<div class="lnmenu">'+it.map(function(x){return'<button class="lnmi'+(x[0]==="hid"?" sep":"")+'" data-lm="'+x[0]+'">'+I(x[2])+'<span>'+esc(x[1])+'</span></button>'}).join("")+'</div>',function(o){lnScFill(o,a);o.addEventListener("click",function(e){var sc=e.target.closest("[data-sc]");if(sc){o.remove();lnScGo(a,sc.getAttribute("data-sc"));return}var b=e.target.closest("[data-lm]");if(!b)return;var w=b.getAttribute("data-lm");o.remove();lnMenuDo(a,w)})})}
-function lnMenuDo(a,w){var C=LNC();if(w==="ntf"){lnNotifSheet(a);return}if(w==="sw"){lnSwSheet(a);return}
+function lnMenuDo(a,w){var C=LNC();if(w==="ntf"){lnNotifSheet(a);return}if(w==="task"){lnLinkTask(a);return}
+ if(w==="dis"){var was=lnDis(a);C.dis[a.p]=was?0:1;C._save();toast(was?lnNm(a)+": artık geri çekilmez":lnNm(a)+": vakit girince ve oturumda geri çekilir");render();if(LNDR)lnDrPaint();return}if(w==="sw"){lnSwSheet(a);return}
  if(w==="pin"){var i=C.pins.indexOf(a.k);if(i>=0)C.pins.splice(i,1);else{if(C.pins.length>=7){toast("Ana ekranda en çok 7 uygulama olur");return}C.pins.push(a.k)}C._save();toast(i>=0?"Ana ekrandan kaldırıldı":"Ana ekrana sabitlendi");render();if(LNDR)lnDrPaint();return}
  if(w==="lim"){if(lnLim(a)){lnDrClose();LNFULL=true;go("ekran");return}slAdd(lnNm(a),a.p,30);var t=SL();if(!t.on){t.on=true;save();slPush()}toast(lnNm(a)+": günde 30 dk sınır kondu. Ekran süresi'nden değiştirebilirsin");LNSLT=0;lnSlRef();return}
  if(w==="pause"){if(C.pause[a.p])delete C.pause[a.p];else C.pause[a.p]=1;C._save();toast(C.pause[a.p]?"Açmadan önce 3 sn duraklama açıldı (günün ilk açılışında çıkmaz)":"Duraklama kapatıldı");return}
@@ -7328,16 +7350,16 @@ function lnMenuDo(a,w){var C=LNC();if(w==="ntf"){lnNotifSheet(a);return}if(w==="
  if(w==="hid"){C.hid[a.k]=1;var pi=C.pins.indexOf(a.k);if(pi>=0)C.pins.splice(pi,1);C._save();render();if(LNDR)lnDrPaint();toastAct(lnNm(a)+" gizlendi","Geri al",function(){delete LNC().hid[a.k];LNC()._save();render();if(LNDR)lnDrPaint()})}}
 /* Açma: süresi dolduysa ya da duraklama seçiliyse önce 3 sn duraklama */
 function lnOpen(k,mid){var a=lnApp(k);if(!a){toast("Uygulama bulunamadı");return}var C=LNC(),lm=lnLim(a),tk=key(today()),first=C.seen[a.p]!==tk;C.seen[a.p]=tk;delete C.nw[a.k];C._save();
- if((lm&&lm.over)||(C.pause[a.p]&&!first&&(!lm||lm.used==null||lm.used>=lm.min/2))){lnPause(a,lm,mid);return}lnGo(a,mid)}
+ if((lm&&lm.over)||(C.pause[a.p]&&!first&&(!lm||lm.used==null||lm.used>=lm.min/2))){lnPause(a,lm,mid);return}var cz=lnDis(a)&&lnCalm();if(cz){lnPause(a,lm,mid,cz.t+" · biraz sonra")};if(cz)return;lnGo(a,mid)}
 function lnGo(a,mid){lnPopClose();LNOPEN={k:a.k,p:a.p,at:Date.now(),mid:mid||""};try{localStorage.setItem("hp.lnOpen",JSON.stringify(LNOPEN))}catch(e){}
  if(!NB||!NB.appOpen){toast(lnNm(a)+" telefonda açılır");return}
  if(mvOn()){document.body.classList.add("lnout");setTimeout(function(){document.body.classList.remove("lnout")},1500)}
  try{NB.appOpen({p:a.p,c:a.c}).then(function(r){if(r&&r.ok===false)toast("Açılamadı")}).catch(function(){toast("Açılamadı")})}catch(e){}setTimeout(lnDrClose,400)}
 function lnPsClose(){clearInterval(LNPST);var d=document.getElementById("lnps");if(d)d.remove()}
-function lnPause(a,lm,mid){lnPsClose();var nx=null;try{nx=huSteps(key(today())).st[0]}catch(e){}
- var line=lm&&lm.used!=null?(lm.over?"Bugünlük süre doldu · günde "+lm.min+" dk":"Bugün "+lm.used+" dk · "+lm.left+" dk kaldı"):"Bir an dur";
+function lnPause(a,lm,mid,ctx){lnPsClose();var nx=null;try{nx=huSteps(key(today())).st[0]}catch(e){}
+ var line=ctx?ctx:lm&&lm.used!=null?(lm.over?"Bugünlük süre doldu · günde "+lm.min+" dk":"Bugün "+lm.used+" dk · "+lm.left+" dk kaldı"):"Bir an dur";
  var d=document.createElement("div");d.id="lnps";d.className="lnps";
- d.innerHTML='<div class="sp"></div><div class="lnring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52"/></svg><b id="lnpsn">3</b></div><h2>'+esc(lnNm(a))+'</h2><p>'+esc(line)+'</p>'+(nx?'<div class="lnpsx"><small>SIRADAKİ</small><b>'+esc(hm2(nx.m)+" "+nx.t)+'</b></div>':'')+'<div class="sp"></div><button class="btn wide" data-a="lnpsno">Vazgeç</button><button class="btn ghost wide" id="lnpsgo" data-a="lnpsgo" data-v="'+esc(a.k)+'" disabled>'+(lm&&lm.over?"Yine de aç":"Aç")+'</button>';
+ d.innerHTML='<div class="sp"></div><div class="lnring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52"/></svg><b id="lnpsn">3</b></div><h2>'+esc(lnNm(a))+'</h2><p>'+esc(line)+'</p>'+(nx?'<div class="lnpsx"><small>SIRADAKİ</small><b>'+esc(hm2(nx.m)+" "+nx.t)+'</b></div>':'')+'<div class="sp"></div><button class="btn wide" data-a="lnpsno">Vazgeç</button><button class="btn ghost wide" id="lnpsgo" data-a="lnpsgo" data-v="'+esc(a.k)+'" disabled>'+(lm&&lm.over||ctx?"Yine de aç":"Aç")+'</button>';
  d._mid=mid||"";document.body.appendChild(d);var n=3;LNPST=setInterval(function(){n--;var b=document.getElementById("lnpsn");if(b)b.textContent=Math.max(0,n);if(n<=0){clearInterval(LNPST);var g=document.getElementById("lnpsgo");if(g)g.disabled=false}},1000)}
 function lnPsGo(k){var d=document.getElementById("lnps"),mid=d&&d._mid||"",a=lnApp(k);lnPsClose();if(!a)return;var C=LNC(),tk=key(today()),bp=C.byp[a.p];if(!bp||bp.d!==tk)bp=C.byp[a.p]={d:tk,n:0};bp.n++;C._save();lnGo(a,mid);
  var lm=lnLim(a),r=SL().apps.filter(function(x){return x.pkg===a.p})[0];if(bp.n===3&&r&&lm&&!lm.over)setTimeout(function(){toastAct("Bugün 3. kez açtın. Sınır dar mı?","+15 dk",function(){r.min=Math.min(600,r.min+15);save();slPush();toast(lnNm(a)+": günde "+r.min+" dk")})},900)}
@@ -7357,7 +7379,7 @@ function lnLinkSheet(mid){var m=mGet(mid);if(!m)return;lnLoad();var C=LNC(),cur=
    sel.k=w;paint()})})}
 /* Bağlı uygulamadan dönünce: dakikayı yaz ya da sor */
 function lnBack(){var o=LNOPEN;if(!o){try{o=JSON.parse(localStorage.getItem("hp.lnOpen")||"null")}catch(e){o=null}}if(!o)return;LNOPEN=null;try{localStorage.removeItem("hp.lnOpen")}catch(e){}
- if(!o.mid||Date.now()-o.at>6*3600000)return;var L=LNC().link[o.mid];if(!L||L.mode==="open")return;var away=Math.round((Date.now()-o.at)/60000);
+ if(!o.mid||Date.now()-o.at>6*3600000)return;if(/^t:/.test(o.mid)){var tm=Math.round((Date.now()-o.at)/60000);if(tm>=2)setTimeout(function(){lnTaskBack(+o.mid.slice(2),tm)},500);return}var L=LNC().link[o.mid];if(!L||L.mode==="open")return;var away=Math.round((Date.now()-o.at)/60000);
  var done=function(mn,gr){if(L.mode==="min"){if(!gr){toastAct("Dakikayı saymak için Kullanım erişimi gerekiyor","İzin ver",function(){try{NB.slOpenUsage()}catch(er){}});return}if(mn>0){var rl=dayLog(key(today()));rl.lnm=rl.lnm||{};rl.lnm[o.mid]=(rl.lnm[o.mid]||0)+mn;save();toast(mGet(o.mid).ad+": uygulamada "+mn+" dk");render()}return}
   if(mn>=3)lnAsk(o.mid,mn)};
  if(NB&&NB.appUsed){try{NB.appUsed({p:o.p,from:o.at}).then(function(r){done(r&&r.granted?r.min:away,!!(r&&r.granted))}).catch(function(){done(away,false)})}catch(e){done(away,false)}}else done(away,false)}
@@ -7397,6 +7419,7 @@ function lnCardHtml(){if(!lnOk())return"";var C=LNC(),hs=LNHS||{};try{SECV.basla
   h+='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><span class="sp mute" style="font-size:14px">Simgeler</span><button class="chip'+(C.ic==="m"?" on":"")+'" data-a="lnic" data-v="m">Tek renk</button><button class="chip'+(C.ic==="c"?" on":"")+'" data-a="lnic" data-v="c">Renkli</button><button class="chip'+(C.ic==="n"?" on":"")+'" data-a="lnic" data-v="n">Simgesiz</button></div>';
   if(lnNotifOk())h+='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><span class="sp"><b style="font-size:14px">Bildirimler ve müzik</b><div class="mute" style="font-size:12px">'+(LNN.perm?"Erişim açık · noktalar, son bildirimler ve çalan müzik ana ekranda":"Bildirim noktası, son bildirimler ve çalan müzik için bir kerelik izin")+'</div></span>'+(LNN.perm?'':'<button class="btn sm" data-a="lnnp">İzin ver</button>')+'</div>'+
    '<div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Bildirim noktası ve önizleme</span><button class="tog'+(C.nd!==false?" on":"")+'" data-a="lnnd" aria-label="Bildirim noktası"></button></div><div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Çalan müzik satırı</span><button class="tog'+(C.med!==false?" on":"")+'" data-a="lnmed" aria-label="Müzik satırı"></button></div>';
+  var dn=lnApps().filter(lnDis).length;h+='<div class="row" style="gap:8px;margin-top:10px"><span class="sp"><b style="font-size:14px">Sakin ana ekran</b><div class="mute" style="font-size:12px">Dikkat dağıtan '+dn+' uygulama (uzun bas › işaretle) bu anlarda ana ekrandan çekilir, açmadan önce sorulur</div></span></div><div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Vakit girince (ilk 20 dk, kılana dek)</span><button class="tog'+(C.cm.vk!==false?" on":"")+'" data-a="lncmv" aria-label="Vakit girince sakin"></button></div><div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Odak, çalışma, okuma oturumunda</span><button class="tog'+(C.cm.ses!==false?" on":"")+'" data-a="lncms" aria-label="Oturumda sakin"></button></div>';
   h+='<div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Hayat Planım bölümleri uygulama listesinde <small>(Zikir, Spor, Finans…)</small></span><button class="tog'+(C.hpm!==false?" on":"")+'" data-a="lnhpm" aria-label="Hayat Planım bölümleri listede"></button></div>';
   h+='<div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Gece sade ekranı <small>(yatsıdan sonra şarjdayken)</small></span><button class="tog'+(C.night?" on":"")+'" data-a="lnnight" aria-label="Gece ekranı"></button></div>';
   var hid=Object.keys(C.hid);if(hid.length)h+='<details class="fold"><summary>Gizli uygulamalar ('+hid.length+')</summary>'+hid.map(function(k){var a=lnApp(k);return'<div class="row" style="padding:6px 0"><span class="sp">'+esc(a?lnNm(a):k.split("|")[0])+'</span><button class="btn sm ghost" data-a="lnunhide" data-v="'+esc(k)+'">Göster</button></div>'}).join("")+'</details>';
@@ -7407,6 +7430,10 @@ function lnAct(a,v){var C=LNC();
  if(a==="lnhome"){try{NB.homeSettings()}catch(e){toast("Ayarlar açılamadı")}LNHST=0;return}
  if(a==="lnbat"){try{NB.batterySettings()}catch(e){toast("Ayarlar açılamadı")}return}
  if(a==="lnpick"){lnPick();return}
+ if(a==="lncx"){var cz0=lnCalm();LNCALMX=cz0&&cz0.u?cz0.u:Date.now()+30*60000;render();return}
+ if(a==="lnta"){lnTaskGo(+v);return}
+ if(a==="lncmv"){C.cm.vk=C.cm.vk===false;C._save();render();return}
+ if(a==="lncms"){C.cm.ses=C.cm.ses===false;C._save();render();return}
  if(a==="lnmc"){if(NB&&NB.mediaCtl){buzz();NB.mediaCtl({a:v}).catch(function(){});if(LNMD&&v==="toggle"){LNMD.play=!LNMD.play;lnMedPaint()}}return}
  if(a==="lnmo2"){var ma=lnApps().filter(function(x){return x.p===v})[0];if(ma)lnOpen(ma.k);return}
  if(a==="lnnp"){lnNotifPerm();return}
@@ -7431,7 +7458,7 @@ function lnAct(a,v){var C=LNC();
  if(a==="lnpsgo"){lnPsGo(v);return}
  if(a==="lnwake"){LNWAKE=Date.now();render();return}
  if(a==="lnclose"){LNWAKE=Date.now();try{closeDay()}catch(e){}return}}
-var LNACTS=["lnmc","lnmo2","lnnp","lnnd","lnmed","lnhpm","lnset","lnon","lnhome","lnbat","lnpick","lnic","lnnight","lnunhide","lnopen","lnmod","lnmo","lntab","lndr","lnmic","lnfull","lnvk","lnadd","lnask","lnpsno","lnpsgo","lnwake","lnclose"],LNVIS=0;
+var LNACTS=["lncx","lnta","lncmv","lncms","lnmc","lnmo2","lnnp","lnnd","lnmed","lnhpm","lnset","lnon","lnhome","lnbat","lnpick","lnic","lnnight","lnunhide","lnopen","lnmod","lnmo","lntab","lndr","lnmic","lnfull","lnvk","lnadd","lnask","lnpsno","lnpsgo","lnwake","lnclose"],LNVIS=0;
 document.addEventListener("visibilitychange",function(){LNVIS=Date.now()});
 /* Ana ekran tuşu uygulama arkadayken basıldıysa yalnız ana ekrana dön (aramayı açma) */
 function lnHomeReset(){if(!lnOn())return;lnPopClose();lnPsClose();lnDrClose();try{closeAllSheets()}catch(e){}if(CHO&&!CHATONLY)closeChat();setOpen=false;LNFULL=false;tab="pano";render();window.scrollTo(0,0)}
@@ -8282,7 +8309,7 @@ async function shareBackup(){if(!FS||!SH){toast("Paylaşım bu cihazda kullanıl
 
 
 /* ---------- Uygulama içi güncelleme ---------- */
-var SURUM=parseInt("180",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
+var SURUM=parseInt("181",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
 var DESK=/Electron\//.test(navigator.userAgent),DESKU=null;
 try{if(window.hpDesk){hpDesk.get().then(function(u){DESKU=u;deskUpdPaint()});hpDesk.on(function(u){var was=DESKU&&DESKU.st;DESKU=u;deskUpdPaint();if(u.st==="ready"&&was!=="ready"&&!u.hold)deskCountdown()})}}catch(e){}
 function deskCountdown(){var old=document.getElementById("dkcd");if(old)old.remove();var n=15,d=document.createElement("div");d.id="dkcd";d.className="dkcd";document.body.appendChild(d);
