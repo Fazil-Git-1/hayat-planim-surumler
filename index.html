@@ -1120,6 +1120,19 @@ body.thm .lngn{background:var(--tbg,var(--bg))}
 .lnline{height:1px;background:var(--line);margin:10px 0}
 .lnfav{display:flex;flex-direction:column}
 
+/* N10 cevapsız aramalar (#202) */
+.lnmc{display:flex;align-items:center;gap:10px;margin:8px 0 2px;padding:8px 8px 8px 12px;border-radius:18px;background:color-mix(in srgb,var(--warn) 14%,transparent);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);animation:lnmcIn .4s var(--out,ease) both}
+.lnmc.lst{margin:0 0 8px;background:var(--acc2);border-color:var(--line)}
+.lnmci{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:var(--warn);color:#fff}.lnmci svg{width:18px;height:18px}
+.lnmc.lst .lnmci{background:color-mix(in srgb,var(--warn) 80%,var(--card))}
+.lnmct{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;min-width:0}
+.lnmct b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lnmct small{font-size:12px;opacity:.75}
+.lnmcb{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:0;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent);color:inherit}.lnmcb svg{width:18px;height:18px}
+.lnmcb.c{background:var(--g,#2e7d4f);color:#fff}
+.lnmcm{background:none;border:0;color:inherit;opacity:.75;font-size:12px;padding:4px 12px;text-align:left}
+.lnh.wp .lnmc{background:rgba(20,20,24,.45);border-color:rgba(255,255,255,.15);color:#fff}
+@keyframes lnmcIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lnmc{animation:none}}
 /* N9 ayarlara kolay giriş (#200) */
 .lngear{all:unset;position:absolute;top:0;right:28px;width:44px;height:44px;display:grid;place-items:center;border-radius:22px;color:var(--mute);cursor:pointer;opacity:.7}.lngear svg.i{width:20px;height:20px}.lngear:active{background:color-mix(in srgb,var(--ink) 8%,transparent)}.lnh .lntop{position:relative}
 .setsr{margin:0 0 12px}.setsr input{min-height:48px}#setqr .lnrow{min-height:52px}.qsc{flex-wrap:wrap;margin-bottom:4px}.qsl{display:flex;flex-direction:column;margin-top:6px}
@@ -4635,6 +4648,7 @@ function evText(k){k=k||key(today());var pr=dayProg(k),o=[],op=evOpen(k),tk=key(
  try{if(rtOn()&&rtHas("a")){var x=rtDay("a",k);if(x.n)o.push(x.full?"Akşam rutini tamam.":"Akşam rutininde "+(x.n-x.d)+" adım kaldı.")}}catch(e){}
  if(op.length)o.push("Kalan "+(op.length===1?"iş":op.length+" iş")+": "+op.slice(0,3).map(function(b){return b.t}).join(", ")+(op.length>3?" ve "+(op.length-3)+" iş daha":"")+".");
  if(tm.length){var f=tm.slice().sort(function(a,b){return(a.tm||"99")<(b.tm||"99")?-1:1})[0];o.push("Yarın ilk iş: "+(f.tm?f.tm+", ":"")+f.t+".")}else o.push("Yarın için henüz iş yok.");
+ try{var mo=mcOn()?mcOpen():[];if(mo.length)o.push("Dönmediğin "+(mo.length===1?"bir":mo.length)+" arama var: "+mo.slice(0,3).map(mcName).join(", ")+".")}catch(e){}
  if(op.length)o.push("Kalanları yarına taşıyayım mı?");return o.join(" ")}
 function evCarry(){var tk=key(today()),L=dayLog(tk),mvl=evOpen(tk);if(!mvl.length){toast("Taşınacak iş yok");return}var un=undoSnap([tk,key(addDays(today(),1))]);var TT=dayLog(key(addDays(today(),1)));mvl.forEach(function(b){b.moved=true;TT.big.push(mvCopy(b,tk))});save();render();toastUndo(mvl.length+" iş yarına taşındı",un)}
 function evSheet(say){var t=evText(),op=evOpen(key(today())).length;
@@ -4856,7 +4870,7 @@ function parseCmd(raw){
  var dlc=dilCmd(raw,t);if(dlc)return dlc;
  var rcx=rcpCmd(raw,t);if(rcx)return rcx;
  var ntc=notCmd(raw,t);if(ntc)return ntc;
- var stc=setCmd(t);if(stc)return stc;var cvc=cvCmd(raw);if(cvc)return cvc;
+ var mcc=mcCmd(t);if(mcc)return mcc;var stc=setCmd(t);if(stc)return stc;var cvc=cvCmd(raw);if(cvc)return cvc;
  var evx=evCmd(t);if(evx)return evx;
  if(/^(sabah düzeni(ni)?|önce küçük (bir )?iş(i)?)\s+(aç|kapat)/.test(t)&&lnOk()){var on=/aç$/.test(t),C0=LNC();if(/^sabah/.test(t))C0.cm.sb=on;else lnOkC().on=on;C0._save();return(/^sabah/.test(t)?"Sabah düzeni ":"Önce küçük bir iş ")+(on?"açık.":"kapalı.")}
  var uyc=uyCmd(raw,t);if(uyc)return uyc;
@@ -5521,7 +5535,7 @@ function updCmd(v){var t=nrm(v);var pcm=prayCmd(v);if(pcm)return pcm;
 function handleCmd(v,fromVoice,forceAI){v=(v||"").trim();if(!v||AI_BUSY)return;HCQ=v;if(S.settings&&!S.settings.jChat&&S.settings.jStart){S.settings.jChat=1;saveLocal()}
  var shown=(fromVoice?"🎤 ":"")+v,before=dayProg(key(today())).p,segs=splitCmd(v),r,nl=null,up=updCmd(v);
  if(!up&&!forceAI&&segs.length===1&&!lastAsked()&&!CHATTY.test(nrm(v))&&!rdCmd.test(v)){try{nl=nluTry(v)}catch(ex0){nl=null}}
- var dx=null;if(!up&&!forceAI&&segs.length===1&&!lastAsked()){try{var dt0=nrm(v);dx=setCmd(dt0)||appCmd(v,dt0)||null}catch(ex1){dx=null}}
+ var dx=null;if(!up&&!forceAI&&segs.length===1&&!lastAsked()){try{var dt0=nrm(v);dx=mcCmd(dt0)||setCmd(dt0)||appCmd(v,dt0)||null}catch(ex1){dx=null}}
  if(up)r=up;
  else if(dx)r=dx;
  else if(nl)r=nl.say;
@@ -6656,7 +6670,7 @@ function vAyar(){
  h+='<div class="lh" id="sec-uygulama" style="margin-top:26px"><h2>Uygulama</h2></div>'+autoSettingsHtml()+'<div class="card row"><span class="sp">'+Ii("bell")+'Sorun bildir<div class="mute">Bir şey ters gittiyse kısa rapor hazırla; son hatalar eklenir.</div></span><button class="btn ghost sm" data-a="bugrep">Yaz</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'Yüksek kontrast<div class="mute">Daha koyu yazı, belirgin çerçeveler (görmesi zor olanlar için)</div></span><button class="btn sm'+(S.settings.hc?"":" ghost")+'" data-a="hcon">'+(S.settings.hc?"Açık":"Kapalı")+'</button></div>'+'<div class="card row"><span class="sp">'+Ii("eye")+'E-ink modu<div class="mute">Siyah-beyaz ve sade; yalnız Bugün, okuma ve çalışma. Yalnız bu cihazda geçerli.</div></span><button class="btn sm'+(ei()?"":" ghost")+'" data-a="einktog">'+(ei()?"Açık":"Kapalı")+'</button></div>'+(ei()?'<div class="card"><b>E-ink ayarları</b><div class="mute" style="margin:4px 0 8px">Yazı boyutu ve iz bırakan ekranı temizleme.</div><div class="chips" style="margin:0 0 10px">'+[["m","Normal"],["l","Büyük"],["xl","Çok büyük"]].map(function(x){return'<button class="chip'+((S.settings.einkFs||"m")===x[0]?" on":"")+'" data-a="einkfs" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="eflash">Ekranı temizle</button><button class="btn ghost sm" data-a="einkauto">'+(S.settings.einkAuto?"✓ ":"")+'Sayfa değişince temizle</button><button class="btn ghost sm" data-a="einktap">'+(S.settings.einkTap===false?"":"✓ ")+'Kenara dokununca sayfa çevir</button></div></div>':'')+'<div class="card row"><span class="sp">'+Ii("compass")+'Kısa tanıtım turu<div class="mute">Bugün, Hüdhüd, Alanlarım ve Planım\'ı 4 adımda göster</div></span><button class="btn ghost sm" data-a="tourgo">Göster</button></div><div class="card row"><span class="sp">'+Ii("gear")+'Yazı boyutu<div class="mute">Okuması zor geliyorsa büyüt</div></span><span style="display:flex;gap:6px">'+[["1","A"],["1.12","A+"],["1.25","A++"],["1.4","A+++"]].map(function(x){return'<button class="btn sm'+((S.settings.fs||1)==+x[0]?"":" ghost")+'" data-a="fsz" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</span></div><div class="card row"><span class="sp">'+Ii("bell")+'Titreşim dili<div class="mute">İş bitince, seri olunca ve vakit yaklaşınca ayrı desen.</div></span><button class="btn ghost sm" data-a="haptog">'+(S.settings.hap===false?"Kapalı":"Açık")+'</button></div><div class="card row"><span class="sp">'+Ii("beads")+'Zikir sayacı düğmesi<div class="mute">Sol altta, her sekmede tek dokunuşla zikir sayacı.</div></span><button class="btn ghost sm" data-a="tfabtog">'+(S.settings.tfab===false?"Göster":"Gizle")+'</button></div>';
  h+='<div class="card row"><span class="sp">'+Ii("compass")+'Başlangıç rehberi<div class="mute">İlk kurulum adımlarını yeniden aç.</div></span><button class="btn ghost sm" data-a="onbrestart">Aç</button></div>';
 if(isNative()&&!DESK)h+='<div class="card"><div class="row"><span class="sp">'+Ii("refresh")+'Otomatik güncelle<div class="mute">'+(updAutoOn()?"Yeni sürüm arka planda iner, uygulamadan çıkınca kurulur. İlk seferde Android bir kez onay ister; sonrakiler sorulmadan kurulur (Android 12+). Verilerin silinmez.":"Kapalı: yeni sürüm çıkınca Bugün'de haber verilir.")+'</div></span><button class="tog'+(updAutoOn()?" on":"")+'" data-a="updauto" aria-label="Otomatik güncelle"></button></div><div class="row" style="margin-top:8px;gap:8px"><span class="sp mute" style="font-size:12px">Şu an #'+SURUM+(updState?' · '+esc(updState):'')+'</span><button class="btn ghost sm" data-a="updcheck">Denetle</button></div></div>';
- h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #201'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
+ h+='<div class="mute" style="text-align:center;margin:8px 0">Uygulama sürümü: #202'+(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()?' · telefon':(/Electron\//.test(navigator.userAgent)?' · bilgisayar':''))+(NB?' · ekranda gezme hazır':'')+'</div>';
  return h}
 /* ---------- Modül: İlim, İrfan ve Medeniyet Külliyatı ---------- */
 var KUR=["Kökler, Peygamberî Strateji ve İrfan Omurgası","Devlet Aklı, Tarih Felsefesi ve İktisat Zihniyeti","Kalbin İnşası, Epistemoloji ve Modernite Eleştirisi","Küresel Makro Tarih ve Büyük Medeniyet Sentezi"];
@@ -7446,11 +7460,58 @@ function lnPinSort(){var C=LNC(),paint=function(o){var P=C.pins.filter(function(
  sheet("Sık kullanılanlar",'<div class="mute" style="font-size:14px;margin-bottom:8px">Ana ekrandaki sıra. Uygulama ya da bölüm eklemek için alttaki düğme; çekmecede bir şeye uzun basıp "Ana ekrana sabitle" de olur.</div><div id="lnpsl"></div><div class="row" style="margin-top:12px;gap:8px"><button class="btn sm ghost" data-ps="add">'+I("plus")+' Ekle</button><span class="sp"></span><button class="btn sm" data-ps="ok">Tamam</button></div>',function(o){paint(o);
   o.addEventListener("click",function(e){var b=e.target.closest("[data-ps]");if(!b||b.disabled)return;var w=b.getAttribute("data-ps"),i=+b.getAttribute("data-i");
    if(w==="ok"){o.remove();return}if(w==="add"){o.remove();lnPick();return}var P=C.pins;if(w==="x")P.splice(i,1);else{var j=w==="u"?i-1:i+1;if(j<0||j>=P.length)return;var t=P[i];P[i]=P[j];P[j]=t}C._save();paint(o);render()})})}
+/* N10 cevapsız aramalar (#202): arama kaydı NB.calls ile okunur (READ_CALL_LOG), yalnız bellekte (MCL). Kapatılanlar cihazda LNC().mc.x[numara]=son cevapsız zamanı.
+   Sonradan o numarayı aradıysan ya da açtığın bir arama olduysa kendiliğinden düşer. */
+var MCL={at:0,perm:null,list:[]},MCB=0;
+function mcC(){var C=LNC();if(!C.mc||typeof C.mc!=="object")C.mc={on:true,x:{}};if(!C.mc.x)C.mc.x={};return C.mc}
+function mcOk(){return!!(NB&&NB.calls)||!!window.__MCT}
+function mcOn(){return mcOk()&&mcC().on!==false}
+function mcNum(n){return String(n||"").replace(/\D/g,"").slice(-10)}
+function mcLoad(ask,cb){if(!mcOk()||(!mcOn()&&!ask)){if(cb)cb();return}if(MCB)return;if(!ask&&!cb&&Date.now()-MCL.at<60000)return;MCB=1;var old=JSON.stringify(mcOpen());
+ var p;try{p=window.__MCT?Promise.resolve(window.__MCT()):NB.calls({days:3,ask:!!ask})}catch(e){MCB=0;if(cb)cb();return}
+ p.then(function(r){MCB=0;MCL={at:Date.now(),perm:!!(r&&r.perm),list:(r&&r.list)||[]};if(cb)cb();else if(JSON.stringify(mcOpen())!==old&&lnHome())render()}).catch(function(){MCB=0;MCL.at=Date.now();if(cb)cb()})}
+function mcOpen(){var x=mcC().x,now=Date.now(),G={},out=[];
+ (MCL.list||[]).forEach(function(c){var k=mcNum(c.num);if(!k)return;var g=G[k]||(G[k]={k:k,num:c.num,n:"",miss:[],back:0});if(c.n&&!g.n)g.n=c.n;
+  if(c.ty===3)g.miss.push(+c.t);else if(c.ty===2||(c.ty===1&&c.d>0))g.back=Math.max(g.back,+c.t)});
+ Object.keys(G).forEach(function(k){var g=G[k],m=g.miss.filter(function(t){return t>g.back&&now-t<48*3600000&&!(x[k]&&x[k]>=t)});if(!m.length)return;g.last=Math.max.apply(null,m);g.cnt=m.length;out.push(g)});
+ return out.sort(function(a,b){return b.last-a.last})}
+function mcName(g){return g.n||g.num}
+function mcWhen(t){var d=new Date(t),td=today();return(key(d)===key(td)?"":key(d)===key(addDays(td,-1))?"dün ":d.getDate()+" "+GM[d.getMonth()]+" ")+hhmm(d)}
+function mcSub(g){return"Cevapsız"+(g.cnt>1?" · "+g.cnt+" kez":"")+" · "+mcWhen(g.last)}
+function mcRow(g,big){return'<div class="lnmc'+(big?" lst":"")+'"><span class="lnmci">'+I("tel")+'</span><button class="sp lnmct" data-a="lnmc" data-v="more:'+g.k+'"><b>'+esc(mcName(g))+'</b><small>'+esc(mcSub(g))+'</small></button>'+
+ '<button class="lnmcb c" data-a="lnmc" data-v="call:'+g.k+'" aria-label="Geri ara">'+I("tel")+'</button><button class="lnmcb" data-a="lnmc" data-v="x:'+g.k+'" aria-label="Kapat">'+I("x")+'</button></div>'}
+function mcHtml(){if(!mcOn())return"";mcLoad();var o=mcOpen();if(!o.length)return"";
+ return mcRow(o[0])+(o.length>1?'<button class="lnmcm" data-a="lnmc" data-v="list">+'+(o.length-1)+' cevapsız arama daha</button>':'')}
+function mcGet(k){return mcOpen().filter(function(g){return g.k===k})[0]}
+function mcLater(g){var h=new Date().getHours(),t=(h<19?"20:00 ":h<22?"":"yarın 10:00 ")+"Geri ara: "+mcName(g);mcHide(g,true);if(!qaQuick(t))toast("Eklenemedi")}
+function mcHide(g,quiet){var x=mcC().x,old=x[g.k];x[g.k]=g.last;LNC()._save();render();if(!quiet)toastAct(mcName(g)+" listeden kalktı","Geri al",function(){if(old)x[g.k]=old;else delete x[g.k];LNC()._save();render()})}
+function mcDial(g,sms){try{if(NB&&NB.dial)NB.dial({num:g.num,sms:!!sms}).catch(function(){toast("Açılamadı")});else toast("Telefonda açılır")}catch(e){}}
+function mcMore(g){sheet(mcName(g),'<p class="mute" style="margin:0 0 10px">'+esc(mcSub(g)+(g.n?" · "+g.num:""))+'</p>'+
+ '<button class="lnrow" data-a="lnmc" data-v="call:'+g.k+'"><span class="lnic">'+I("tel")+'</span><span class="sp"><b>Geri ara</b></span></button>'+
+ '<button class="lnrow" data-a="lnmc" data-v="sms:'+g.k+'"><span class="lnic">'+I("sms")+'</span><span class="sp"><b>Mesaj yaz</b></span></button>'+
+ '<button class="lnrow" data-a="lnmc" data-v="later:'+g.k+'"><span class="lnic">'+I("clock")+'</span><span class="sp"><b>Sonra hatırlat</b><small>'+(new Date().getHours()<19?"Bugün 20:00 için iş eklenir":new Date().getHours()<22?"Bugüne iş eklenir":"Yarın 10:00 için iş eklenir")+'</small></span></button>'+
+ '<button class="lnrow" data-a="lnmc" data-v="x:'+g.k+'"><span class="lnic">'+I("x")+'</span><span class="sp"><b>Listeden kaldır</b></span></button>')}
+function mcList(){var o=mcOpen();if(!o.length){toast("Dönülmemiş arama yok");return}sheet("Cevapsız aramalar",o.map(function(g){return mcRow(g,1)}).join("")+'<p class="mute" style="font-size:12px;margin-top:10px">Sonradan aradığın ya da konuştuğun kişiler kendiliğinden düşer. Son 48 saat.</p>')}
+function mcAct(v){var p=String(v||"").split(":"),w=p[0],g=p[1]?mcGet(p[1]):null;
+ if(w==="list"){mcList();return}if(w==="perm"){mcLoad(true,function(){render();toast(MCL.perm?"Arama kaydı izni verildi":"İzin verilmedi")});return}
+ if(w==="tog"){var c=mcC();c.on=c.on===false;LNC()._save();if(c.on)mcLoad(true,render);else render();return}
+ if(!g){toast("Bu arama artık listede yok");closeAllSheets();return}closeAllSheets();
+ if(w==="call")mcDial(g);else if(w==="sms")mcDial(g,1);else if(w==="later")mcLater(g);else if(w==="x")mcHide(g);else if(w==="more")mcMore(g)}
+function mcSetHtml(){if(!mcOk())return"";var c=mcC(),on=c.on!==false;
+ return'<div class="row" style="gap:8px;margin-top:10px"><span class="sp"><b style="font-size:14px">Cevapsız aramalar</b><div class="mute" style="font-size:12px">Dönmediğin aramalar ana ekranda ve akşam özetinde görünür; geri arayınca kendiliğinden düşer'+(on&&MCL.perm===false?'<br><button class="lnk" data-a="lnmc" data-v="perm">Arama kaydına izin ver ›</button>':'')+'</div></span><button class="tog'+(on?" on":"")+'" data-a="lnmc" data-v="tog" aria-label="Cevapsız aramalar"></button></div>'}
+function mcCmd(t){if(!/(cevapsız|kim aradı|beni arayan|arayan(lar)? kim|geri ara(ma)?(m|dığım)? |geri ara$|geri dön(medi|eceğim|mediğim)? .*arama)/.test(t))return"";
+ if(!mcOk())return"Cevapsız aramaları yalnız telefonda görebilirim.";if(mcC().on===false)return"Cevapsız aramalar kapalı. Ayarlar › Ana ekran'dan açabilirsin.";
+ if(MCL.perm===false){mcLoad(true,function(){});return"Arama kaydına izin vermen gerekiyor; izin penceresini açtım."}if(!MCL.at)mcLoad();
+ var o=mcOpen();if(/geri ara$/.test(t)&&!/(kim|hangi|var mı)/.test(t)){var q=t.replace(/\s*geri ara$/,"").trim(),g=null;
+  if(q){var qs=lnF(q).replace(/(y?[ıiuü]|n[ıiuü])$/,"");g=o.filter(function(x){return lnF(mcName(x)).indexOf(qs.slice(0,Math.max(3,qs.length-1)))===0||lnF(mcName(x)).indexOf(qs)>=0})[0]}else g=o[0];
+  if(!g)return q?"Dönülmemiş aramalar arasında bu kişiyi bulamadım.":"Dönülmemiş arama yok.";setTimeout(function(){try{if(CHO)closeChat()}catch(e){}mcDial(g)},300);return mcName(g)+" aranıyor."}
+ if(!o.length)return"Dönülmemiş cevapsız arama yok.";
+ return"Dönmediğin "+(o.length===1?"bir":o.length)+" arama var: "+o.slice(0,4).map(function(g){return mcName(g)+" ("+mcWhen(g.last)+(g.cnt>1?", "+g.cnt+" kez":"")+")"}).join(", ")+(o.length>4?" ve "+(o.length-4)+" kişi daha":"")+"."}
 /* N9 ayarlara kolay giriş (#200): SETIX ayar dizini [ad, bölüm (sec-<id>) ya da "f:..." eylem, anahtar kelimeler]; setFind(q) eşleşenler, setSec(metin) ilk bölüm,
    setGo(sec) (başlatıcıda panel olarak, katlanmış bölümü açıp kaydırır), hızlı ayarlar lnQs() (boş yere uzun bas, saatin yanındaki dişli, çekmecede "Ayarlar", kutuda "ayar"),
    Ayarlar sayfası başında arama kutusu (setSearchHtml), Hüdhüd "bildirim ayarlarını aç" → o bölüm (HCQ = son komut metni). */
 var HCQ="";
-var SETIX=[["Ana ekran (başlatıcı)","baslat","ana ekran başlatıcı launcher sık kullanılan favori simge simgesiz model sade liste harf şeridi gece ekranı niyet süzgeç kilit widget profil hızlı kart boş an"],
+var SETIX=[["Ana ekran (başlatıcı)","baslat","ana ekran başlatıcı launcher sık kullanılan favori simge simgesiz model sade liste harf şeridi gece ekranı niyet süzgeç kilit widget profil hızlı kart boş an cevapsız arama telefon"],
  ["Görünüm ve tema","gorunum","görünüm tema koyu açık karanlık gece modu renk yazı boyutu büyük yazı düzen erişilebilirlik kontrast"],
  ["Anlar ve akşam özeti","anlar","an vakit anı günü kapat akşam özeti sesli özet ışık"],
  ["Bildirimler","bildirim","bildirim hatırlatma sabah saati akşam saati sessiz"],
@@ -7541,7 +7602,7 @@ function vLaunch(){if(lnNight())return vLaunchNight();lnPinSeed();
  else if(md==="sat")h+='<div class="lntop">'+gear+'<div class="lnclk" id="lnclk">'+hhmm(d)+'</div><div class="lndt">'+esc(WD[d.getDay()]+", "+d.getDate()+" "+GM[d.getMonth()])+'</div>'+vkb+'</div><div class="sp"></div><button class="lnsat" data-a="lnfull">'+lnSatSent(vi,sts)+'</button>';
  else{h+='<div class="lntop">'+gear+'<div class="lnclk" id="lnclk">'+hhmm(d)+'</div><div class="lndt">'+esc(WD[d.getDay()]+", "+d.getDate()+" "+GM[d.getMonth()]+" · "+hstr(today()))+'</div>'+(md==="ser"&&vi&&vi.segs?lnStrip(vi):'')+vkb+lnPfChip()+'</div><div class="sp"></div>';
   h+=(md==="odk"?lnOdk(S0,k):lnStepsHud(sts))+lnGapHtml()+lnQkHtml()}
- var cz=lnCalm(),czn=0;
+ h+=mcHtml();var cz=lnCalm(),czn=0;
  var fv=lnFv(),grid=[];h+='<div class="lnline"></div>'+lnMedHtml()+'<div class="lnfav'+(fv==="i"?" fi":"")+'">';var rows=[];
  Object.keys(C.link).forEach(function(mid){if(mGet(mid)&&rows.length<7)rows.push(lnModRow(mid))});
  lnPinsNow().forEach(function(kk){if(String(kk).indexOf("m:")===0){var pm=lnPinMod(kk.slice(2),fv);if(pm)(fv==="i"?grid:rows).push(pm);return}var a=lnApp(kk);if(a&&!C.hid[a.k]&&rows.length+grid.length<LNPMAX+1){if(cz&&lnDis(a)){czn++;return}if(fv==="i")grid.push(lnAppIco(a));else rows.push(lnRow(a,{home:1,ni:fv==="n"}))}});if(cz)rows.unshift(lnCalmLine(cz,czn));var skh=lnSkHtml();if(skh)rows.unshift(skh);
@@ -7557,7 +7618,7 @@ function vLaunchNight(){var d=new Date(),tm=addDays(today(),1),it=[],sh=((d.getM
 var LNN={n:{},list:[],perm:false,on:false},LNNT=0,LNMD=null,LNNL=0;
 function lnNotifOk(){return!!(NB&&NB.notifs)}
 function lnNotifInit(){if(LNNL||!NB||!NB.addListener||!lnNotifOk())return;LNNL=1;
- try{NB.addListener("lnNotif",function(){lnNotifLoad(true);lnHeldLoad()});NB.addListener("lnApps",function(){LNSC={};setTimeout(function(){lnLoad(true)},600)});NB.addListener("lnMedia",function(m){LNMD=m||null;lnMedPaint()})}catch(e){}}
+ try{NB.addListener("lnNotif",function(){lnNotifLoad(true);lnHeldLoad();try{MCL.at=0;mcLoad()}catch(e){}});NB.addListener("lnApps",function(){LNSC={};setTimeout(function(){lnLoad(true)},600)});NB.addListener("lnMedia",function(m){LNMD=m||null;lnMedPaint()})}catch(e){}}
 function lnNotifLoad(force){if(!lnNotifOk()||(!force&&Date.now()-LNNT<2500))return;LNNT=Date.now();lnNotifInit();
  try{NB.notifs().then(function(r){r=r||{};var old=JSON.stringify(LNN.n)+(LNN.list[0]||{}).k+LNN.perm;LNN={n:r.n||{},list:r.list||[],perm:!!r.perm,on:!!r.on};
   if(old!==JSON.stringify(LNN.n)+(LNN.list[0]||{}).k+LNN.perm)lnNotifRepaint()}).catch(function(){})}catch(e){}
@@ -8106,7 +8167,7 @@ function lnCardHtml(){if(!lnOk())return"";var C=LNC(),hs=LNHS||{};try{SECV.basla
    '<div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Bildirim noktası ve önizleme</span><button class="tog'+(C.nd!==false?" on":"")+'" data-a="lnnd" aria-label="Bildirim noktası"></button></div><div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Çalan müzik satırı</span><button class="tog'+(C.med!==false?" on":"")+'" data-a="lnmed" aria-label="Müzik satırı"></button></div>';
   if(lnNfOk()&&LNN.perm){var nf=lnNf(),nh=Object.keys(nf.hold).length;h+='<div class="row" style="gap:8px;margin-top:10px"><span class="sp"><b style="font-size:14px">Bildirim süzgeci</b><div class="mute" style="font-size:12px">Seçtiğin anlarda bildirimler sessiz kutuda bekler; arama, alarm, SMS ve saat her zaman geçer</div></span><button class="tog'+(nf.on?" on":"")+'" data-a="lnnf" aria-label="Bildirim süzgeci"></button></div>'+(nf.on?'<div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Vakit girince ve odakta beklet</span><button class="tog'+(nf.calm!==false?" on":"")+'" data-a="lnnfc" aria-label="Vakitte ve odakta beklet"></button></div><div class="mute" style="font-size:12px;margin-top:4px">Hep sessiz kutuya giden: '+nh+' uygulama (uygulamaya uzun bas › Bildirimler)</div>':'')}
   var dn=lnApps().filter(lnDis).length;h+='<div class="row" style="gap:8px;margin-top:10px"><span class="sp"><b style="font-size:14px">Sakin ana ekran</b><div class="mute" style="font-size:12px">Dikkat dağıtan '+dn+' uygulama (uzun bas › işaretle) bu anlarda ana ekrandan çekilir, açmadan önce sorulur</div></span></div><div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Vakit girince (ilk 20 dk, kılana dek)</span><button class="tog'+(C.cm.vk!==false?" on":"")+'" data-a="lncmv" aria-label="Vakit girince sakin"></button></div><div class="row" style="gap:8px;margin-top:6px"><span class="sp mute" style="font-size:14px">Odak, çalışma, okuma oturumunda</span><button class="tog'+(C.cm.ses!==false?" on":"")+'" data-a="lncms" aria-label="Oturumda sakin"></button></div>'+lnSbHtml()+lnOkHtml();
-  var nw=lnNiWeek();h+='<div class="row" style="gap:8px;margin-top:10px"><span class="sp"><b style="font-size:14px">Açmadan önce niyet sor</b><div class="mute" style="font-size:12px">Dikkat dağıtan uygulamada "Ne için?" sorulur; amaçsızsa yerine iyi bir şey önerilir'+(nw?'<br><button class="lnk" data-a="lnnirep">'+esc(nw)+' ›</button>':'')+'</div></span><button class="tog'+(C.ni?" on":"")+'" data-a="lnnit" aria-label="Açmadan önce niyet sor"></button></div>'+(C.ni&&NB&&NB.niSet?'<div class="row" style="gap:8px;margin-top:6px"><span class="sp"><b style="font-size:14px">Süre dolunca perde</b><div class="mute" style="font-size:12px">Niyet süresi bitince uygulamanın üstüne "Süren doldu" perdesi gelir (kullanım erişimi ve üstte gösterme izni gerekir)</div></span><button class="tog'+(C.nic!==false?" on":"")+'" data-a="lnnic" aria-label="Süre dolunca perde"></button></div>':'');
+  var nw=lnNiWeek();h+=mcSetHtml()+'<div class="row" style="gap:8px;margin-top:10px"><span class="sp"><b style="font-size:14px">Açmadan önce niyet sor</b><div class="mute" style="font-size:12px">Dikkat dağıtan uygulamada "Ne için?" sorulur; amaçsızsa yerine iyi bir şey önerilir'+(nw?'<br><button class="lnk" data-a="lnnirep">'+esc(nw)+' ›</button>':'')+'</div></span><button class="tog'+(C.ni?" on":"")+'" data-a="lnnit" aria-label="Açmadan önce niyet sor"></button></div>'+(C.ni&&NB&&NB.niSet?'<div class="row" style="gap:8px;margin-top:6px"><span class="sp"><b style="font-size:14px">Süre dolunca perde</b><div class="mute" style="font-size:12px">Niyet süresi bitince uygulamanın üstüne "Süren doldu" perdesi gelir (kullanım erişimi ve üstte gösterme izni gerekir)</div></span><button class="tog'+(C.nic!==false?" on":"")+'" data-a="lnnic" aria-label="Süre dolunca perde"></button></div>':'');
   if(NB&&NB.lockNow)h+='<div class="row" style="gap:8px;margin-top:10px"><span class="sp"><b style="font-size:14px">Boş yere iki kez dokununca kilitle</b><div class="mute" style="font-size:12px">Erişilebilirlik izni ister; ekrandaki hiçbir şeyi okumaz</div></span><button class="tog'+(C.dt?" on":"")+'" data-a="lndt" aria-label="İki dokunuşla kilitle"></button></div>';
   h+='<div class="row" style="gap:8px;margin-top:10px"><span class="sp"><b style="font-size:14px">Hızlı kartlar</b><div class="mute" style="font-size:12px">Ana ekranda planın altında: '+esc(lnQkIds().map(function(id){return mGet(id).ad}).join(", ")||"yok")+'</div></span><button class="btn sm ghost" data-a="lnqks">Seç</button></div><div class="row" style="gap:8px;margin-top:6px"><span class="sp"><b style="font-size:14px">Boş an kartı</b><div class="mute" style="font-size:12px">Sıradaki işe ya da vakte 3–25 dk varken kısa bir şey önerir (kapalı başlar)</div></span><button class="tog'+(C.gap===true?" on":"")+'" data-a="lngap" aria-label="Boş an kartı"></button></div>';
   h+=lnPfHtml();
@@ -8117,6 +8178,7 @@ function lnCardHtml(){if(!lnOk())return"";var C=LNC(),hs=LNHS||{};try{SECV.basla
  return h+'</div>'}
 function lnAct(a,v){var C=LNC();
  if(a==="lnon"){C.on=!C.on;C._save();if(C.on){lnLoad(true);LNFULL=true}if(NB&&NB.homeSet){try{NB.homeSet({on:C.on}).then(function(r){LNHS=r;render();if(!C.on&&r&&r.def)toastAct("Ana ekran hâlâ Hayat Planım","Değiştir",function(){try{NB.homeSettings()}catch(e){}})}).catch(function(){toast("Bu telefonda açılamadı")})}catch(e){}}render();return}
+ if(a==="lnmc"){mcAct(v);return}
  if(a==="lnhome"){try{NB.homeSettings()}catch(e){toast("Ayarlar açılamadı")}LNHST=0;return}
  if(a==="lnbat"){try{NB.batterySettings()}catch(e){toast("Ayarlar açılamadı")}return}
  if(a==="lnpick"){lnPick();return}if(a==="lnpsort"){lnPinSort();return}if(a==="lnfv"){C.fv=v==="i"||v==="n"?v:"a";if(C.fv==="i"&&C.ic==="n")C.ic="m";C._save();render();return}
@@ -8183,7 +8245,7 @@ function lnAct(a,v){var C=LNC();
  if(a==="lnpsgo"){lnPsGo(v);return}
  if(a==="lnwake"){LNWAKE=Date.now();render();return}
  if(a==="lnclose"){LNWAKE=Date.now();try{closeDay()}catch(e){}return}}
-var LNACTS=["lnsetgo","lnqs","lnhf","lnpsort","lnfv","lnnic","lnwge","lnqk","lnqks","lngapx","lngapg","lngap","lnnirep","lndt","lnpfa","lnpfe","lnpft","lnpfs","lnnino","lnnit","lnsk","lnnf","lnnfc","lngnx","lngnb","lnwga","lnwgm","lnmd","lncs","lnvt","lnwp","lnwd","lnos","lncx","lnta","lncmv","lncms","lnmc","lnmo2","lnnp","lnnd","lnmed","lnhpm","lnset","lnon","lnhome","lnbat","lnpick","lnic","lnnight","lnunhide","lnopen","lnmod","lnmo","lntab","lndr","lnmic","lnfull","lnvk","lnadd","lnask","lnpkgo","lncalc","lntkf","lncona","lncall","lnsms","lnsys","lnweb","lnpsno","lnpsgo","lnwake","lnclose"],LNVIS=0;
+var LNACTS=["lnmc","lnsetgo","lnqs","lnhf","lnpsort","lnfv","lnnic","lnwge","lnqk","lnqks","lngapx","lngapg","lngap","lnnirep","lndt","lnpfa","lnpfe","lnpft","lnpfs","lnnino","lnnit","lnsk","lnnf","lnnfc","lngnx","lngnb","lnwga","lnwgm","lnmd","lncs","lnvt","lnwp","lnwd","lnos","lncx","lnta","lncmv","lncms","lnmc","lnmo2","lnnp","lnnd","lnmed","lnhpm","lnset","lnon","lnhome","lnbat","lnpick","lnic","lnnight","lnunhide","lnopen","lnmod","lnmo","lntab","lndr","lnmic","lnfull","lnvk","lnadd","lnask","lnpkgo","lncalc","lntkf","lncona","lncall","lnsms","lnsys","lnweb","lnpsno","lnpsgo","lnwake","lnclose"],LNVIS=0;
 document.addEventListener("visibilitychange",function(){LNVIS=Date.now()});
 /* Ana ekran tuşu uygulama arkadayken basıldıysa yalnız ana ekrana dön (aramayı açma) */
 function lnHomeReset(){if(!lnOn())return;lnGnClose(true);lnPopClose();lnPsClose();lnDrClose();try{closeAllSheets()}catch(e){}if(CHO&&!CHATONLY)closeChat();setOpen=false;LNFULL=false;tab="pano";render();window.scrollTo(0,0)}
@@ -9054,7 +9116,7 @@ async function shareBackup(){if(!FS||!SH){toast("Paylaşım bu cihazda kullanıl
 
 
 /* ---------- Uygulama içi güncelleme ---------- */
-var SURUM=parseInt("201",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
+var SURUM=parseInt("202",10)||0,UPD_REPO="Fazil-Git-1/hayat-planim-surumler",updInfo=null,updState="";
 var DESK=/Electron\//.test(navigator.userAgent),DESKU=null;
 try{if(window.hpDesk){hpDesk.get().then(function(u){DESKU=u;deskUpdPaint()});hpDesk.on(function(u){var was=DESKU&&DESKU.st;DESKU=u;deskUpdPaint();if(u.st==="ready"&&was!=="ready"&&!u.hold)deskCountdown()})}}catch(e){}
 function deskCountdown(){var old=document.getElementById("dkcd");if(old)old.remove();var n=15,d=document.createElement("div");d.id="dkcd";d.className="dkcd";document.body.appendChild(d);
